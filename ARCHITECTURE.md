@@ -5,9 +5,24 @@ This is a working summary of the local V3 specification and Kavan's approved MVP
 ## Service and storage
 
 - ASP.NET Core Web API (`net10.0`), C#, controller–service–repository structure, validation, Problem Details, logging, and OpenAPI.
+- Use a layer-based project layout: `Models/` for MongoDB documents and their validation support; `DTOs/<Domain>/` for contracts; `Controllers/`; `Services/Interfaces/` and `Services/Implementations/`; `Repositories/Interfaces/` and `Repositories/Implementations/`; `Enums/`; `Converters/`; `Infrastructure/MongoDB/`; `HealthChecks/`; and `Configuration/`. Create a folder only when its task needs it. Integrate teammate code into these layers without a top-level `Features/` directory.
 - MongoDB.Driver with MongoDB Atlas for initial shared integration. MongoDB stores documents and opaque file references. Files belong in persistent storage; Docker and local MongoDB come later. Atlas alone does not share locally stored uploads.
 - Collections: `users`, `shopRequests`, `shops`, `products`, `assets`, `scenes`, `hotspots`. Use BSON ObjectId, UTC timestamps, camelCase stored fields, and PascalCase C# properties.
 - JWT Bearer protects authenticated routes. Roles are Customer, Owner, and Admin. Owner management also requires resource ownership, not just an Owner role.
+
+## Initial document models and planned indexes (API-04)
+
+The first five collections have C# document models. Shop and Product are adapted from the teammate's reference implementation. They use BSON ObjectIds, camelCase element names, and Decimal128 for product prices. Address is embedded in shop requests and shops. Data Annotations and conditional validation cover required fields, IDs, nonnegative price, normalized email, and request review states. Later write services must invoke model validation and enforce cross-document checks; model attributes alone do not enforce database rules.
+
+| Collection | Planned indexes | Purpose |
+| --- | --- | --- |
+| `users` | Unique `email` | One account per normalized email. |
+| `shopRequests` | `ownerId`; `status, createdAt` | Owner history and Admin review queue. |
+| `shops` | `ownerId`; unique `shopRequestId`; `isActive, isProfileVisible`; unique partial `pilotSlot` where `pilotSlot` is a string | Ownership, public profiles, duplicate approval prevention, and one pilot slot. |
+| `products` | `shopId`; `shopId, category`; `shopId, name` | Shop catalogue and common filters. |
+| `assets` | Unique `storageKey`; `uploadedBy`; `shopId` | Opaque file identity, ownership, and shop assets. |
+
+These are index specifications only. API-04 does not connect to Atlas, create collections or indexes, or validate existing data. Later persistence tasks must create and verify indexes with explicit database approval. In this MVP, approval must set `pilotSlot` to `pilot-1` before inserting a shop; the partial index then protects concurrent approvals. Validation of ready, owned shop photos also requires database lookups in the later request flow.
 
 ## Accounts and onboarding
 

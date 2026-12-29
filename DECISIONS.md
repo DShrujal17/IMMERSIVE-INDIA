@@ -6,6 +6,7 @@ This log records approved MVP decisions. The local V3 architecture specification
 
 | Area | Decision |
 | --- | --- |
+| Project layout | Use the approved layer-based directories in `ARCHITECTURE.md`, including `Models/` for document models. Do not retain a top-level `Features/` directory; place future teammate code by technical responsibility. |
 | Framework | Target `net10.0`. Use the existing SDK if it builds the target; install another only for a demonstrated compatibility issue. Check compatibility with the other backend developer's environment. |
 | Public registration | Customer and Owner only. No public Admin registration. |
 | Admin bootstrap | Separately authorized, secure, idempotent provisioning. Read Admin email/password from .NET User Secrets or environment variables; hash the password; never duplicate or overwrite an existing Admin. No database provisioning without Kavan's approval. |
