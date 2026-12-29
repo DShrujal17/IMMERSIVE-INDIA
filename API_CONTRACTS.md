@@ -1,6 +1,6 @@
 # Planned API contracts
 
-These are V3 contracts and approved access decisions. **Only `GET /health/live` is implemented so far**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
+These are V3 contracts and approved access decisions. **Only `GET /health/live` and `GET /health/ready` are implemented so far**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
 
 ## Authentication and onboarding — Kavan
 
@@ -36,7 +36,7 @@ The public profile returns name, description, address, and approved photo refere
 
 ## Health and later work
 
-- `GET /health/live` and `GET /health/ready` are outside `/api/v1`. Liveness is implemented in API-01 and returns `{ "status": "Healthy" }`. Readiness is planned for API-02 and will include MongoDB connectivity.
+- `GET /health/live` and `GET /health/ready` are outside `/api/v1`. Liveness returns `{ "status": "Healthy" }`. Readiness performs a read-only MongoDB ping and returns 503 when unconfigured or unreachable. Atlas readiness returned 200 using local User Secrets during API-02 verification.
 - Later Kavan-owned work covers admin asset registration, scenes, and publish/unpublish. The teammate owns later hotspots. These depend on reconstruction/viewer contracts and are not part of API-01.
 - Customer 3D scene access requires authentication and final publication. Owner/admin preview requires resource authorization. Scene manifests and positions in V3 are provisional pending viewer handoff.
 - Voice versus text communication remains undecided; no communication endpoint is defined.

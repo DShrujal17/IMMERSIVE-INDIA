@@ -5,7 +5,7 @@ The original workbook supplies the official API-01–API-12 IDs. Its four-week s
 | ID | V3 treatment | Current owner / boundary | Local status |
 | --- | --- | --- | --- |
 | API-01 | Web API scaffold, OpenAPI, liveness | Kavan | Implemented and verified locally; awaiting review |
-| API-02 | MongoDB configuration, connection, readiness | Kavan | Not started |
+| API-02 | MongoDB configuration, connection, readiness | Kavan | Implemented and verified locally; awaiting review |
 | API-03 | Confirm API and provisional scene contracts | Shared coordination; Kavan maintains common contract | Documentation draft only |
 | API-04 | Users, shop requests, shops, products, assets; scenes/hotspots later | Split by resource; agree shared shop schema first | Not started |
 | API-05 | Public/owner shop retrieval | Teammate source; Kavan integration | Implemented in reference, not integrated or verified locally |
@@ -21,6 +21,6 @@ Kavan also owns Customer/Owner registration, login/JWT, shop photo upload, owner
 
 ## Next task gate
 
-API-01 is complete locally. API-02 and all auth/approval features remain unstarted until their own plans and approvals. **Share the internal `shops.pilotSlot = "pilot-1"` and unique partial index contract with the shop-management teammate before they implement the shop schema.**
+API-01 is committed. API-02 builds, returns 503 without configuration, and returned 200 for a read-only Atlas ping using User Secrets. Auth/approval features remain unstarted until their own plans and approvals. **Share the internal `shops.pilotSlot = "pilot-1"` and unique partial index contract with the shop-management teammate before they implement the shop schema.**
 
 Task IDs are for traceability. Prefer ascending order, but complete technical dependencies under their correct IDs first and record why the sequence changed. Return to the interrupted task and verify its acceptance criteria. API-01 is awaiting its first approved checkpoint commit; teammate code integration begins only afterward. Each completed official task needs a meaningful task-associated commit with subject `TASK-ID : Commit message`; a deferred task remains tracked without an artificial commit.
