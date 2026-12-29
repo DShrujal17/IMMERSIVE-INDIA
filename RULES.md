@@ -6,6 +6,7 @@
 4. Keep actual credentials in .NET User Secrets or environment variables. Never commit `LocalReferences/`, `TeammateReference/`, secrets, password-bearing connection strings, signing keys, or environment files. Do not log secrets.
 5. Do not connect to or provision MongoDB Atlas, bootstrap an Admin, create indexes, seed data, or change any database resources without specific approval.
 6. Verify each implementation with the relevant build and behavior checks. Report results and anything that could not be tested.
+   Every implemented API route must be discoverable in Swagger/OpenAPI; planned routes must not appear as implemented operations.
 7. Use customer/owner registration only; Admin access is provisioned through a separately authorized, secure, idempotent bootstrap. Enforce role and resource ownership checks.
 8. Keep the one-shop pilot approval constraint internal and concurrency safe. Deactivation does not free its slot. Return 409 for a different request when the slot is occupied.
 9. Use official API task IDs for traceability, not rigid chronology. Prefer ascending order, but implement a later-numbered technical dependency under its own ID first, record the reason in `TASKS.md` or the commit description, then return to the original task. Mark tasks complete only after acceptance criteria pass.
