@@ -1,0 +1,23 @@
+# Local source references must never be committed.
+/LocalReferences/
+/TeammateReference/
+
+# Credentials and machine-specific configuration.
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/appsettings.*.local.json
+**/secrets.json
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Build, editor, and local upload output.
+**/bin/
+**/obj/
+.vs/
+.vscode/
+**/uploads/

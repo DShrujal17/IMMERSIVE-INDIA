@@ -1,0 +1,26 @@
+# Task status and ownership
+
+The original workbook supplies the official API-01–API-12 IDs. Its four-week schedule and five-person allocation are historical. The current training project runs for one week with two backend developers. The teammate's shop/product implementation is available as reusable source, and Kavan is authorized to take over its integration. This file records observed local status; it does not claim remote teammate progress.
+
+| ID | V3 treatment | Current owner / boundary | Local status |
+| --- | --- | --- | --- |
+| API-01 | Web API scaffold, OpenAPI, liveness | Kavan | Implemented and verified locally; awaiting review |
+| API-02 | MongoDB configuration, connection, readiness | Kavan | Not started |
+| API-03 | Confirm API and provisional scene contracts | Shared coordination; Kavan maintains common contract | Documentation draft only |
+| API-04 | Users, shop requests, shops, products, assets; scenes/hotspots later | Split by resource; agree shared shop schema first | Not started |
+| API-05 | Public/owner shop retrieval | Teammate source; Kavan integration | Implemented in reference, not integrated or verified locally |
+| API-06 | Nearby search | Deferral proposed in V3; approval pending | Not started |
+| API-07 | Product list/detail | Teammate source; Kavan integration | Implemented in reference with contract corrections pending |
+| API-08 | Scene metadata and assets after handover | Kavan, later | Not started |
+| API-09 | Hotspot reads and placement extension | Kavan takeover; teammate originally assigned | Not started locally |
+| API-10 | Authentication, roles, ownership | Kavan; teammate uses agreed policies | Not started |
+| API-11 | Approval, product changes, publication | Kavan; reuse teammate product changes | Partly implemented in reference, not integrated |
+| API-12 | Incremental tests and deployment instructions | Each owner for their slice | Not started |
+
+Kavan also owns Customer/Owner registration, login/JWT, shop photo upload, owner requests, rejection/resubmission, and Admin review. Preserve and correct the teammate's shop/product work during progressive integration; do not independently duplicate functioning endpoints. Acknowledge imported work in relevant commit descriptions.
+
+## Next task gate
+
+API-01 is complete locally. API-02 and all auth/approval features remain unstarted until their own plans and approvals. **Share the internal `shops.pilotSlot = "pilot-1"` and unique partial index contract with the shop-management teammate before they implement the shop schema.**
+
+Task IDs are for traceability. Prefer ascending order, but complete technical dependencies under their correct IDs first and record why the sequence changed. Return to the interrupted task and verify its acceptance criteria. API-01 is awaiting its first approved checkpoint commit; teammate code integration begins only afterward. Each completed official task needs a meaningful task-associated commit with subject `TASK-ID : Commit message`; a deferred task remains tracked without an artificial commit.
