@@ -14,14 +14,14 @@ The original workbook supplies the official API-01–API-12 IDs. Its four-week s
 | API-08 | Scene metadata and assets after handover | Kavan, later | Not started |
 | API-09 | Hotspot reads and placement extension | Kavan takeover; teammate originally assigned | Not started locally |
 | API-10 | Authentication, roles, ownership | Kavan; teammate uses agreed policies | Registration/login/JWT verified locally and against Atlas; test accounts removed; API-05 shop read ownership checked locally; other resource ownership awaits those routes |
-| API-11 | Approval, product changes, publication | Kavan; reuse teammate product changes | Partly implemented in reference, not integrated |
-| API-12 | Incremental tests and deployment instructions | Each owner for their slice | Database-free auth, shop, and catalogue checks exist; deployment instructions not started |
+| API-11 | Approval, product changes, publication; independent onboarding prerequisites | Kavan; reuse teammate product changes | Owner shop photo upload and volume-ready storage implemented locally; unique `assets.storageKey` index and live Atlas upload test pending approval; request/review/approval, product changes, and publication pending |
+| API-12 | Incremental tests and deployment instructions | Each owner for their slice | Database-free auth, shop, catalogue, and temporary-storage photo checks exist; deployment instructions not started |
 
 Kavan also owns Customer/Owner registration, login/JWT, shop photo upload, owner requests, rejection/resubmission, and Admin review. Preserve and correct the teammate's shop/product work during progressive integration; do not independently duplicate functioning endpoints. Acknowledge imported work in relevant commit descriptions.
 
 ## Next task gate
 
-API-01 through API-05 and the API-10 authentication checkpoint are committed. API-02 readiness returned 200 for a read-only Atlas ping using User Secrets. API-07 catalogue reads have passed database-free checks and await commit review; no shop or product data or indexes were changed in Atlas. API-06 is formally deferred for the one-shop pilot. Admin bootstrap has not been run and shop approval remains unstarted. **Share the internal `shops.pilotSlot = "pilot-1"` and unique partial index contract with the shop-management teammate before integrating shop persistence.**
+API-01 through API-05, API-07, and the API-10 authentication checkpoint are committed. API-02 readiness returned 200 for a read-only Atlas ping using User Secrets. API-11 shop photo upload has passed temporary-storage and fake-repository checks and awaits commit review; no Atlas asset records or indexes were changed. API-06 is formally deferred for the one-shop pilot. Admin bootstrap has not been run and shop approval remains unstarted. **Share the internal `shops.pilotSlot = "pilot-1"` and unique partial index contract with the shop-management teammate before integrating shop persistence.**
 
 Task IDs are for traceability. Prefer ascending order, but complete technical dependencies under their correct IDs first and record why the sequence changed. Return to the interrupted task and verify its acceptance criteria. Teammate code integration begins in dependency-ready, task-associated changes after the API-01/API-02 checkpoints. Each completed official task needs a meaningful task-associated commit with subject `TASK-ID : Commit message`; a deferred task remains tracked without an artificial commit.
 

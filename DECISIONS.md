@@ -17,6 +17,7 @@ This log records approved MVP decisions. The local V3 architecture specification
 | Owner products | Approved Owner manages own shop products independently of customer-facing catalogue permissions. Kavan is authorized to integrate the teammate's existing product and catalogue implementation. |
 | Contact exposure | Public shop DTO includes name, description, address, and approved photo references. Store business contact number but withhold it publicly. Never expose personal phone/email, password hash, storage paths, or credentials. |
 | Files and data | MongoDB stores metadata and opaque file keys; actual files use persistent storage. Atlas is the initial shared database. Docker comes later. |
+| Shop photo upload | Owner-only multipart upload accepts 1–5 JPEG or PNG files up to 5 MiB each. Detect type from file signatures, store files under opaque keys in a configured directory outside the repository, and return safe Ready asset references. A Docker volume may mount that directory later. |
 
 ## Open or deferred
 
