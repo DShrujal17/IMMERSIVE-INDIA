@@ -1,0 +1,478 @@
+{
+  "jobId": "gen-20261230100709-35decb34",
+  "shopId": "shop-0eebd96e",
+  "status": "Completed",
+  "progress": 100,
+  "message": "Interactive 3D shop and shopkeeper generated and validated successfully.",
+  "error": null,
+  "createdAtUtc": "2026-12-30T10:07:10.0492552+00:00",
+  "updatedAtUtc": "2026-12-30T10:14:23.7232979+00:00",
+  "images": [
+    {
+      "fileName": "01_Back-wall.png",
+      "originalName": "Back-wall.png",
+      "contentType": "image/png",
+      "sizeBytes": 2152980,
+      "relativePath": "shops/shop-0eebd96e/generations/gen-20261230100709-35decb34/input/01_Back-wall.png"
+    },
+    {
+      "fileName": "02_Billing_counter.png",
+      "originalName": "Billing counter.png",
+      "contentType": "image/png",
+      "sizeBytes": 2267852,
+      "relativePath": "shops/shop-0eebd96e/generations/gen-20261230100709-35decb34/input/02_Billing_counter.png"
+    },
+    {
+      "fileName": "03_Central_display_racks.png",
+      "originalName": "Central display racks.png",
+      "contentType": "image/png",
+      "sizeBytes": 2120753,
+      "relativePath": "shops/shop-0eebd96e/generations/gen-20261230100709-35decb34/input/03_Central_display_racks.png"
+    },
+    {
+      "fileName": "04_Front_entrance.png",
+      "originalName": "Front entrance.png",
+      "contentType": "image/png",
+      "sizeBytes": 1986215,
+      "relativePath": "shops/shop-0eebd96e/generations/gen-20261230100709-35decb34/input/04_Front_entrance.png"
+    },
+    {
+      "fileName": "05_Left-side.png",
+      "originalName": "Left-side.png",
+      "contentType": "image/png",
+      "sizeBytes": 2347289,
+      "relativePath": "shops/shop-0eebd96e/generations/gen-20261230100709-35decb34/input/05_Left-side.png"
+    },
+    {
+      "fileName": "06_Master_Shop.png",
+      "originalName": "Master Shop.png",
+      "contentType": "image/png",
+      "sizeBytes": 2077741,
+      "relativePath": "shops/shop-0eebd96e/generations/gen-20261230100709-35decb34/input/06_Master_Shop.png"
+    },
+    {
+      "fileName": "07_Refrigerator_and_beverages.png",
+      "originalName": "Refrigerator and beverages.png",
+      "contentType": "image/png",
+      "sizeBytes": 2241882,
+      "relativePath": "shops/shop-0eebd96e/generations/gen-20261230100709-35decb34/input/07_Refrigerator_and_beverages.png"
+    },
+    {
+      "fileName": "08_Right-side.png",
+      "originalName": "Right-side.png",
+      "contentType": "image/png",
+      "sizeBytes": 2204433,
+      "relativePath": "shops/shop-0eebd96e/generations/gen-20261230100709-35decb34/input/08_Right-side.png"
+    }
+  ],
+  "inputDir": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-0eebd96e\\generations\\gen-20261230100709-35decb34\\input",
+  "analysisDir": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-0eebd96e\\generations\\gen-20261230100709-35decb34\\analysis",
+  "outputDir": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-0eebd96e\\generations\\gen-20261230100709-35decb34\\output",
+  "modelPath": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-0eebd96e\\generations\\gen-20261230100709-35decb34\\output\\shop.glb",
+  "sceneJsonPath": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-0eebd96e\\generations\\gen-20261230100709-35decb34\\analysis\\scene.json",
+  "shopMetadataPath": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-0eebd96e\\generations\\gen-20261230100709-35decb34\\output\\shop-metadata.json",
+  "sceneSummary": {
+    "shopNameOrType": "Shree Ganesh Kirana Store",
+    "shopSummary": "A modern, clean Indian kirana / grocery store featuring black metal and light wood modular wall shelving, twin central double-sided gondola displays, dual glass beverage coolers (Amul \u0026 Coca-Cola), and a wooden L-shaped checkout billing counter near the entrance.",
+    "approximateRoomDimensionsM": {
+      "width": 6.8,
+      "depth": 8.6,
+      "height": 3.2,
+      "isApproximate": true,
+      "confidence": 0.92,
+      "estimationBasis": "Based on 0.6m floor tile grid count, standard door/refrigerator heights (~2.1m), ceiling structural beam spacing, and 6-tier wall shelf unit modules."
+    },
+    "objectCount": 14,
+    "categoryCounts": {
+      "signboard": 1,
+      "wall_shelf": 3,
+      "refrigerator": 1,
+      "central_rack": 2,
+      "billing_counter": 1,
+      "ac_unit": 2,
+      "ceiling_fan": 4
+    },
+    "repeatedObservationsCount": 5,
+    "inconsistencies": [
+      {
+        "description": "Slight variation in exact product packing density on back wall shelf between close-up (01_Back-wall) and full view (06_Master_Shop).",
+        "affected_images": [
+          "01_Back-wall.png",
+          "06_Master_Shop.png"
+        ],
+        "resolution": "Synthesized a unified dense stocking state representing full inventory across all levels."
+      }
+    ],
+    "uncertainDetails": [
+      "Exact depth of storage room behind back-left doorway is unobserved.",
+      "Internal shelves inside lower billing counter base are occluded."
+    ]
+  },
+  "shopMetadata": {
+    "shopId": "shop-0eebd96e",
+    "jobId": "gen-20261230100709-35decb34",
+    "shopName": "Shree Ganesh Kirana Store",
+    "shopSummary": "A modern, clean Indian kirana / grocery store featuring black metal and light wood modular wall shelving, twin central double-sided gondola displays, dual glass beverage coolers (Amul \u0026 Coca-Cola), and a wooden L-shaped checkout billing counter near the entrance.",
+    "roomBounds": {
+      "minX": -3.4,
+      "maxX": 3.4,
+      "minZ": -4.3,
+      "maxZ": 4.3,
+      "floorY": 0.0,
+      "ceilingY": 3.2
+    },
+    "entranceSpawn": {
+      "x": 0.0,
+      "y": 1.65,
+      "z": 3.55,
+      "yawDeg": 0.0
+    },
+    "colliders": [
+      {
+        "id": "wall_back",
+        "label": "Back Wall",
+        "category": "wall",
+        "centerX": 0.0,
+        "centerZ": -4.39,
+        "halfW": 3.58,
+        "halfD": 0.09,
+        "rotationYRad": 0.0,
+        "minY": 0.0,
+        "maxY": 3.2
+      },
+      {
+        "id": "wall_left",
+        "label": "Left Wall",
+        "category": "wall",
+        "centerX": -3.49,
+        "centerZ": 0.0,
+        "halfW": 0.09,
+        "halfD": 4.48,
+        "rotationYRad": 0.0,
+        "minY": 0.0,
+        "maxY": 3.2
+      },
+      {
+        "id": "wall_right",
+        "label": "Right Wall",
+        "category": "wall",
+        "centerX": 3.49,
+        "centerZ": 0.0,
+        "halfW": 0.09,
+        "halfD": 4.48,
+        "rotationYRad": 0.0,
+        "minY": 0.0,
+        "maxY": 3.2
+      },
+      {
+        "id": "wall_front",
+        "label": "Storefront Entrance Boundary",
+        "category": "wall",
+        "centerX": 0.0,
+        "centerZ": 4.39,
+        "halfW": 3.58,
+        "halfD": 0.09,
+        "rotationYRad": 0.0,
+        "minY": 0.0,
+        "maxY": 3.2
+      },
+      {
+        "id": "back_wall_shelf_main",
+        "label": "Back Wall Bulk Staples \u0026 Grains Rack",
+        "category": "wall_shelf",
+        "centerX": 0.0,
+        "centerZ": -4.045,
+        "halfW": 2.6,
+        "halfD": 0.225,
+        "rotationYRad": 0.0,
+        "minY": 0.0,
+        "maxY": 2.65
+      },
+      {
+        "id": "left_wall_shelf_front",
+        "label": "Left Wall Personal Care \u0026 Hygiene Rack",
+        "category": "wall_shelf",
+        "centerX": -3.145,
+        "centerZ": 1.2,
+        "halfW": 2.1,
+        "halfD": 0.225,
+        "rotationYRad": 1.5708,
+        "minY": 0.0,
+        "maxY": 2.5
+      },
+      {
+        "id": "left_wall_refrigerators",
+        "label": "Amul \u0026 Coca-Cola Commercial Coolers",
+        "category": "refrigerator",
+        "centerX": -2.995,
+        "centerZ": -2.3,
+        "halfW": 0.9,
+        "halfD": 0.375,
+        "rotationYRad": 1.5708,
+        "minY": 0.0,
+        "maxY": 2.05
+      },
+      {
+        "id": "right_wall_shelf_main",
+        "label": "Right Wall Snacks \u0026 Biscuit Multi-Bay Rack",
+        "category": "wall_shelf",
+        "centerX": 3.145,
+        "centerZ": -0.4,
+        "halfW": 2.8,
+        "halfD": 0.225,
+        "rotationYRad": 4.7124,
+        "minY": 0.0,
+        "maxY": 2.5
+      },
+      {
+        "id": "left_central_gondola",
+        "label": "Left Central Aisle Condiments \u0026 Pickle Rack",
+        "category": "central_rack",
+        "centerX": -1.05,
+        "centerZ": 0.2,
+        "halfW": 0.5,
+        "halfD": 1.2,
+        "rotationYRad": 0.0,
+        "minY": 0.0,
+        "maxY": 1.35
+      },
+      {
+        "id": "right_central_gondola",
+        "label": "Right Central Aisle Snack \u0026 Noodle Rack",
+        "category": "central_rack",
+        "centerX": 1.05,
+        "centerZ": 0.2,
+        "halfW": 0.5,
+        "halfD": 1.2,
+        "rotationYRad": 0.0,
+        "minY": 0.0,
+        "maxY": 1.35
+      },
+      {
+        "id": "billing_counter",
+        "label": "Checkout Billing Counter",
+        "category": "billing_counter",
+        "centerX": 2.2,
+        "centerZ": 2.905,
+        "halfW": 0.85,
+        "halfD": 0.425,
+        "rotationYRad": 0.0,
+        "minY": 0.0,
+        "maxY": 0.95
+      },
+      {
+        "id": "shopkeeper",
+        "label": "Shopkeeper",
+        "category": "shopkeeper",
+        "centerX": 2.2,
+        "centerZ": 2.12,
+        "halfW": 0.28,
+        "halfD": 0.24,
+        "rotationYRad": 0.0,
+        "minY": 0.0,
+        "maxY": 1.75
+      }
+    ],
+    "shopkeeper": {
+      "name": "Shopkeeper",
+      "role": "Store Attendant",
+      "position": {
+        "x": 2.2,
+        "y": 0.0,
+        "z": 2.12
+      },
+      "facingYawDeg": 0.0,
+      "interactionRadiusM": 2.4,
+      "greeting": "Namaste! Welcome to Shree Ganesh Kirana Store. Feel free to walk around and inspect our shelves or ask me where anything is kept.",
+      "qaTopics": [
+        {
+          "id": "available_items",
+          "question": "What items are stocked in this shop?",
+          "answer": "Based on your store view, we carry Rice Bag, Cooking Oil, Dal Pulses, Shampoo Bottles, Detergent, Beverage Bottles. Walk down the aisles and click any item on the shelves to inspect it."
+        },
+        {
+          "id": "staples_oils",
+          "question": "Where can I find cooking oil, dal, and rice?",
+          "answer": "Staples like cooking oil bottles, dal pouches, spice jars, and 25 kg grain bags are arranged along the main wall shelving bays."
+        },
+        {
+          "id": "beverages",
+          "question": "Do you have chilled drinks or dairy?",
+          "answer": "Yes! Check our glass-door display refrigerator inside the shop for chilled beverages and dairy."
+        },
+        {
+          "id": "pricing_checkout",
+          "question": "How do prices and billing work?",
+          "answer": "Prices are not automatically extracted from the store photos. Bring items to this billing counter with our digital scale and POS register to check exact MRP and pay via cash or UPI QR."
+        }
+      ]
+    },
+    "products": [
+      {
+        "id": "back_wall_shelf_main__sack",
+        "fixtureId": "back_wall_shelf_main",
+        "fixtureName": "Back Wall Bulk Staples \u0026 Grains Rack",
+        "meshPrefix": "S_back_wall_shelf_main",
+        "shape": "sack",
+        "name": "Rice Bag",
+        "category": "Rice Bag",
+        "description": "Rice Bag spotted on Back Wall Bulk Staples \u0026 Grains Rack. Full-height 6-bay modular shelving unit spanning the back wall, holding grain sacks, oil jerrycans, transparent jars of pulses, and spice boxes.",
+        "price": null,
+        "priceNote": "Price not listed in store photos \u2014 ask the shopkeeper at the counter.",
+        "thumbnailDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC\u002BaJAAAC8UlEQVR42u3azU8TQRQA8Pdm2u12W1otbQPloyASjCFi/IhERRPRoARPXPTgxf/Iv4KDJhyQA1FDgqghatIYg4EYAQu1rXzJ2mW73d3xQCIa27QlC53GmfTUNOn7befNe/NSfHT7BNTzIlDnSwBqvVzN568B1jEAE\u002B9nEOtVgIguRFK38QMiiiQWAAEQAAH4z1uJou9amsrMAl81i1KiBP5tGooAbMvMvnhsbWeJW\u002BIkemaaICtNIw\u002BprFTwCzCwdK11YCTQ1csJQEuvLD97whirdAshorvhmByKcgIwNRUJqSIH9pPBhmLso2zXgJLqk/j3yhfAtGoJoAQUj6gDAiAAAiAAR9zM7dcRgNrOLMp\u002BexmARwKptpW4nKEMgCAceG7HbJvZFgAgoaU6mUPfQgdpvPRcLrWsLi9omWRB3WYAbl/AG4kF4j2\u002B1i63zw\u002BOjjKdBNhmYXshkXr5VP26aOra320gUo/si3XGrt4J9V6ikswdwNK11enx1Oykqf0suqGs/O7O0nwu9SW69Ck\u002BdN/tD3J0jDLLXJuZWJ0eLxH9H868nn4ztTI1Zht5jgBq8vO32Um7YFSmtbJvp7cWE9wAGNv4OGeoP6rYb/nd9cQrZplcAGzb1NJJgOrqxe73lGXoXAAQkFDXAcYkjgz3nQBQV0O8G6qMxt/aRZw4TJ1J4sbefiUSq/zzUiAUPXfdkfLsDMAbibUP3avwaKey0jY46m8/yVMhQwz3XUFCV6bGtEyy5CgGUQ5F2wZHoxduIKF8VWKkNNx32dfSkZl7vjn/Tt/M2IbBmL0XN3FLnmD4eM/Zpv5bSnOHg72dy9nm3RtpiQ8/iA3c1bKr\u002Bkba2NkCxtwNQbmxSYm2SMFGpx78IXajSIgUDEnBEHSfqdmNjDEGey9OFmOsRDCuUpeRtZmJ9Q\u002BvOYm/kFNLNVquYulIQhdvmuoWPzd3KQzeU34qeSoDIFE6T4uxigAIgAAIgAAIgAAIgAAc/oUGEer6n7u/AMNG9nt/dh0gAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "back_wall_shelf_main__jerrycan",
+        "fixtureId": "back_wall_shelf_main",
+        "fixtureName": "Back Wall Bulk Staples \u0026 Grains Rack",
+        "meshPrefix": "S_back_wall_shelf_main",
+        "shape": "jerrycan",
+        "name": "Cooking Oil",
+        "category": "Cooking Oil",
+        "description": "Cooking Oil spotted on Back Wall Bulk Staples \u0026 Grains Rack. Full-height 6-bay modular shelving unit spanning the back wall, holding grain sacks, oil jerrycans, transparent jars of pulses, and spice boxes.",
+        "price": null,
+        "priceNote": "Price not listed in store photos \u2014 ask the shopkeeper at the counter.",
+        "thumbnailDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC\u002BaJAAADXUlEQVR42u2ZTU8TQRjH55npvm9LKQGBIoJiNEYJ0QSTJvISgl48evDk1Q/h1/ELeBSjkhAVSYRIkESRqBGCvAml7ba725nxULRFtktpiWTiPMfd2Zn5PfvMf\u002Ba/C8\u002BHh5HIgZHgIQEkgAQQPCLY5GIDtD7MiA2gJqlcAxJAAkgACSABxN3IEBf9LPSkWXCAOUvwEgIQ/DD34L7QAPBj5ZPgJRQU1HHyqyvMc\u002BvrlBimkezCmnY6ANTJb7x8jMw3oBTr65SvadnlsdaRe1hRyt1Syo8v2RgDxvh4APnV78icti434NR4PvN\u002Bytsc0Ts7ShecfOHV23knXzhuT91d7QNXL0J1pQkAYJ4Lih/cvAiQIShNUBGQynlTEdkMkUOJBQSKxzyvPAwhyY4Wz/PDp2tblm2blVcMXYNQnYzUmgoK8FXDsxZaVSBHEEOIcG4z1O2yGzme9MIPJY6TfzrxYnc3HT7IyFBqdDh1Aov4cOLxjI2nosjBB96Gi9F2hCzrbCzN\u002Bp0QBtM07tweC3wDpqG3tyVKaVY19WRU6O\u002BKWDTwZBS5VSa4R/CzOI8yfqFqiVPGNrfThUKArLW0xPtsK3ylNgbgYjxrVZ19KbIY5kze4wash98StLWxlss5h2\u002Btr60sLizswySax8duqap6kgBQwLBbQ7NtBflQDQBjHG\u002BKHTmzaNSmlFHKCMEnBsAjnGsMEDminUGrzX5f3EBlwML72Mm4E5MzTTE7NXhNrdhDGishg/K\u002BAmwoKGR0wvmlAlKqAtQoo6VQIpGtrZ\u002BlVWHbpm1ZjQFgxG5mYVOBJT2YgXDe77B\u002Bp3EZrUNYa5PRGKV3d/DrKP5goCwpY2COmigbcNhgFhlh5REioxWJJx3trUrkQK0eKaw1b2QxysbT/HoOVlS0riAXkMF4h4\u002BSHm8uHmmtQ2T0T\u002Bi6dr73rKFrjcooAEYcgkulzedt/r6NDjdCHCqtUoiMVobv5kaHUrVLUDCA2nomvZQsppdBqdPwswJwp0dNJMrsGLckmk3TCH8wHose1yAGGRrOc9\u002B\u002BZD9OUz9Xpx/Q47ErKaMzeaqOjDf2veVfWe1I0Rf8D838u0diA2T3PosNEIsSsQF6z2liAwj\u002BYU7\u002BH5AAEkACSAAJIAEkgASQABLgPwb4BcIYP2cBJ\u002BUYAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "back_wall_shelf_main__jar",
+        "fixtureId": "back_wall_shelf_main",
+        "fixtureName": "Back Wall Bulk Staples \u0026 Grains Rack",
+        "meshPrefix": "S_back_wall_shelf_main",
+        "shape": "jar",
+        "name": "Dal Pulses",
+        "category": "Dal Pulses",
+        "description": "Dal Pulses spotted on Back Wall Bulk Staples \u0026 Grains Rack. Full-height 6-bay modular shelving unit spanning the back wall, holding grain sacks, oil jerrycans, transparent jars of pulses, and spice boxes.",
+        "price": null,
+        "priceNote": "Price not listed in store photos \u2014 ask the shopkeeper at the counter.",
+        "thumbnailDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC\u002BaJAAAL5ElEQVR42u1azY4kSVL\u002BzMzdIyKzsv6651erZffCU3BhJUC8AHvcOxJvwCPwGrwAB8SVyx7gzAUJgdjZ2enuma6qrIyMCHc3Mw4elVW900iMNC3RUH5otaIyPPyzf7fP6G/\u002B9Of4mBfjI1/PAJ4BPAN4BvAM4P83gNBdhff/hQAAvv5jBvlBYAlE5O5th/ZEmMzgfnoEESKiWu0H7cxMcIBg6uHLX1ye/uQAHETr1qePlerjsV7sIq0vAmjne3jJUap3id3BDDOkRACZOguVYsyUi13swrJYeXLcF1edCH3zelbzGOh7IvT32AxTlyQIEeMw1oBARNQO7Q4zB5G7GxMJCASgS0iDrBu6MxM1AZs7qL0obAjUJUqRj5MqMM2176QfeHcZj8dKkcZszJCOmw6IcFjU3I9FU\u002BThLORi7nCHu\u002B\u002B2Yc5Wq7dfriJ2ECEOfLcvQy\u002BhYxahzSDMtGQzcxEixrLY62\u002BXaVYAqn4/Vnc3czOnh9ObraZAhHnRabaU\u002BPoizYupeS5eq1f1adZp0lLNzIlW9QUhd5TiIlSK953EyKV6kLY5ABR1M1dbv9s\u002BpupzNlW/P9TjpOYIlxdx6OXmtqg6gHkxVRdBlzgENvNczBTuYCZidInNYPao3M0QYuDbfanV3rxdmIiJJKJLsVbLxc2UCEMv82J9x9OszETwUm1elBkpsQjV6u5IiefZavWcTdVjIHfc3JW\u002B46GXEEicjpOe78LhqMzg8ag3d2WalQBmNEmnyJcXMQZShRkuzgOwHrpUd7jaqlkiLFkd2AzShJoSM9NmkMvzuGQ7jLXJXs2/u8njUdfoEXno5WTWm17mRWv1FJkZVR1AjDz0st1I33GK3DSg6iLUJR46ZqawLNrckQhB\u002BOqSm05FcHtXmNElHsf64jqJ8HisMVIMPGrNxWLgB\u002BV683tmMvO\u002BY2a6uy9MdHUR16jA9PI6iZCZbzdS1e8PqzfHQHO2vhMiNISbQQCEQFWdgM0QADdDKU6MEIgJMTIAbv7bXEfNS/EY6OV1SlGYyQFzT4lz8XlRADnbNKkZ\u002Bk66jkv1edaTh7n7cdJ5sftDzdlS4r4Xd5jj7W12cwLMcHdf51lDoCb\u002BhuohoD0ap5mrOhF1HS3Z5kVz1RQ5Z5uXFXxQc2a6HwsT7c5WU/n61Vyr5WJd4r4LOVtznb7jJm3m9gEEIZc1RjCh66UUX7K9\u002BW65vkp9x5e7OCceJx16nmc728o3b5YWs/ueQyB3VPWcDQAzhAmE5pC1ugj1PY/HGgMH8RiZ3g22bNYcUZr216BerFaPgXfbMB51mrXtSISryzQ0oZrXaiIkTGZe1dVQ6mqgu7MgTLnY27vc98IMd\u002By2YZqtSy2QAaChk6bVECgEIkII6wmD0GaQIPT2Nt8fKoAUOQj9fia\u002B2IZp1sjM0adRh0GYCYAQRaHpqOQeeNU1FGWxyES25hhmmON41Nu78unLznVN1xfbAGCaDWZv3sxafbMJfeTX\u002B8UdiclBUNfqrq7FzZEiwUEOGGAgAQwMkEFAMNcKOFoWVvOmizD\u002B\u002Bv4k\u002BGjuTHoCyaTqDgiTuzdLv2s5GHB3IoDJDEntqji\u002BMmW0XJ2ZAORZPTIRzPyeKHds2QAorRuW1dZh5lUIhPHh4wosRASYOwMGqIMA4\u002Ba063mCvipPK7unubs\u002B2eudcuPJ/\u002B0h6ScAeMwO7d348LAl8fl9m7TX5X1lw3uf/N7DAKKPuxr9w1/\u002B1UcNgL756l8/bg38oF/rMo2/\u002B3fL84cSZ4jbz38WNrsPAsBq\u002Be0//u3hq78nyh9Knh66F3/0B3/2l9JvfnwA5XA3fv3rtNt/UJNY3v7zfPN6\u002B8XPfvw7sZu9G1E/0FI3fe5KPAN4BvAM4BnAM4BnAP/nAJAIKL2v3/rjrkgSP0g1ms4uzn/\u002BJ/t/\u002B7snd8Mf//TbL/94uP7sQ11orJb57Ssry4eyB4n99Wecug91oeEQN5/\u002B5H/XjezmN//0cV8p/\u002BUf/vrjBmCaP24Avt0IE7fem6092lPbHgQ3p9Y2XXkhipHMvLWT3U\u002Btu0fWQ4RCWCmfBz4Np/ZTa0SZY39fN4PEQGpO7XOPXKC3nraZL9m2G1H10tgDglrjckjVQzm/2JzHFHhaFOqNPmrtwbXJGvj6Mt7clZxtyRYjbc/jcVZUN1/RtoPKA/SUeDuI7osbNhtJicexlvoIryGvvNhWpA/8BBgRhEnVQSjF5qOOVF98udnf1\u002Bmow2VkJnZvJNU8adhugqpPao1EaluooRTrEgPoey7VqzoIwyCNMjPFvOhmI41YCEJFHzNcrT5O6g4Q5sVyMVUnwonnag3qT192/iApEWoNcHO4eq0eI53vIojOzsI8W0rcd7xkYyJzRxJhGnphkdZ5XokqArbbEAI10pMIm0FipNNBRcgd5t51wkRESJFCoJP41xZGsRNJ0civq4s4DCunlIuB6PoqDb20/r6ZM9OJIvn61Twv9rvXy/6\u002BEtGSzQ1dkhQ5F2sW6fAYOKDRmoZi5o79fTEH0aqNUvxuX6e5moGYxmNlISZKkedsy1G7JO5\u002BcR5YfFnUH9QQIzfO4rSm2ZjRWIjGQO\u002B2oU9c1RrC3ZlMk1YFM53vQgwEZyKMYx16DoGmWc93cTPINNvVeczFuo75MNb9fbm6jDGyO4YhPPJFwLTocapB2B2BackWhPqOt1tJkYZeGmM19GLmpTgRxUDuftLAaR1nFeEucc729jYvsx2O9du32R1dx405Zaauk77jT150MXDXcUp8tg0i3IKKmovwZpC\u002BFwC3dyWoea2\u002BP9RmpgQQwRyHsfYd77ahNeNTYri/vE4vrtLdfZlma5MEzfGWbNOk02IxcghcqrojF0sPjJA7Gl2ZAoPQd5I6vtuXWp0Ih1Fz9mScS\u002B0Sm/nNXd70wkwExEgOLNkIOE5VFbXa/KBtPt/F8/O4LNpY7pQa9YcUV/dojiWM42yqeHtbDqPWYo33dEcuenNbRGi3FXfP2aZZ7w/1YhcbR9Q26TpmIjXvO9kMnBfjB34xCA89Aw5HoyLvD7VZsgONqHQDGgPNpymHRnCoCxMzbvclRR56SZE3gxxn7SLvD5UIOZuIuPuS1ZxT4lJsWfTmrhDhfBdaGmmbEmMzyMyWi7Uw0BipFLkUf/Xt/MmLrsW3qt7ChgO1et\u002BJmYfIKXKM1CXuetG6skci1og2ZkpPym0u1XOxt7f5eNRxrC2DpMQvr1MIlBLV6o2RvdjFn3wxNIRdYhC6xH1iJjqNAizZfvP1VIo3S2ieGuIa0IaBP/\u002BkP9lVS45V3d2bthu/3XVsBnNo9cbgT7MSUQjc95LiSg2vWeXPf/HZ2SaY\u002BTBIStwlruq5WM7u7n0nh2NNgYWx3YT9oTrQuNtmQue72HdSirXw6r4yu0S0xrHqLcAz09CxP2Q6ojaRg1J9WUyEhQmrqzQqm0q1xl4/oY0fieRGzsuvfvnTPnHfsQiFwGtGJBrHao5hEDOoOjE5vBZvww45G4iaYJZsInR\u002BFolghkZEH8a6GcIpeZ1GcszQSgACtdmc0/QIMV1eRFVv3hgjq645RIRysVo9V1d1AsajxkhExClQLlbqI0NOhLONfPF5HwPv79dJh1LtP/7zeHtXjpOugx\u002BEcazjWA\u002BjLtl\u002B\u002B2raH2qrFLrEbm7mpRoznW2kWcjDVIA3uZr7aSZCmEqxnO1Uv7y87kRoXvQ41d1Z\u002BOxlD8fZRmKgUiyGVcPyq7/4qeo7SmkVVc7W4mBjZFPiGJj4MeOaed9LiNzmWmr1XKwlZ2akTmJgJgpCm42o\u002Bjxrg5GLTbO2cLfdhCA0dMKC41GZ6eoimaFUm2abZwtCMbIbXlymYWAmarVJ16189jpj1Nb\u002Bvm43HAIvizU8qwYDCVNKLPrOlf7kS2atuiIRSpGr2qmsMvMWJ5qTAHDDSWRmbu7LWB3oOibg5i634qIUCw8zXKXa6\u002B/maTZzb6Mw/CDHoE/OtDuTpw7eZmQA1GqqT/Tz3ro8UAgCoKo9mdeAOcaxnirFFmS6jh/qi3e4jFPF\u002Bv01L2buwo\u002Bm\u002BJ47MfN/e0D/H3dTvv9L\u002B5E6MfK\u002B4/0XwAwVQEWSeD4AAAAASUVORK5CYII="
+      },
+      {
+        "id": "left_wall_shelf_front__shampoo_bottle",
+        "fixtureId": "left_wall_shelf_front",
+        "fixtureName": "Left Wall Personal Care \u0026 Hygiene Rack",
+        "meshPrefix": "S_left_wall_shelf_front",
+        "shape": "shampoo_bottle",
+        "name": "Shampoo Bottles",
+        "category": "Shampoo Bottles",
+        "description": "Shampoo Bottles spotted on Left Wall Personal Care \u0026 Hygiene Rack. Multi-tier wall rack stocked with shampoo bottles, soaps, detergent powders, and liquid cleaners.",
+        "price": null,
+        "priceNote": "Price not listed in store photos \u2014 ask the shopkeeper at the counter.",
+        "thumbnailDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC\u002BaJAAAEgklEQVR42u2YW28bRRSAz1z2aq/t2E7ibBqaS0uUh0YNICQiiCCtkGjVlxb6yAMSEv\u002BGF16Q4AdQpELFAxeBUCuCoAIUII1KUEJKkzZxHF/X8Xpvw8Mm263j1k4dWEfsPB3NnGOfb3bOnDMH9U6\u002BDUd5YDjiIwQIAf7vABQR4WgDSMmJ8AuEMRAChAABBnHTWVkgUyPR0YxMMArcRcbY3S39p\u002BVKuWa1BSAL5J3Xjp2fGZAiFKGu2OZ6zb5xM/vup3cKVas1wNRI9PzMQCTBd885ERX88gv9P/9ZvnZzq3UMjGZkOUK77axzIjk5KO8/EU0cJRjBnh6zGTAWpOMIIYIeONZmEO\u002B5D2Zet2t2kLckj/k\u002BCT36LmlxVJjNmOUEeQURFCayECAECAFCgP\u002B8GvUBIhRoQdry3x8LgIDvEVg80Kqu1Q62\u002BAKIw\u002BhoH6GDvTxgR7e3y8bmdj1XqudLZq1uA4DA4WScT8f5/qSQSvARieDDe2ccDkDdcJbuat//mp9fKq3n9LJmGZbDnAd1LMaIo0iRaSYlnjoRe3EyOTGiyCIJHsB22OJK5eNv7v14q1Cumo8qvR2H1Q1WN4xc0VhYLn92Y\u002BP0ePyNM\u002Boz4wmOosAALJt9\u002BUP2/aur2UL9QIZazfpufnthufzmuaFLs6rA4WDywNxv\u002BfeurBzUe28UK\u002BaH1\u002B58PrfZyZPpyQF2dPvqt/cKFbOTLajq9ifX7xfKRgAAlR1rPat3HoWb\u002BXq\u002BbAYAEBFJ72F0LnoULhalQQBI9MJLmYjU0VUocPjcdH\u002B6g2SPO2gXwJnne9\u002B6cDz2pD0YSSCXzw5enFVxB\u002Bmedrh/l8\u002BqQ/3Sla/XF5YrutFu/4Ln8MmhyOuz6ivPpkWBBJnIOIpnplKnn47PL5Wu/5Jb/KuyVTRqum07jVcjxkjicTLOjx\u002BPzkylnptI9Ch85yXF4ZQSsQidmUpNTyaLFfP\u002Btr6e1Tfyer5k1nQbAHgep\u002BJ8X49wrE8cSIvJGMdR3I3FHCUoneDTCf7UWMyt7dhuVQ7/XpOYtt/jbjKD0G7j8WEBIeSZuLLjMP\u002BSu4p8WKzRHLXJ3C7AVi7PUVrRNFEUXUHTqoLAZ7M5JaZIouAXxkaHAWB5ZVWJKTElCgCe8tjoMMdxrnk0GgEAURSBMVfZM5dkSYlGDhNA13WH57XqDgC4QqFYkmVpM5uzbMeMyn5BVTMA4M5gjAHAU1bVjMOYaw6\u002Br9FgTjkaPuobL0GMMSKEeAKllBDCc9x\u002Bwd11bwYA/Et\u002Bc/eXGWMN5qjtqG8CYNp714dv9PWmEUYxRcEYu8KgmsEYPTU0SAnBBPsFWZIAQJmOUkIopQDgKcuS5JnTPQBP2TPHBDd3rB2AP9a0csmIp8WHcifPAQBH6V7\u002B2hVcX5sKrol/eEueecPv\u002B3Uag7Bq3VrV9r8cmgD8/nf1o6/WLs2q8YTQDS0JBlDVzC/mNuduF5uUZMOvftCkVqHoREYeSou4C4KcMdgo1G\u002Bv7\u002Bim024QGxZbXKsurlXD3mgIEAKEACFACBAChACPG/8A94PGtWaIMW4AAAAASUVORK5CYII="
+      },
+      {
+        "id": "left_wall_shelf_front__pouch",
+        "fixtureId": "left_wall_shelf_front",
+        "fixtureName": "Left Wall Personal Care \u0026 Hygiene Rack",
+        "meshPrefix": "S_left_wall_shelf_front",
+        "shape": "pouch",
+        "name": "Detergent",
+        "category": "Detergent",
+        "description": "Detergent spotted on Left Wall Personal Care \u0026 Hygiene Rack. Multi-tier wall rack stocked with shampoo bottles, soaps, detergent powders, and liquid cleaners.",
+        "price": null,
+        "priceNote": "Price not listed in store photos \u2014 ask the shopkeeper at the counter.",
+        "thumbnailDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC\u002BaJAAALvklEQVR42u1aSWyc2XGuesu/9kY2N3GRKFGSx4PhjAc2ZoaTZBLHgRP5EAM5xCcffHB88CVIbs4xQJKTEeRg5BAkBhLEAYwkRiaJEwc2EhteZA0zY80iDbWaIiWyRbKbvfzb\u002B19VDt0kmxqNSEqkxhPogWj\u002B//9ek/W9v6pe1VeFn/v9b8KHeQj4kI8nAD7ooYh471W4r0ePPHifz3YBuLSwBCAQAVAAICD2hEOBgIDQmwXcmd1eA7i1Bnt3gD1kiPeRhbvydH/x1hPeEpOBeWuWAJgBgHsPuTu1s4aYAYBUfbMDIBCxCwBRbEnZBYBbs/c87CHBXZixB\u002BlBAHg3AOZtmXbd0s410xYAAmZm2gLAAPTEiD9wI/7wio4AAKx\u002BISVjASSZJOSKrUuZw7nLJuDUZVOkJOCsyGmBUg\u002BMepxiIYBgK8Bqsg4bBblPqcMmoNTnNKS0TJHLpkxRwJlPWcipw7nPRoN12GqwglkCdf/UoakQAgtgyaSAJLPHucO5C3nAqUumSHHAaZGSAkUBZQWKXM4DTj3ONFuXjWJSYCWTAEbgQ7MBBBDAEkgwaaCIhaOsUltecstXKqYyRR6bkNOAUodznzIN1uFcsZVAkgmBUYAV0AJogQ8AAMUHyOTYbCaqTVNT7gOPGuGOZvDB\u002BpB7YEuceZCXOS1y5rMpcupBfkOW77z8yc98\u002BqlywX0MyhbH5qf/89baf736Qrq854Gv/iT\u002Bb8nkgu0qgARCgP5XGYN669Tsl7/w0uhQ\u002BNgM5vT04F/V1s9e\u002BJcBTvd6A9R58IoWan96cmgw6N6mGb1zvZUae/geXeJHT5ZCXwJAqeAOnzneuOAMQPqo5wADoBDbkUG9lf3p3yysrCeHDqAUqq/\u002B4ezZ44XeESsF7SNkPLAXYgaTU2bo0AFkphufPUlo/v/HQoggjiCfQTwaAAjAfbpZLugv/\u002B6pKDl8L\u002BRoHKu6fcbGeCgAQjbx0upmKx0oeQAQePJTLwwf\u002BVmWmLWbd2YhOwQAAeSnF\u002Ba/\u002BY3jv/bp5wqh8xjUOknyH/7g8tD8jwf3OsUAAOdnZ/dcZAEX5MBCeSp1g8dhlyadaSw9na9poL0oANwXgP4vHLX0W\u002Bk9EqIBmYNIUeUgYtQR6hRkC50IdROdDugOKHXQDOhRJGNAi4JAGJQGpEGVoE5RddBNUbXRbQovRr2Jfoyqg05X4ghUDpiCNIAWIO\u002Bm\u002BtxL89Vh7Bl2JTMgLMoUlUGVoJOgToTTQj8WTlMEkXDb6LXQS1FG6KWoUpQZSIPCsCBE2\u002BVQ9mQlenrFexhxV2FsTzKZo8xQxugQImqSiiLhrHKlRgNrWEqFbqMXCS9DnQjXgEyFtihzEBZld\u002B8fRKvs\u002BjmgwdzFwKBMUCWgY9QtdFPUDeF1hNdBp41egk4kXCMUSxwKm3PVq2cqG6GmEDLPNPK2fm1t\u002Blo0wVsE0fvzQkdj8V/xP2lRZqhzlDlKQsWIDKKf2JICnq0ufWZ64cxAvexkAoGZc2vdKB0OWhN\u002B/c\u002Bvn1szZe5xdN3tRYlUdtoDbtuTRnE2ouse2mbu34qry3E1ocPxyGpVhLuYOcD3uppQJZ87e3F2pNnHiqLW4Dqi07LHoPGls9\u002B71Bhd7VSOuZsllWSkVkxlZLD94vjioJcoQcyE1nJC0mDb6J9tjH1j6eVaVnlMsVCUu9\u002B\u002BeVbilclS21NWAAAwEecZA4Dy4eli7UxpRWfoIwoEBoiRxaCUAhBBSqQc8pSN4TSjwOUXRxeFpG8tf\u002BJmZ4QfDYAsTf06AG6zn3006A7vySAW29XzK1Ov1cb/d3XsjdqIk0dlTBHZKUg/VK4r3ECAA5SxICTgXLBAEDmzYZNyWst1g3UMMgOh0A/liWL7mLd\u002BYf1ERnovpprvPST6PtX\u002BfWXTBM3NAgIi4vzayTOFlc\u002BeefO5gWYvLkd0PNmMKCcyzMVASYnbOVDskEhBAEiAuE2bSq9n4U/uTifW\u002BQDCaQZomMJr9dPBsj0xOF/2DAIwQ5YRWnB9mWWYEfqS\u002B/O4bcO60Rn8u6W5O\u002BlgYp2ijDOWndzlI1WhvlkoynjCrU84G0UZ3\u002BpU390Yqor1AkQmtthhJ4c45W8tP/fjtRmNqSGsxd6NDb9ed1wky3Ajrvz92tw70fSYU//CxA8\u002BO3bxpco1ZrqVVHdnwIetQgCg0P5S5eq54YVxv\u002B0Ia0jU0vAnjSnZYV/16hwgIEA4KVa/Vx/96vo5JaxA9mRSlHFVNlOjrifHNmwRkX\u002Bj\u002BtbLQz3ap6QuXmxN3DXlo1Whcbf\u002B\u002Bck3RrztEJfKzuZxf9MgY9/mCYCPF5Zm9drX1\u002BZuy\u002Bq5E2\u002BeGVgPdUaM67F/YbX\u002BnVuzm2n4o8aZ6aA\u002B5rZiq7979/RmXjhyG\u002BhYt5YEVTfdMk4ghttJ4Y3W6KeGrmm2TAwMFgAMF2T6K6W3K9N8eqi1DW44TE8Pbmq0/3B17t1o8ms/94oyWjfFdVO0LB4uUjwAgA1T/IvFV365cu1seLeossjq69HQhebJufCKTNmVgCgQgRlIcWZ5MRvUeZu5tTuqoBG//kzl5nPB4sfKty3jm82RK9HIpeZkwwRHC4ABVrKBf6p9QgurkCyrDHQo0uODdU\u002By6KvuSUQNMCYa316Yvbm5MltdDp2cAYpOIpFfGr/zseJy0bASAACnCo1YLlxsTnzt8itt4x2tF\u002Bp\u002BWpCGNYEAFIb1lWSsaVROnFjZznUt88kaDTTlRdOylsRcMnHShI3MHR8wrhZaAjJBxgIRGHJm7SIj/nD1ZGzdI/RCO8SE6DwbLJ501xLWb8dTV7LJf6y//GrDeCKTyC5mfzD6H8PuJgBMeZ0hbgWBZICkGGnZ\u002B3duIDO0cUxZzrUsvN0a\u002Bu6ds/Ws8DgOsopsfWn0\u002Bx8vrUpBDNAwl1/deHo\u002B/kjb\u002Bm0KLKmS6OzE0tgt9gICyJjThBxXdF\u002BnG0jlyaWN0l9em/t5a9iwfMh84KBfmHFXnymvWJdBIQoMKf/t8OI5WIjJf6s59p93n42t925cnfbrCjGzpHQPjJNDVKPz5pgfcKBMK3OuNwZvtcvDQbvsxu1ESeI41xt50Mp9y0cG4K4tNpU/Wci6crkAAUNsklGVjfuN2dISoyrIJEdMDQNCoHvsZWrxfP3E11d/NWEtgQKV/M7M/O\u002Bdmi84hhijhO2mFalcz/z5xrF/qz1T359TOjCApWz4b5de\u002BK380rjfKahEI1lmKTAnFginStG2e2APrjQKb6\u002BOV3UnIuftzuTr7ZkW\u002Bd2U8pXxS7958obuxUvsFiBVCOum4uTTQbuT639eff5IABCL843TP2ueKOtowl17qrAy6ncAxWpSzFk\u002BX7k95EYKKbJ6Mar86\u002BrzlztTAolY0HauBoDIFTdSYpeiCAk5QGrxZqd0uT12pNEoxuTGqbeSVV9vfUQKZkBiAYj/fjcpykShTdht2SAlp4v5Hs/IjOdXZ14cu3VyoNXlidMcX789fHm5eisevBqNbOz7UMOJuT/\u002BQJo9EGgiXJsbvTpVrKdWvbM\u002B\u002BtPadDvzDtrscf83IBDDQAvRBwDuAQCP3q3ShLHvrI6KWs4EllE4UNJ93SqwA4CZO5GxtG8VGqy4f/TFZ4cq3ka9wcSA6DoOA2eZ2dXthOg6GgC7U67jhGEoDlA74PsUsO43247Mn/31xZvLrf0C0ErMTBbHhvzvL13KsgxRFIerzNRorO8uSYjicBUAmGmzUS8OV2cmBh1HHzr502wbz5EPY8RERESIwMzETET31FS6tY/uFDMD/GKUmIi5FZmgowaHxqy1COgXAmYeRrdfhRAxCINuNQWEH4RBJ\u002BHE5IfTNtd32eoY\u002Bz69fff3QlrJ48eKWok\u002BLwQ7RgzvNWJ4qJYz2N1yBjuGCwTbRC8TES/eaSeZuY8XKoReL2CGraY/RABc2Uh23OiWcH2dgH1uFHY1/W1dv9/\u002B7iZ3AXb3zN3DTnfnCYClkqHC7R5AgC4AVs88NfWgTkqEh221xAN3UO5Dl967QCkl4XH2iB324ieV\u002BicAHnH8H2YvsQ9KpCP/AAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "left_wall_refrigerators__bottle",
+        "fixtureId": "left_wall_refrigerators",
+        "fixtureName": "Amul \u0026 Coca-Cola Commercial Coolers",
+        "meshPrefix": "Fridge_left_wall_refrigerators",
+        "shape": "bottle",
+        "name": "Beverage Bottles",
+        "category": "Beverage Bottles",
+        "description": "Beverage Bottles spotted on Amul \u0026 Coca-Cola Commercial Coolers. Side-by-side vertical commercial beverage and dairy glass-door refrigerators.",
+        "price": null,
+        "priceNote": "Price not listed in store photos \u2014 ask the shopkeeper at the counter.",
+        "thumbnailDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC\u002BaJAAADXUlEQVR42u2Z32vUWhDHZ\u002BYkaTfZttld22tpdW1FEFEREUFF8dfqRXwU75NwxT/Df0N8EMVnwQdBQRRRrAqWPqnIlSJV9JZ6tZXW/ZHsj5zxwVJXm2TjdtF78MzjJBzymTPzPXMmODo6CiobgeKmATSABlDcjDSi2gBnUym1AUaIdA1oAA2gATSABlD3IGPVAS41GmoDjEmpNgAp3o3i5Yvn1QZ49\u002B\u002Bk2ikU6i2Vyq\u002BnXlU9v71F7bSzbv1Iqrv71wCUSuXr5y44jyesdgXKs6x/CgeOnzllWdaSMwgCjtFsBEGEP16QIQCvp145jye21WptR4V9f/z\u002Bw5ljhXx\u002B7RdPxfMfjT\u002BtRG\u002BpZRq7dm51e9MdAKh6flTs6wDzzHPMNYBuxBxAH6IREk0wa/Vq9WsIDCGGBnO1Wj2yI0AsFYu\u002B5y15hKBsxhVCtFMDy60B8ELK\u002B1JOMReZAwADoA9xA\u002BJ\u002BIdYjxvcklYp36/bd\u002BfmF5KF13b7Tp/5y3d4OANQB7gTBjSAofuv0mN8xP2c\u002BIcQuophY2Xbq6JFDoTuAiKsHsnbq\u002B4pHIjvBwCERwISU14LAi3j6kflKo\u002BEaxubo\u002BUAg5Ye5Bd\u002BvhiQP0dDgQE9PupMy2mw\u002BwJiUXuw7CwAPpNxIFLVcEASz72fK5Uro05npN8uduWymcGhvs461CVBmnuXWPet/zLXo5YjI7ett\u002BTUIQGJRTHt7epKoamsACzHJ6MsOk6Nmk2hJbNE4EtGO7ZsG\u002BrOdTCEHYAvR2yCQsatsQzRjXmglo0sF7fveh9m5JAKaFIAACkTTzE9keOctAHYT7RECOySjCQX0B1Qog/i3EDcRx6VcYJZNn55F3Et0WAgnPsGiZXS5pDqObSee2CY9yDKIJ4XYRzTF/IbZZ3YQ84ijiP2ILTc7RkaXS2rasVdUA0TEYeVvAAwjDiNyk2hEtkOI1HQsxMvoolpYZuHgvlzOXek5MDg89Gzwj49vp612m7kKQGndmv7\u002BVV/rhCiXzdh2XGKYpmmaBqz8QsPMky8mn90bq5XK7QGkMu72wwfyI/lfeSNjZm535III\u002BLOu2ka9WFT7Tnz12J9q34k/Tb5U/C9lshP7/wuQ7\u002BpSG0DtuZz\u002BP6ABNIAG0AAaQANoAA2gATTA7wzwGULgLRYDLF0wAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "right_wall_shelf_main__pouch",
+        "fixtureId": "right_wall_shelf_main",
+        "fixtureName": "Right Wall Snacks \u0026 Biscuit Multi-Bay Rack",
+        "meshPrefix": "S_right_wall_shelf_main",
+        "shape": "pouch",
+        "name": "Snack Packets",
+        "category": "Snack Packets",
+        "description": "Snack Packets spotted on Right Wall Snacks \u0026 Biscuit Multi-Bay Rack. Continuous multi-bay modular shelving unit along the right wall stocked with snack chips, namkeen, biscuit stacks, and boxed foods.",
+        "price": null,
+        "priceNote": "Price not listed in store photos \u2014 ask the shopkeeper at the counter.",
+        "thumbnailDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC\u002BaJAAAKp0lEQVR42u1aS48c13X\u002BvnMfVf0acjikhpJJU49QtJLAWQTxylCcIDsB\u002BQPZZpVl/oP3/gv5CQGySJAAQbZG4hixZDiybDlDUZQ4fMxwurset\u002B45WVTNTA/fQzXHNsCLQvWt29Vd31f3nsc95/Cn//03\u002BH1ugt/z9prAb7t5Mz264ImPUzQ\u002B9eJJzR75PGWzEz/0e/c/JiGkCEisnikUggRJCo77Q\u002BfkAZAAQRIYRgYyBgPMDrsGe\u002BIBmMLMzKD9iB72FWbWD6rCDJqHEd/U90XghCIQgQhFYH3faAIICNIGTEKe5DnwkWMyBJ9CoAc/gDtEadZjMoMSBlMDrb/fTGEKVaiZ9h01VWgeOq\u002BF\u002BDWBl28GGPzvKLIMKNiSHaQBE11jVhMtuARqSkVWYEt/prAUUCADCWiIBNRAyx4TK3BONMAcqIgGrIkENux/wkwoqCd0sF/XVA7IjNYSHSyBNa0F5rCKtoAtgL7TAhWtARKQwI7Mh9xObxr8c2BlMIPKhla3Uc2TXFH5YAbmRAtWRAV0QE3rgAR0PSsOf9U3B4yA0TPlMuXJ7TTeE74AHx8ORAw\u002B0ydKpq8pHV1NV0NaSk0mHJxH9f3vXXzroxA2zmCt5a66/\u002Bt/a/7lPy7sPH9O/JV/HFEpGcyA8pEVBiB7W/zhlWvX/64oLp2ZvEy\u002B\u002B\u002B7n\u002B3dmX/881Hz\u002BDDz7ji6a274W44VhZVmr\u002BReG9hXAds7dIMcAQpgVl99P5cehdi8rA6vOmciRj2a2V1U/Ur2zdvjkdDz5oXPvDZfijN9EiJ8l3QmvZAbSS6ih167Eb31D83LL9WV2PafcF62VgNmKqG0U5d/CqleAP4i8sfJQXQ8B3zLfu9WlhyGeB0COQvjwlduyXDV3f7PRcA0EXOLkJ7\u002B5\u002BeY/XHrvoxCmZ2GJc33v5r8XP/5ZqJ4vovz1R995/goi5hd1fm2io3AGBNh2k53FxteHbsEzpeaFZICG2a7MdiuwOiPlQkJgweBgAeZgwTSaeuTSNFourIuWg/lTG7FvqGMcIIAHvMEDBRDMSiCajWBjs2g6hkbTEhpUPTRYJtRZFigs48Tu3q9H\u002B/EQlgOjIYAFUIClYQIWhmnvRRsmhgAbmXmYhwWYqAqMMPZxikN8BtMjrNDDCAX0hL71z/OCYAJ4gwMCLBoDbAQWhhE4MYzAGVCYTMARGI0lEcFo4oAwmErjibBKvwEaOna4lbGX2tCkmUJgERbMCujIEGBTs5GhBMaGokcGlsYIehqgc7FEN7W4qS48GuTq9zpYiQtpRm4JQIKt1wb6L/66ojdGigeD0VME4o6DXJQhbte7pFoz/dfY3YlUdt7S1Wb6vdoVT3112vLg89DejLYUEJjkeLUZXUlckxPj04aKwAkgQ7zt2W8oz0V2Y8yudx\u002Bb2yEva1c8ReYV\u002B/9T6C8nwQ7xHqC7U86XB5PrjWENHsmphThs5fa7i2onohGMNV5v/Iat\u002Bhy5oSaQ8AWMSHdCtBNv26nsfzyqb0cX4Lab0dUWzs6OAB3K6y3eay2RhPM8krx2T5a/KPVeQEMQLNW9keK1JrUiy0AjAFWrOx2FEPcLAu1u\u002BXD5cOOD\u002BowImKLdd919n\u002Bf0cydLZ4Zc5HC1nb6b55\u002BUYWfsj5ZFDd2L\u002BsFi4wcHza5L\u002B275RcQ8tmbTMMxJpHT3o2mtmbmlKhgUYq\u002BEgLZMn43912N9aGVmdOw6a\u002Bvs4fJOePh58m93abvmfkAiABTKrTR7ry3OaTynZgme9qtRzqYG4bDkUsWD/x1jv5DkDdCQ8EYVtpsXpHEKAu1Xsfhy6iEdOiG6bKnOY5FeY9pXLlXt5K\u002BWroC2JOFKCxOjO9buo6vN/m4le65WxEIApKTuoWdbliN/FERI/1e2cj9sN\u002BteQpk0goilm9cZ2SZ9lOvIHO\u002BH6paf3eiKmYo7kR9o7snyU593HaqONcQhZwMQiUxmgxmO/8qIzPUvofBm0\u002Bwt5HaZlOONoK1anY7nx7GZOvny/IMH6i/V595fhtIOhZvzfx35vdj7PgY0SQ0SPDu1GmCrmhMdJVBHSS8t43ZjayfgSsvbVf7Mu1l0RFPlBIMiCjORNn058wTQQm/Fh8SFP1rQAUCuiYWTVUeTrATmKU5mYViEamhShxv7o8upT96sf1Nv912ZhYp2mUeNTbwcmN5r8z1VlsLjP2W6F3M3DBSXNPxZVU1TpVapLczmG51N4KL4Q/RmUDMV8JS\u002BxunUqH\u002Br63YSFqjMSrpAFNEbkIguGcJxHtFtJPF2ZDrctuVtpyEAULMiRBqqLnOz9oXlhnmvDMG7IN3XszzdZ9RXQ2Ar65/PbdfHBunTSVH73vMoDLqXqqLz3kGMm835G0s58h52wt5Pp1MpORledlXncRTngStp8nY9v1kizzwFgJ9Pqq/a8tuLV2XIWCJe7Vy07sK8\u002Bnnp9jyUVqi81Z7745ZC8QwTFW/NgaSFA\u002B3BJ2V7Hxx1zhFEk9SBc2vLP1iMrrQgtJFwuJiFtOfFQ1\u002BKgKG943WnkHmgwaY5vF2P/2KhlaCDG1ucmrjjNOvBzaL\u002B5Yytb7vc7eWN0omQhpxNsjlPbDbFdmMJJgjnU7rdRfMAErLbbNZPIDfUn00mVTkI2ALVg\u002BB/sF9sap8S7hZMd53VdFOLl7S6XcQUQTRV3izDkY53wuBlf5HCTVff2oDANpO/UfOdB9XtCZS4uCgutrZ2AhKsu9w0t5xrHQANijcbPxqy79WOTz8ZuwNHZRJrNjv3TptGNWrfaC7I4I41i2YrMsZdGKzcMjQHLn44Ly490Aw67VPzayZAh/KDWq\u002B1eelI\u002BKmGmUoAwG7O9j/H5TwMBtmI\u002B7EVO/eXe2aM\u002B/Lwk1F1EPpgeQ4dQjfVeMKE105bhLFBDveZr0KNUuBnKufsqNRgeKOJbB9T3Y04b2Gmowt5\u002BkZXPXDNQsRZcb4TYvHjnL4qpBMQXZHx/jKcU\u002BDsgrsnXYwNbd9tuk/FqwxJXq/hO40fD28yjM2Pu\u002BnKpt59WNW7TbcvEMQLnZsp\u002BKKmd/0E6DH507q5mJsdj1o41eLdNPl2fsauV6KN3sx6Oa8We6x3BkRkLCKrm3o\u002BudyGJCRi8j5wHTCIc5RjtfPU2BiPPAY7lgcOlyKHlTlHFigvgfyiBJzbvHjp753bWiwWddP6ENq2BVnE0LSpf1KMoa1TjCG1KcbQtgnE1uZ5ijxaO2Xg45K5is5WB\u002B2RQTOoLu/e/VHT7LwoATKE8Lb3lz/71adf3p5fuji5s3tASt8B0Pd37y6Ozv0NH37/nejCE4OKfGzwxX021QOyeBkZMDNVVTNVJfuqI\u002B1nQFe\u002BOrrhdyfFpKpz1YOLWzHGC5PJaDrZIjkej6aTLQAkJ5PRbHph5bxF0rkF4F6i9O3pKaEezfyJAgCA//xP33q85My5EOO3nIvkIMQrhXRD4vgJMo1jX\u002BiRFWIYQp/HJWfHx/GIGmBDNNcwBHfNoJqb9oucm8dLznwIMwpcD7THKqCgy3fVKAR6LdRDJ4QEVwk8gv6wZg6P1czhBAEcVfatHgqDaV8nB5haX1qnCjKICyQoRoVwGPebF/8Eqw97SgmmrpSwEIfzyVMkHO1UhZgy2H5iCK/Yk35igBc5tS2zFwBlWHP2lU8ZfJ2pf03gG7b/B2mUGy5kT2sHAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "right_wall_shelf_main__packet_stack",
+        "fixtureId": "right_wall_shelf_main",
+        "fixtureName": "Right Wall Snacks \u0026 Biscuit Multi-Bay Rack",
+        "meshPrefix": "S_right_wall_shelf_main",
+        "shape": "packet_stack",
+        "name": "Biscuit Packets",
+        "category": "Biscuit Packets",
+        "description": "Biscuit Packets spotted on Right Wall Snacks \u0026 Biscuit Multi-Bay Rack. Continuous multi-bay modular shelving unit along the right wall stocked with snack chips, namkeen, biscuit stacks, and boxed foods.",
+        "price": null,
+        "priceNote": "Price not listed in store photos \u2014 ask the shopkeeper at the counter.",
+        "thumbnailDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC\u002BaJAAACpklEQVR42u2azWoTURSAz7lzb5JJMtRGRBrsQqTgxoKoIK7ajRvXbkQEH8EnceULCHbjzxMoFBSrFVRchbTFLkqjrU2JTTIzuT/HRRuqmEgm0WZuvXczzDCL8835n3Pwy0YVbD58/0KkgIxNgiMiigMAIrW98ShqrgDZIj0Iv3x6\u002Bi7zfA4AQCZqruDyO9GwQ36Vh/DyDJ1RhyYEBKIB2S07VMAmQHbtnYHlh/98450siwtzyLw0SywrS7K12huAlcq5uVvIM\u002BkVn8g0tmD1EOB4mVD3aB2\u002BNLqWrsjJStyfBxADAJBW4aKO36cr8ohzXu7afvL65bntJuQAHIADcAAO4P8G4H0St48sSFkLmQfAwQBQZII7RO2UtZFZZP7vTS/vTcunMK319LH2AVPfjBYXUt6R6dpaXwC9s6kXFyz47BMuD6Q\u002BDwAA81gwCWnwB0OmuQtaJgNgwWTh5j0M8uMHiFXr6QP9dT2xBjDIY8DHD5DJgMddMecAHIADcAAOwAE4AAfgAByAAxi8odHKbO9gWBi7iBRLknFiALO323pyH5ClYrodh8k1QIailpUmhH4xe/E65kY1HlVbk5UlIBqHD3ABI29MIBfIxSBLVETU76/JUAAeZ6UpVjgxIoB3ajozOz/Im6ZeC188pE74lwBkrD5/wuzR/RGiqIVBCY2iOKT295F9IJMT56\u002ByYukofTF75QYAyOpy9OpxIrfpAUCdSFbejKIB0/imt9Yh\u002BQ4hxWFSp\u002B9lQiLLz86O4gNy7YOsvv3X8ac/gFamXqP23vD1SVDy528Pqq69eufj8z/k2qHCqJKgOrbWQhQ2o9fP7CvmVAHYhB1Cq\u002BLhyJgfTIbz5ejSjDT2rB4H04geAOD\u002B9rrRIZECm3a/Peb5AMi70wzf0obmB8HH7Khky0aGAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "left_central_gondola__jar",
+        "fixtureId": "left_central_gondola",
+        "fixtureName": "Left Central Aisle Condiments \u0026 Pickle Rack",
+        "meshPrefix": "R_left_central_gondola",
+        "shape": "jar",
+        "name": "Spice Jars",
+        "category": "Spice Jars",
+        "description": "Spice Jars spotted on Left Central Aisle Condiments \u0026 Pickle Rack. Double-sided waist-high gondola display unit holding sauce bottles, pickle jars, and honey tubs.",
+        "price": null,
+        "priceNote": "Price not listed in store photos \u2014 ask the shopkeeper at the counter.",
+        "thumbnailDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC\u002BaJAAAL5ElEQVR42u1azY4kSVL\u002BzMzdIyKzsv6651erZffCU3BhJUC8AHvcOxJvwCPwGrwAB8SVyx7gzAUJgdjZ2enuma6qrIyMCHc3Mw4elVW900iMNC3RUH5otaIyPPyzf7fP6G/\u002B9Of4mBfjI1/PAJ4BPAN4BvAM4P83gNBdhff/hQAAvv5jBvlBYAlE5O5th/ZEmMzgfnoEESKiWu0H7cxMcIBg6uHLX1ye/uQAHETr1qePlerjsV7sIq0vAmjne3jJUap3id3BDDOkRACZOguVYsyUi13swrJYeXLcF1edCH3zelbzGOh7IvT32AxTlyQIEeMw1oBARNQO7Q4zB5G7GxMJCASgS0iDrBu6MxM1AZs7qL0obAjUJUqRj5MqMM2176QfeHcZj8dKkcZszJCOmw6IcFjU3I9FU\u002BThLORi7nCHu\u002B\u002B2Yc5Wq7dfriJ2ECEOfLcvQy\u002BhYxahzSDMtGQzcxEixrLY62\u002BXaVYAqn4/Vnc3czOnh9ObraZAhHnRabaU\u002BPoizYupeS5eq1f1adZp0lLNzIlW9QUhd5TiIlSK953EyKV6kLY5ABR1M1dbv9s\u002BpupzNlW/P9TjpOYIlxdx6OXmtqg6gHkxVRdBlzgENvNczBTuYCZidInNYPao3M0QYuDbfanV3rxdmIiJJKJLsVbLxc2UCEMv82J9x9OszETwUm1elBkpsQjV6u5IiefZavWcTdVjIHfc3JW\u002B46GXEEicjpOe78LhqMzg8ag3d2WalQBmNEmnyJcXMQZShRkuzgOwHrpUd7jaqlkiLFkd2AzShJoSM9NmkMvzuGQ7jLXJXs2/u8njUdfoEXno5WTWm17mRWv1FJkZVR1AjDz0st1I33GK3DSg6iLUJR46ZqawLNrckQhB\u002BOqSm05FcHtXmNElHsf64jqJ8HisMVIMPGrNxWLgB\u002BV683tmMvO\u002BY2a6uy9MdHUR16jA9PI6iZCZbzdS1e8PqzfHQHO2vhMiNISbQQCEQFWdgM0QADdDKU6MEIgJMTIAbv7bXEfNS/EY6OV1SlGYyQFzT4lz8XlRADnbNKkZ\u002Bk66jkv1edaTh7n7cdJ5sftDzdlS4r4Xd5jj7W12cwLMcHdf51lDoCb\u002BhuohoD0ap5mrOhF1HS3Z5kVz1RQ5Z5uXFXxQc2a6HwsT7c5WU/n61Vyr5WJd4r4LOVtznb7jJm3m9gEEIZc1RjCh66UUX7K9\u002BW65vkp9x5e7OCceJx16nmc728o3b5YWs/ueQyB3VPWcDQAzhAmE5pC1ugj1PY/HGgMH8RiZ3g22bNYcUZr216BerFaPgXfbMB51mrXtSISryzQ0oZrXaiIkTGZe1dVQ6mqgu7MgTLnY27vc98IMd\u002By2YZqtSy2QAaChk6bVECgEIkII6wmD0GaQIPT2Nt8fKoAUOQj9fia\u002B2IZp1sjM0adRh0GYCYAQRaHpqOQeeNU1FGWxyES25hhmmON41Nu78unLznVN1xfbAGCaDWZv3sxafbMJfeTX\u002B8UdiclBUNfqrq7FzZEiwUEOGGAgAQwMkEFAMNcKOFoWVvOmizD\u002B\u002Bv4k\u002BGjuTHoCyaTqDgiTuzdLv2s5GHB3IoDJDEntqji\u002BMmW0XJ2ZAORZPTIRzPyeKHds2QAorRuW1dZh5lUIhPHh4wosRASYOwMGqIMA4\u002Ba063mCvipPK7unubs\u002B2eudcuPJ/\u002B0h6ScAeMwO7d348LAl8fl9m7TX5X1lw3uf/N7DAKKPuxr9w1/\u002B1UcNgL756l8/bg38oF/rMo2/\u002B3fL84cSZ4jbz38WNrsPAsBq\u002Be0//u3hq78nyh9Knh66F3/0B3/2l9JvfnwA5XA3fv3rtNt/UJNY3v7zfPN6\u002B8XPfvw7sZu9G1E/0FI3fe5KPAN4BvAM4BnAM4BnAP/nAJAIKL2v3/rjrkgSP0g1ms4uzn/\u002BJ/t/\u002B7snd8Mf//TbL/94uP7sQ11orJb57Ssry4eyB4n99Wecug91oeEQN5/\u002B5H/XjezmN//0cV8p/\u002BUf/vrjBmCaP24Avt0IE7fem6092lPbHgQ3p9Y2XXkhipHMvLWT3U\u002Btu0fWQ4RCWCmfBz4Np/ZTa0SZY39fN4PEQGpO7XOPXKC3nraZL9m2G1H10tgDglrjckjVQzm/2JzHFHhaFOqNPmrtwbXJGvj6Mt7clZxtyRYjbc/jcVZUN1/RtoPKA/SUeDuI7osbNhtJicexlvoIryGvvNhWpA/8BBgRhEnVQSjF5qOOVF98udnf1\u002Bmow2VkJnZvJNU8adhugqpPao1EaluooRTrEgPoey7VqzoIwyCNMjPFvOhmI41YCEJFHzNcrT5O6g4Q5sVyMVUnwonnag3qT192/iApEWoNcHO4eq0eI53vIojOzsI8W0rcd7xkYyJzRxJhGnphkdZ5XokqArbbEAI10pMIm0FipNNBRcgd5t51wkRESJFCoJP41xZGsRNJ0civq4s4DCunlIuB6PoqDb20/r6ZM9OJIvn61Twv9rvXy/6\u002BEtGSzQ1dkhQ5F2sW6fAYOKDRmoZi5o79fTEH0aqNUvxuX6e5moGYxmNlISZKkedsy1G7JO5\u002BcR5YfFnUH9QQIzfO4rSm2ZjRWIjGQO\u002B2oU9c1RrC3ZlMk1YFM53vQgwEZyKMYx16DoGmWc93cTPINNvVeczFuo75MNb9fbm6jDGyO4YhPPJFwLTocapB2B2BackWhPqOt1tJkYZeGmM19GLmpTgRxUDuftLAaR1nFeEucc729jYvsx2O9du32R1dx405Zaauk77jT150MXDXcUp8tg0i3IKKmovwZpC\u002BFwC3dyWoea2\u002BP9RmpgQQwRyHsfYd77ahNeNTYri/vE4vrtLdfZlma5MEzfGWbNOk02IxcghcqrojF0sPjJA7Gl2ZAoPQd5I6vtuXWp0Ih1Fz9mScS\u002B0Sm/nNXd70wkwExEgOLNkIOE5VFbXa/KBtPt/F8/O4LNpY7pQa9YcUV/dojiWM42yqeHtbDqPWYo33dEcuenNbRGi3FXfP2aZZ7w/1YhcbR9Q26TpmIjXvO9kMnBfjB34xCA89Aw5HoyLvD7VZsgONqHQDGgPNpymHRnCoCxMzbvclRR56SZE3gxxn7SLvD5UIOZuIuPuS1ZxT4lJsWfTmrhDhfBdaGmmbEmMzyMyWi7Uw0BipFLkUf/Xt/MmLrsW3qt7ChgO1et\u002BJmYfIKXKM1CXuetG6skci1og2ZkpPym0u1XOxt7f5eNRxrC2DpMQvr1MIlBLV6o2RvdjFn3wxNIRdYhC6xH1iJjqNAizZfvP1VIo3S2ieGuIa0IaBP/\u002BkP9lVS45V3d2bthu/3XVsBnNo9cbgT7MSUQjc95LiSg2vWeXPf/HZ2SaY\u002BTBIStwlruq5WM7u7n0nh2NNgYWx3YT9oTrQuNtmQue72HdSirXw6r4yu0S0xrHqLcAz09CxP2Q6ojaRg1J9WUyEhQmrqzQqm0q1xl4/oY0fieRGzsuvfvnTPnHfsQiFwGtGJBrHao5hEDOoOjE5vBZvww45G4iaYJZsInR\u002BFolghkZEH8a6GcIpeZ1GcszQSgACtdmc0/QIMV1eRFVv3hgjq645RIRysVo9V1d1AsajxkhExClQLlbqI0NOhLONfPF5HwPv79dJh1LtP/7zeHtXjpOugx\u002BEcazjWA\u002BjLtl\u002B\u002B2raH2qrFLrEbm7mpRoznW2kWcjDVIA3uZr7aSZCmEqxnO1Uv7y87kRoXvQ41d1Z\u002BOxlD8fZRmKgUiyGVcPyq7/4qeo7SmkVVc7W4mBjZFPiGJj4MeOaed9LiNzmWmr1XKwlZ2akTmJgJgpCm42o\u002Bjxrg5GLTbO2cLfdhCA0dMKC41GZ6eoimaFUm2abZwtCMbIbXlymYWAmarVJ16189jpj1Nb\u002Bvm43HAIvizU8qwYDCVNKLPrOlf7kS2atuiIRSpGr2qmsMvMWJ5qTAHDDSWRmbu7LWB3oOibg5i634qIUCw8zXKXa6\u002B/maTZzb6Mw/CDHoE/OtDuTpw7eZmQA1GqqT/Tz3ro8UAgCoKo9mdeAOcaxnirFFmS6jh/qi3e4jFPF\u002Bv01L2buwo\u002Bm\u002BJ47MfN/e0D/H3dTvv9L\u002B5E6MfK\u002B4/0XwAwVQEWSeD4AAAAASUVORK5CYII="
+      },
+      {
+        "id": "right_central_gondola__pouch",
+        "fixtureId": "right_central_gondola",
+        "fixtureName": "Right Central Aisle Snack \u0026 Noodle Rack",
+        "meshPrefix": "R_right_central_gondola",
+        "shape": "pouch",
+        "name": "Snack Packets",
+        "category": "Snack Packets",
+        "description": "Snack Packets spotted on Right Central Aisle Snack \u0026 Noodle Rack. Double-sided waist-high gondola display unit holding chip pouches, instant noodle packs, and yellow ghee containers.",
+        "price": null,
+        "priceNote": "Price not listed in store photos \u2014 ask the shopkeeper at the counter.",
+        "thumbnailDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC\u002BaJAAALRUlEQVR42u1aS49cx3X\u002BzqnHffRjhsMhRYqkKTGKSSu2lCBWIiS2DEMLv5DAywRJVsnCyTKr/IFsnI2BLLPSLg8gQBAgToAYhAFHUgJLkCVKpixTVkTRICmS8\u002Bjb3ffeqjoni35Mz5AUZ0Yc2kJY6EVV9b3d56s6rzr10Wt/\u002BEf4JDfGJ7w9BPCLblZF5gPa76/s70Xd798tvmjX37xAABMxQAATCJj0aTZJoMVJmk5OhlgcAiAQFobzv9RpR\u002BfD6Ud3DFUBmQ4X\u002BqqTjiimk6oC2GbtFgOGiAGeIdFZf/Kvi0IzbYHhha94C9JHAlCdy7pDskWxaPL87GEBRFXu1HloxL9wI/4Ey04A/XICIMAADLJEDpyBPJlctUvIQH2gQ9wn6oNysg94wcCAARyQERxQABlRByiJOqBDhBxYBrqEEtQhZKCS4IAM5AgGZLa5CHt/JJuLZUlzQgbNQSVpDixBS9I\u002BtA\u002BUpEtQD3RJc8AD\u002BXSZp79A99EGZmKRATlqRlpbL85OYgLN19QBy4QC1CN0AA\u002BUpB7wgAMMYGaRIgAbwMYuHEuWOmdD\u002BQST2QUAd4zZwxZkS\u002BKC7BJxQWaZTB88UbUcg3cw/tlvrX71G67ffwC6lsbjW//9n82176988d57Yk/\u002BbUGW2IMcYGmHhgFIIx3\u002B8OTpb/1FdvTIA7OXzhNnfvbC9d5n33IrdO8d\u002BOgn4qYaf9ofXpnG1KaVH1/Upj0Al27MubPUKQG4Xi9b\u002BXS4ecGtmI8dBxQgBk1XQtfXx9/\u002Bjly9fv\u002B9VL9b/s1fm1/9lemQjcpBBDJVhID2AHagDVB9eKD5f5ELEYHp/stCdDAAaNsZiJb62Z//GUbj\u002Bw/AOX7k6IKxyW4C870B2C6l\u002Bkrc3HTLywCoKNyXn3sAsaxZe6\u002B/TPcBgOlQ57PvXf7nF4588Ruu230gkbi\u002B\u002BfL57OQbbvXeJkrvvnvu3p4zoXpLqgsdqd2DSFt97Jwd9p8mcvcKULo7ADsPtg\u002BgKZCgQRGhNTRAxypDlRppU2WoaUPjQNNQ7Z4T\u002Bo8jkwIJEKAFgqIFxkCjWgFj1Qq6rjpWWYOMVCrIUKSGjDQFSK0pQJKmoKIQnR7q7f1ZLQESEIEIaqaSUQ2MlDZBI8UGUAGVYkPRQCvVGtpAG2gQaaECTRCdViVkoUIxr0FMNUB3acSzBVMBWkUEGuhIEaFD0BA0UBoohqA1oFYaIilRDRqgfsSGR6xkbG5JdqktPxAKulhWASAWoSBlIBFFhexz9Wy4JgjQMXSsOoJsKmromupAMQQ2FTWoArWgWsVz\u002BxuFrlq\u002BHvOX6\u002BxmmpSxUo9GXyr0M14CdBP2scwUbAiqGFepeXFUvjqmAMnIVImSVk\u002B68PmMjhk40kr03WBfbvyVtA8bo\u002B89c4qCUkscQVEpEStYt4pc87odHLXf7OXPdtiQCpo3xt1/2LA1YLD59dI932FD45E6MmZ7nA6NVNfagozpsF4N6VbjvpT7Li/mh837wfzdwF5NH6FCd\u002BzY8HNhwNA0MfqIcC4Z8WnPhgAQg0\u002B51GFbSyoZ53xStK20QZ2/LYM35Fd9lpmQJJ5x8QwjIg7U57COVBGDymHTPunKSrjSPe3DHpI5HotcrFOrCkhUeacxA5kYSxNURK2hsuSQJKUtEWIjo2utUYQkyqns0FLXls5mMHWFGHRcaarZqs2\u002B0m//dLk\u002B55UOJpnjhOx7w/Zq0uPW3IjFhdY0CqL2U6Y47pxnADBgRtMkaUBXor8S/aW2cy0Onu/S54ooCEENA4I0SO2Vtj7CS8cyawkALOGJbOwp/XyNN\u002BRAslEea/lKTQTWrZAgPTae5tqcVNirkuY/HK280pIAgPluNbgW\u002BaiVK60dJIqIBftnypSZHctNjpQPNJ0miCU1IAUFJUV\u002BMQzfbNyTGRm0mmwGZ6CK9LW8itr9USCB35RD3x8pg5KqQhjN7/eLx/MkWtfJeTUMTUg3o/xH5TdEDwKAGoTTTp7M6LilgpEUN5K9FPKLbe/vB/W5ZvgF3/2MM7M1tads882CP0xuoBTAY\u002BU0PTOKJ2niaJy8Z6tcV1LfDNmFunijyT\u002BMKjgQAM1Z7/5gOVsyW57qLNIzWr00Wv7XqvdKk06R\u002BTW/7Z1Vs/4nXW9YR2LearsvNnZDU0aD3yvkqRxAiArAGc6P5dJ10Rk\u002BP6BaD0SFqFVpRIXJbGm8RqWxQEGK/M0Ynk3usNmyh4T8UTcJC/KYGxwx/X8cphLx047YFm7\u002BpEYIlqC/UzTv1vnbe6gYmD/u9\u002Bf3LjtvkLZP2nXRn7ThWgxrKd5M8XJIr9f2/KjzWssRBLg1kStx3KPU5zZqU6tjY2doiSkts74TwqqtzzgtSHR6CRRsazrJFsKFSg76aaRmlnrc67OXHRC4qzG7lsAgAgMmTbHNH\u002Bi8FWk4Hn6Ledkgkt3uY7TR4VPeP1v2OwwgJh2utWkovVPIMgYAB37aNz\u002Bo3QG50bmgZBE7FAsikBmpiWiXSLtEArup\u002Bb/UzfNZWDHUknPMBFXEjUQ/qM1Tme3wrBJHvkN10Opy0pK5SzLS9Gpj34sHW5VoT5jxF3Kctm6JraXqVjRB3XFLBUFQrwvebOUDzQ\u002B7EHQ0DsSEm6l3vi4upcGv59sCi6HuEZdukL6wibFwDbuRNO0hN90zgFSg\u002BnrJj\u002BUEGos4VnfS5gVvaVKH5biNQ42i7GSpY4hJu5y\u002BxmvvBMlhk05crYgmEe8Mlk1zyvFPAzeJZG8p6Z4BiCP1NmNjmAhGkqah1pLyDoiQEkKjKoiiInG5O/t9S\u002BaEDcvswU07vQ5WRZGzAiHBfWVJv6zttYjzA3\u002Bx2T2IPQOIj/v\u002Bidy46YIbkAPqMaJPzKg3SROrICQxmahO01sR1ENIbQUwXn2GJKhbqVuJLUpjrWd1oEepOe70YnOQNhChojtOxzqW5KRW0sDek2HKwUl0VEleqjFUD2FamzkG0AZpkWCQezaGmqjN23WoFDejeS8U77fQg4nEk5b9pG3\u002BbTN9vuAVS5a0Fvkg5C\u002BNjEg45/1zXe\u002BmTsYYSonGr478egpHfXZ6GqSd4Y2NUB4ia1mj8qWm\u002BKfKVALZOsQc4A5w0PKlkbxepyUmT2akbkNsowwoUfjdnQ6381pYerVZe1rTsdxkDCCOUve7lSGNPeY1KS8FHsi\u002BSzZ2f2UIW4mrZM6VmLTi/RheHMbfLrlkAFIrflT3L7ak6P\u002B42egPwucKTepeGXVfbynqIldi/1Wwfz9x4nayx2KfFibvSfZQR/VJ2z5qwciupuJyNM20FCKMWJAmNbVC70H22MOZ\u002BC6KwlyWbHgRAN2ZbkOL9S4GOreoc2vyrUMGZFtlMQcoq7qptsxTQtpWCFeanXR1fmGjKsMRUtqtCpmVQ6t/9Zdm9fDa2rq1tm1bAWWZn2VXWjdhUtD33oU2eO8Bbdtw\u002BNAyMd9OgaI7qbjiDgSmuQea17AUkOHoxre/0/zv\u002B7sFQM65M4\u002BZY4\u002B8/V//s1T66xsDIj7a682X4/r6AAARH\u002Bl0PtwYHu32VOXDjeFzv/m4926XrK7dn91lc0B5th8jFhFRFRGirQ2dzEx2YNJX1fnkL8cVk4hUFQ3KTx1ayvOse\u002BQwQN0in\u002B9y78jhySJ2yqK3utItcoX2V1fMcIjafHzO3I6vZFDd0QDu6oWMc/7UCeP9zMMscuZ2Esy22fSMcobbKGe4jXK2SJKbeyHozAUBihlPLqXm8gepbu7ghVy3RzNGBi8czeL1GzKpKAKMLS80STv5LqQ/2jVnDltudCce2WLUTUl/ApB13HUE0MxNiUIAe\u002Bipp3djYbJH46N9kSz1Lgyju72ugGVrD4LvqQdAl8JdKEF4eFP/EMDHaP8HuFuBehyVk\u002BwAAAAASUVORK5CYII="
+      }
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "file_size_bytes": 3220044,
+    "mesh_count": 61,
+    "material_count": 93,
+    "texture_count": 271,
+    "image_count": 204,
+    "animation_count": 1,
+    "shopkeeper_count": 1,
+    "bounding_box_gltf_yup": {
+      "width_m": 7.16,
+      "height_m": 3.687,
+      "depth_m": 8.967
+    },
+    "blender_reimport_verified": true,
+    "blender_reimport": {
+      "mesh_objects": 975,
+      "materials": 93,
+      "images": 204,
+      "armatures": [
+        "ShopkeeperRig"
+      ],
+      "shopkeepers": [
+        "Shopkeeper"
+      ],
+      "actions": [
+        "Idle"
+      ],
+      "bbox": {
+        "width_m": 7.16,
+        "depth_m": 9.092,
+        "height_m": 4.45
+      }
+    }
+  }
+}

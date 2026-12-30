@@ -1,0 +1,137 @@
+STAGE:BuildingScene
+C:\Users\ct\Documents\3D Model Demo\ImmersiveIndia\reconstruction-service\blender\generate_shop.py:1109: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+STAGE:Exporting
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+15:44:05 | INFO: Starting glTF 2.0 export
+15:44:05 | INFO: Extracting primitive: ACUnit_ac_unit_left
+15:44:05 | INFO: Primitives created: 2
+15:44:05 | INFO: Extracting primitive: ACUnit_ac_unit_right
+15:44:05 | INFO: Primitives created: 2
+15:44:05 | WARNING: Unsupported light source AREA
+15:44:05 | WARNING: Unsupported light source AREA
+15:44:05 | INFO: Extracting primitive: BillingCounter_billing_counter
+15:44:05 | INFO: Primitives created: 8
+15:44:05 | INFO: Extracting primitive: Product_shampoo_bottle_a70c2d23ac
+15:44:05 | INFO: Primitives created: 1
+15:44:05 | INFO: Extracting primitive: Ceiling
+15:44:05 | INFO: Primitives created: 1
+15:44:05 | INFO: Extracting primitive: CeilingFan_ceiling_fan_1
+15:44:05 | INFO: Primitives created: 2
+15:44:05 | INFO: Extracting primitive: CeilingFan_ceiling_fan_2
+15:44:05 | INFO: Primitives created: 2
+15:44:05 | INFO: Extracting primitive: CeilingFan_ceiling_fan_3
+15:44:05 | INFO: Primitives created: 2
+15:44:05 | INFO: Extracting primitive: CeilingFan_ceiling_fan_4
+15:44:05 | INFO: Primitives created: 2
+15:44:05 | INFO: Extracting primitive: CeilingLight_default_ceiling_light_1
+15:44:05 | INFO: Primitives created: 2
+15:44:05 | INFO: Extracting primitive: CeilingLight_default_ceiling_light_2
+15:44:05 | INFO: Primitives created: 2
+15:44:05 | INFO: Extracting primitive: Floor
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Rack_left_central_gondola
+15:44:06 | INFO: Primitives created: 2
+15:44:06 | INFO: Extracting primitive: Product_jar_434b614f49
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Product_dal_pouch_34f29a954a
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Product_packet_stack_b64e239765
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Product_jar_1adfc2cfb3
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Product_jar_97c8e6e5e1
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Product_jar_4c229cab4f
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Rack_right_central_gondola
+15:44:06 | INFO: Primitives created: 2
+15:44:06 | INFO: Extracting primitive: Product_pouch_3c5685042b
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Product_pouch_f1f3bdd289
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Product_pouch_4007bf82be
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Refrigerator_left_wall_refrigerators
+15:44:06 | INFO: Primitives created: 6
+15:44:06 | INFO: Extracting primitive: Product_bottle_41e8f51c99
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Product_bottle_469727d6de
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Product_bottle_95551947e4
+15:44:06 | INFO: Primitives created: 1
+15:44:06 | INFO: Extracting primitive: Product_bottle_f4063d66f5
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Shelf_back_wall_shelf_main
+15:44:07 | INFO: Primitives created: 2
+15:44:07 | INFO: Extracting primitive: Product_sack_a9a32b6af6
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Product_jerrycan_c7fac704be
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Product_jar_35deae0cc1
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Product_jar_e7b1ac5324
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Product_sack_f27bbf7905
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Product_jerrycan_bbc361fe63
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Product_sack_26977df221
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Product_jerrycan_79d5dc29d9
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Product_jar_169f092daf
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Product_dal_pouch_4c7db9a528
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Shelf_left_wall_shelf_front
+15:44:07 | INFO: Primitives created: 2
+15:44:07 | INFO: Extracting primitive: Product_shampoo_bottle_bb8846c1ac
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Product_pouch_a22826769f
+15:44:07 | INFO: Primitives created: 1
+15:44:07 | INFO: Extracting primitive: Product_packet_stack_8a282f9360
+15:44:08 | INFO: Primitives created: 1
+15:44:08 | INFO: Extracting primitive: Product_shampoo_bottle_2674874355
+15:44:08 | INFO: Primitives created: 1
+15:44:08 | INFO: Extracting primitive: Product_pouch_4884e3272a
+15:44:08 | INFO: Primitives created: 1
+15:44:08 | INFO: Extracting primitive: Product_shampoo_bottle_9c98d5e0f0
+15:44:08 | INFO: Primitives created: 1
+15:44:08 | INFO: Extracting primitive: Product_pouch_986e12f2e2
+15:44:08 | INFO: Primitives created: 1
+15:44:08 | INFO: Extracting primitive: Shelf_right_wall_shelf_main
+15:44:08 | INFO: Primitives created: 2
+15:44:08 | INFO: Extracting primitive: Product_pouch_88b4a1913a
+15:44:08 | INFO: Primitives created: 1
+15:44:08 | INFO: Extracting primitive: Product_packet_stack_3411c724ab
+15:44:08 | INFO: Primitives created: 1
+15:44:08 | INFO: Extracting primitive: Product_pouch_1783a55b1d
+15:44:08 | INFO: Primitives created: 1
+15:44:08 | INFO: Extracting primitive: Product_pouch_3295eebb84
+15:44:08 | INFO: Primitives created: 1
+15:44:08 | INFO: Extracting primitive: Product_packet_stack_509a76f7a1
+15:44:08 | INFO: Primitives created: 1
+15:44:08 | INFO: Extracting primitive: Shopkeeper_Mesh
+15:44:09 | INFO: Primitives created: 7
+15:44:09 | INFO: Extracting primitive: Shopkeeper_EyeLid_L
+15:44:09 | INFO: Primitives created: 1
+15:44:09 | INFO: Extracting primitive: Shopkeeper_EyeLid_R
+15:44:09 | INFO: Primitives created: 1
+15:44:09 | INFO: Extracting primitive: Signboard_store_signboard
+15:44:09 | INFO: Primitives created: 2
+15:44:09 | INFO: Extracting primitive: Wall_Back
+15:44:09 | INFO: Primitives created: 2
+15:44:09 | INFO: Extracting primitive: Wall_Front
+15:44:09 | INFO: Primitives created: 4
+15:44:09 | INFO: Extracting primitive: Wall_Left
+15:44:09 | INFO: Primitives created: 2
+15:44:09 | INFO: Extracting primitive: Wall_Right
+15:44:09 | INFO: Primitives created: 2
+15:44:14 | INFO: Finished glTF 2.0 export in 9.715676307678223 s
+
+EXPORT_DONE:C:\Users\ct\Documents\3D Model Demo\ImmersiveIndia\storage\shops\shop-0eebd96e\generations\gen-20261230100709-35decb34\output\shop.glb
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

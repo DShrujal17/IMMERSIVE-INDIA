@@ -1,0 +1,35 @@
+{
+  "valid": true,
+  "file_size_bytes": 3220044,
+  "mesh_count": 61,
+  "material_count": 93,
+  "texture_count": 271,
+  "image_count": 204,
+  "animation_count": 1,
+  "shopkeeper_count": 1,
+  "bounding_box_gltf_yup": {
+    "width_m": 7.16,
+    "height_m": 3.687,
+    "depth_m": 8.967
+  },
+  "blender_reimport_verified": true,
+  "blender_reimport": {
+    "mesh_objects": 975,
+    "materials": 93,
+    "images": 204,
+    "armatures": [
+      "ShopkeeperRig"
+    ],
+    "shopkeepers": [
+      "Shopkeeper"
+    ],
+    "actions": [
+      "Idle"
+    ],
+    "bbox": {
+      "width_m": 7.16,
+      "depth_m": 9.092,
+      "height_m": 4.45
+    }
+  }
+}

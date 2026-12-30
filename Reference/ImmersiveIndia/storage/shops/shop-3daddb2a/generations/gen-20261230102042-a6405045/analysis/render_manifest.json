@@ -1,0 +1,1538 @@
+{
+  "scene": {
+    "shop_name_or_type": "Kirana / Convenience Grocery Store",
+    "shop_summary": "A long rectangular retail grocery shop featuring wall-mounted open metal bracket shelving along both side walls, a glass-door drink refrigerator at the back wall, a brown laminate billing counter at the front right, light grey tiled flooring, off-white plaster walls, recessed square LED panel ceiling lights, and a white ceiling fan.",
+    "room": {
+      "width_m": 4.2,
+      "depth_m": 8.5,
+      "height_m": 3.0,
+      "dimensions_confidence": 0.88,
+      "estimation_basis": "Estimated using standard 60x60 cm floor tile grid, 2.0m wall shelf heights, standard checkout counter depth, and door frame proportions across wide interior views.",
+      "walls": [
+        {
+          "side": "back",
+          "material": "painted_plaster",
+          "color_hex": "#F4F1EA",
+          "secondary_color_hex": "#D1D5DB",
+          "has_entrance": false,
+          "entrance_width_m": 0.0,
+          "entrance_offset_x_m": 0.0,
+          "has_window": false,
+          "source_images": [
+            "01_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+            "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+            "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+          ],
+          "confidence": 0.92
+        },
+        {
+          "side": "front",
+          "material": "glass_storefront",
+          "color_hex": "#F4F1EA",
+          "secondary_color_hex": "#1E293B",
+          "has_entrance": true,
+          "entrance_width_m": 2.2,
+          "entrance_offset_x_m": 0.0,
+          "has_window": true,
+          "source_images": [
+            "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "side": "left",
+          "material": "painted_plaster",
+          "color_hex": "#F4F1EA",
+          "secondary_color_hex": "#D1D5DB",
+          "has_entrance": false,
+          "entrance_width_m": 0.0,
+          "entrance_offset_x_m": 0.0,
+          "has_window": false,
+          "source_images": [
+            "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+            "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+          ],
+          "confidence": 0.94
+        },
+        {
+          "side": "right",
+          "material": "painted_plaster",
+          "color_hex": "#F4F1EA",
+          "secondary_color_hex": "#D1D5DB",
+          "has_entrance": false,
+          "entrance_width_m": 0.0,
+          "entrance_offset_x_m": 0.0,
+          "has_window": false,
+          "source_images": [
+            "01_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+            "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+            "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+          ],
+          "confidence": 0.94
+        }
+      ],
+      "floor": {
+        "material": "ceramic_tiles",
+        "color_hex": "#D3D3CD",
+        "secondary_color_hex": "#C8C2B9",
+        "pattern": "tiles",
+        "tile_size_m": 0.6,
+        "source_images": [
+          "01_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "02_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.96
+      },
+      "ceiling": {
+        "material": "painted_plaster",
+        "color_hex": "#F8F8F8",
+        "has_grid_or_beams": false,
+        "source_images": [
+          "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.95
+      },
+      "is_approximate": true
+    },
+    "objects": [
+      {
+        "id": "left_wall_shelving_unit",
+        "category": "wall_shelf",
+        "name": "Left Wall Slotted Bracket Shelving",
+        "description": "Multi-bay open wall-mounted shelving system supported by black vertical slotted metal channels along the left wall.",
+        "x_m": -1.845,
+        "y_m": 0.2,
+        "z_m": 0.0,
+        "rotation_z_deg": 90.0,
+        "width_m": 3.9,
+        "depth_m": 0.45,
+        "height_m": 2.0,
+        "material": "painted_metal",
+        "shelf_style": "open_wall_bracket",
+        "primary_color_hex": "#F5F5F5",
+        "secondary_color_hex": "#1E1E1E",
+        "accent_color_hex": "#000000",
+        "shelf_levels": 5,
+        "has_glass_front": false,
+        "door_count": 0,
+        "products": [
+          {
+            "category": "snack_packets",
+            "shape": "packet_stack",
+            "colors_hex": [
+              "#E11D48"
+            ],
+            "density": "sparse",
+            "approx_count": 12
+          },
+          {
+            "category": "dal_pulses",
+            "shape": "dal_pouch",
+            "colors_hex": [
+              "#EAB308"
+            ],
+            "density": "medium",
+            "approx_count": 16
+          },
+          {
+            "category": "wheat_flour",
+            "shape": "pouch",
+            "colors_hex": [
+              "#2563EB"
+            ],
+            "density": "sparse",
+            "approx_count": 8
+          },
+          {
+            "category": "cooking_oil",
+            "shape": "bottle",
+            "colors_hex": [
+              "#FACC15"
+            ],
+            "density": "sparse",
+            "approx_count": 6
+          }
+        ],
+        "source_images": [
+          "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.95,
+        "notes": "",
+        "is_approximate": true
+      },
+      {
+        "id": "right_wall_shelving_unit",
+        "category": "wall_shelf",
+        "name": "Right Wall Slotted Bracket Shelving",
+        "description": "Multi-bay open wall shelving supported by black vertical slotted metal tracks along the right wall.",
+        "x_m": 1.845,
+        "y_m": 0.8,
+        "z_m": 0.0,
+        "rotation_z_deg": 270.0,
+        "width_m": 3.9,
+        "depth_m": 0.45,
+        "height_m": 2.0,
+        "material": "painted_metal",
+        "shelf_style": "open_wall_bracket",
+        "primary_color_hex": "#F5F5F5",
+        "secondary_color_hex": "#1E1E1E",
+        "accent_color_hex": "#000000",
+        "shelf_levels": 4,
+        "has_glass_front": false,
+        "door_count": 0,
+        "products": [
+          {
+            "category": "snack_packets",
+            "shape": "pouch",
+            "colors_hex": [
+              "#E11D48"
+            ],
+            "density": "sparse",
+            "approx_count": 10
+          },
+          {
+            "category": "cooking_oil",
+            "shape": "bottle",
+            "colors_hex": [
+              "#FBC02D"
+            ],
+            "density": "medium",
+            "approx_count": 14
+          },
+          {
+            "category": "spice_jars",
+            "shape": "jar",
+            "colors_hex": [
+              "#E53935"
+            ],
+            "density": "sparse",
+            "approx_count": 8
+          },
+          {
+            "category": "dal_pulses",
+            "shape": "dal_pouch",
+            "colors_hex": [
+              "#F57F17"
+            ],
+            "density": "sparse",
+            "approx_count": 6
+          }
+        ],
+        "source_images": [
+          "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.95,
+        "notes": "",
+        "is_approximate": true
+      },
+      {
+        "id": "back_wall_shelving_unit",
+        "category": "wall_shelf",
+        "name": "Back Wall Open Slotted Shelving",
+        "description": "Three-bay slotted wall shelving mounted on the rear plaster wall behind or alongside the refrigerator.",
+        "x_m": -0.27,
+        "y_m": 3.995,
+        "z_m": 0.0,
+        "rotation_z_deg": 0.0,
+        "width_m": 3.6,
+        "depth_m": 0.45,
+        "height_m": 2.0,
+        "material": "painted_metal",
+        "shelf_style": "open_wall_bracket",
+        "primary_color_hex": "#FFFFFF",
+        "secondary_color_hex": "#1F2937",
+        "accent_color_hex": "#000000",
+        "shelf_levels": 4,
+        "has_glass_front": false,
+        "door_count": 0,
+        "products": [
+          {
+            "category": "biscuit_packets",
+            "shape": "packet_stack",
+            "colors_hex": [
+              "#2563EB"
+            ],
+            "density": "sparse",
+            "approx_count": 12
+          },
+          {
+            "category": "cooking_oil",
+            "shape": "jerrycan",
+            "colors_hex": [
+              "#EAB308"
+            ],
+            "density": "sparse",
+            "approx_count": 5
+          },
+          {
+            "category": "shampoo_bottles",
+            "shape": "shampoo_bottle",
+            "colors_hex": [
+              "#0284C7"
+            ],
+            "density": "sparse",
+            "approx_count": 6
+          }
+        ],
+        "source_images": [
+          "01_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "02_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.9,
+        "notes": "",
+        "is_approximate": true
+      },
+      {
+        "id": "beverage_refrigerator",
+        "category": "refrigerator",
+        "name": "Vertical Display Beverage Cooler",
+        "description": "Single-door commercial vertical refrigerator with internal light and transparent glass door.",
+        "x_m": 0.0,
+        "y_m": 3.34,
+        "z_m": 0.0,
+        "rotation_z_deg": 0.0,
+        "width_m": 0.75,
+        "depth_m": 0.7,
+        "height_m": 2.0,
+        "material": "glass_and_metal",
+        "shelf_style": "standard",
+        "primary_color_hex": "#8C929B",
+        "secondary_color_hex": "#1E293B",
+        "accent_color_hex": "#3B82F6",
+        "shelf_levels": 5,
+        "has_glass_front": true,
+        "door_count": 1,
+        "products": [
+          {
+            "category": "beverage_bottles",
+            "shape": "bottle",
+            "colors_hex": [
+              "#E11D48"
+            ],
+            "density": "dense",
+            "approx_count": 35
+          }
+        ],
+        "source_images": [
+          "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.96,
+        "notes": "",
+        "is_approximate": true
+      },
+      {
+        "id": "billing_counter_desk",
+        "category": "billing_counter",
+        "name": "Checkout Desk Counter",
+        "description": "Waist-high billing desk with smooth wood laminate countertop and off-white front panel.",
+        "x_m": 1.2,
+        "y_m": -2.7,
+        "z_m": 0.0,
+        "rotation_z_deg": 0.0,
+        "width_m": 1.5,
+        "depth_m": 0.75,
+        "height_m": 0.9,
+        "material": "laminate_wood",
+        "shelf_style": "standard",
+        "primary_color_hex": "#F4F1EA",
+        "secondary_color_hex": "#8B5A2B",
+        "accent_color_hex": "#1F2937",
+        "shelf_levels": 0,
+        "has_glass_front": false,
+        "door_count": 0,
+        "products": [
+          {
+            "category": "shampoo_bottles",
+            "shape": "bottle",
+            "colors_hex": [
+              "#FFFFFF"
+            ],
+            "density": "sparse",
+            "approx_count": 3
+          }
+        ],
+        "source_images": [
+          "01_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.95,
+        "notes": "",
+        "is_approximate": true
+      },
+      {
+        "id": "ceiling_fan_main",
+        "category": "ceiling_fan",
+        "name": "White Ceiling Fan",
+        "description": "Three-blade white electric fan mounted centrally on the ceiling.",
+        "x_m": 0.0,
+        "y_m": 0.0,
+        "z_m": 3.0,
+        "rotation_z_deg": 0.0,
+        "width_m": 1.2,
+        "depth_m": 1.2,
+        "height_m": 0.3,
+        "material": "painted_metal",
+        "shelf_style": "standard",
+        "primary_color_hex": "#FFFFFF",
+        "secondary_color_hex": "#D1D5DB",
+        "accent_color_hex": "#000000",
+        "shelf_levels": 0,
+        "has_glass_front": false,
+        "door_count": 0,
+        "products": [],
+        "source_images": [
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.96,
+        "notes": "",
+        "is_approximate": true
+      },
+      {
+        "id": "ceiling_light_panel_1",
+        "category": "ceiling_light",
+        "name": "Square LED Ceiling Panel 1",
+        "description": "Flush recessed square white LED lighting panel on ceiling.",
+        "x_m": -1.0,
+        "y_m": -2.0,
+        "z_m": 3.0,
+        "rotation_z_deg": 0.0,
+        "width_m": 0.6,
+        "depth_m": 0.6,
+        "height_m": 0.05,
+        "material": "acrylic",
+        "shelf_style": "standard",
+        "primary_color_hex": "#FFFFFF",
+        "secondary_color_hex": "#E5E7EB",
+        "accent_color_hex": "#FFFFFF",
+        "shelf_levels": 0,
+        "has_glass_front": false,
+        "door_count": 0,
+        "products": [],
+        "source_images": [
+          "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.95,
+        "notes": "",
+        "is_approximate": true
+      },
+      {
+        "id": "ceiling_light_panel_2",
+        "category": "ceiling_light",
+        "name": "Square LED Ceiling Panel 2",
+        "description": "Flush recessed square white LED lighting panel on ceiling.",
+        "x_m": 1.0,
+        "y_m": -2.0,
+        "z_m": 3.0,
+        "rotation_z_deg": 0.0,
+        "width_m": 0.6,
+        "depth_m": 0.6,
+        "height_m": 0.05,
+        "material": "acrylic",
+        "shelf_style": "standard",
+        "primary_color_hex": "#FFFFFF",
+        "secondary_color_hex": "#E5E7EB",
+        "accent_color_hex": "#FFFFFF",
+        "shelf_levels": 0,
+        "has_glass_front": false,
+        "door_count": 0,
+        "products": [],
+        "source_images": [
+          "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.95,
+        "notes": "",
+        "is_approximate": true
+      },
+      {
+        "id": "ceiling_light_panel_3",
+        "category": "ceiling_light",
+        "name": "Square LED Ceiling Panel 3",
+        "description": "Flush recessed square white LED lighting panel on ceiling.",
+        "x_m": -1.0,
+        "y_m": 2.0,
+        "z_m": 3.0,
+        "rotation_z_deg": 0.0,
+        "width_m": 0.6,
+        "depth_m": 0.6,
+        "height_m": 0.05,
+        "material": "acrylic",
+        "shelf_style": "standard",
+        "primary_color_hex": "#FFFFFF",
+        "secondary_color_hex": "#E5E7EB",
+        "accent_color_hex": "#FFFFFF",
+        "shelf_levels": 0,
+        "has_glass_front": false,
+        "door_count": 0,
+        "products": [],
+        "source_images": [
+          "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.95,
+        "notes": "",
+        "is_approximate": true
+      },
+      {
+        "id": "ceiling_light_panel_4",
+        "category": "ceiling_light",
+        "name": "Square LED Ceiling Panel 4",
+        "description": "Flush recessed square white LED lighting panel on ceiling.",
+        "x_m": 1.0,
+        "y_m": 2.0,
+        "z_m": 3.0,
+        "rotation_z_deg": 0.0,
+        "width_m": 0.6,
+        "depth_m": 0.6,
+        "height_m": 0.05,
+        "material": "acrylic",
+        "shelf_style": "standard",
+        "primary_color_hex": "#FFFFFF",
+        "secondary_color_hex": "#E5E7EB",
+        "accent_color_hex": "#FFFFFF",
+        "shelf_levels": 0,
+        "has_glass_front": false,
+        "door_count": 0,
+        "products": [],
+        "source_images": [
+          "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "confidence": 0.95,
+        "notes": "",
+        "is_approximate": true
+      }
+    ],
+    "repeated_observations": [
+      {
+        "object_id": "beverage_refrigerator",
+        "matched_images": [
+          "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "reasoning": "Single-door vertical display cooler visible at the rear of the store in overall store views and side-angle corridor shots."
+      },
+      {
+        "object_id": "billing_counter_desk",
+        "matched_images": [
+          "01_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "reasoning": "Wood-topped checkout counter located near the front right side of the entrance."
+      },
+      {
+        "object_id": "left_wall_shelving_unit",
+        "matched_images": [
+          "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "reasoning": "Open slotted metal bracket shelving extending along the left wall."
+      },
+      {
+        "object_id": "right_wall_shelving_unit",
+        "matched_images": [
+          "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "reasoning": "Open slotted metal bracket wall shelves running along the right wall."
+      }
+    ],
+    "inconsistencies": [
+      {
+        "description": "Image 01 & 02 show full open wall shelving units across the back wall while Image 05 shows a vertical beverage refrigerator positioned centrally against the back wall.",
+        "affected_images": [
+          "01_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "02_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "resolution": "The unified layout places the vertical beverage refrigerator against the center back wall as established in wide interior view 05, with remaining back wall sections hosting slotted wall shelves."
+      },
+      {
+        "description": "Image 02 shows a linear tube light mounted on the wall above shelving, whereas images 03, 04, and 05 show recessed square ceiling LED panel lights.",
+        "affected_images": [
+          "02_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+          "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg"
+        ],
+        "resolution": "Prioritized recessed square LED ceiling panels as standard secondary lighting throughout the shop ceiling."
+      }
+    ],
+    "uncertain_details": [
+      "Exact placement of store front glass door frames and handles",
+      "Brand labeling on individual small grocery packets on lower shelf tiers"
+    ],
+    "image_analyses": [
+      {
+        "image_name": "01_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+        "view_type": "back_wall",
+        "camera_orientation_hint": "Facing directly towards the back wall with a billing counter on the right foreground",
+        "walls_summary": "Off-white smooth plastered walls with a simple baseboard skirting running along the bottom.",
+        "walls_color_hex": "#F3F3EF",
+        "walls_material": "smooth_plaster",
+        "floor_summary": "Light beige ceramic tiled floor with thin grout lines.",
+        "floor_color_hex": "#EAE5DC",
+        "floor_material": "ceramic_tile",
+        "ceiling_summary": "Flat plain ceiling, mostly out of frame.",
+        "ceiling_color_hex": "#F8F8F6",
+        "ceiling_material": "plaster",
+        "fixtures": [
+          {
+            "category": "wall_shelf",
+            "label": "Back wall open metal shelving unit",
+            "relative_position": "back wall spanning center and left",
+            "approx_size_impression": "tall full-height unit",
+            "material": "glass_and_metal",
+            "primary_color_hex": "#E5E7EB",
+            "secondary_color_hex": "#1F2937",
+            "shelf_levels": 4,
+            "visible_products_summary": "Sparsely stocked with snack packets, packaged noodles, small oil bottles, and dal pouches",
+            "confidence": 0.95,
+            "notes": "Open wall-mounted slotted brackets with the wall clearly visible behind the shelves."
+          },
+          {
+            "category": "billing_counter",
+            "label": "Front right billing counter with office chair",
+            "relative_position": "foreground right",
+            "approx_size_impression": "medium waist-high counter",
+            "material": "laminate_wood",
+            "primary_color_hex": "#E5E7EB",
+            "secondary_color_hex": "#8B5A2B",
+            "shelf_levels": 0,
+            "visible_products_summary": "Organizer tray with bottles, sanitizer, and a QR code standee",
+            "confidence": 0.95,
+            "notes": "Brown wooden top surface with light off-white base and a black office chair behind it."
+          }
+        ],
+        "lights_and_fans": [],
+        "visible_products": [
+          {
+            "category": "snacks_chips",
+            "shape": "pouch",
+            "dominant_colors_hex": [
+              "#DC2626",
+              "#EAB308",
+              "#2563EB"
+            ],
+            "location_hint": "Top shelves of the back wall unit",
+            "confidence": 0.9
+          },
+          {
+            "category": "cooking_oil",
+            "shape": "bottle",
+            "dominant_colors_hex": [
+              "#EAB308",
+              "#CA8A04"
+            ],
+            "location_hint": "Second shelf from bottom, right section",
+            "confidence": 0.9
+          },
+          {
+            "category": "dal_pulses",
+            "shape": "dal_pouch",
+            "dominant_colors_hex": [
+              "#EAB308",
+              "#CA8A04",
+              "#374151"
+            ],
+            "location_hint": "Bottom shelf, left section",
+            "confidence": 0.85
+          }
+        ],
+        "overall_confidence": 0.92,
+        "uncertain_or_occluded": [
+          "Ceiling lights and fans are entirely out of frame",
+          "Right side entrance door and side wall are partially cut off"
+        ]
+      },
+      {
+        "image_name": "02_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+        "view_type": "back_wall",
+        "camera_orientation_hint": "Facing directly toward the back wall with wall shelving unit and sparely stocked items",
+        "walls_summary": "Smooth plaster painted in a pale off-white color with a simple grey baseboard skirting along the floor.",
+        "walls_color_hex": "#F3F3F0",
+        "walls_material": "painted_plaster",
+        "floor_summary": "Large format ceramic tiles in a neutral grey finish with visible grid lines.",
+        "floor_color_hex": "#D1D5DB",
+        "floor_material": "ceramic_tile",
+        "ceiling_summary": "Plain white finished ceiling.",
+        "ceiling_color_hex": "#FFFFFF",
+        "ceiling_material": "plaster",
+        "fixtures": [
+          {
+            "category": "wall_shelf",
+            "label": "Back wall open slotted metal bracket shelving unit",
+            "relative_position": "Center back wall, spanning horizontally",
+            "approx_size_impression": "Large wide unit with 3 horizontal tiers spanning most of the back wall",
+            "material": "painted_metal",
+            "primary_color_hex": "#FFFFFF",
+            "secondary_color_hex": "#000000",
+            "shelf_levels": 3,
+            "visible_products_summary": "Sparsely stocked with cooking oil jerrycans, transparent dal pouches, biscuit packs, small red spice/grocery pouches, shampoo and personal care bottles, and packaged soaps.",
+            "confidence": 0.98,
+            "notes": "Open wall-mounted slotted vertical metal brackets with white wooden or metal shelves."
+          }
+        ],
+        "lights_and_fans": [
+          {
+            "kind": "ceiling_light",
+            "description": "Linear LED tube light mounted centrally above the shelving unit",
+            "relative_position": "Ceiling center above the top shelf",
+            "color_hex": "#FFFFFF",
+            "confidence": 0.95
+          }
+        ],
+        "visible_products": [
+          {
+            "category": "cooking_oil",
+            "shape": "jerrycan",
+            "dominant_colors_hex": [
+              "#EAB308",
+              "#EF4444"
+            ],
+            "location_hint": "Top shelf left side",
+            "confidence": 0.95
+          },
+          {
+            "category": "cooking_oil",
+            "shape": "bottle",
+            "dominant_colors_hex": [
+              "#EAB308",
+              "#EF4444"
+            ],
+            "location_hint": "Top shelf left-center",
+            "confidence": 0.95
+          },
+          {
+            "category": "biscuits",
+            "shape": "packet_stack",
+            "dominant_colors_hex": [
+              "#2563EB",
+              "#1E3A8A"
+            ],
+            "location_hint": "Top shelf center-left",
+            "confidence": 0.9
+          },
+          {
+            "category": "dal_pulses",
+            "shape": "pouch",
+            "dominant_colors_hex": [
+              "#F97316",
+              "#FFFFFF"
+            ],
+            "location_hint": "Top shelf center",
+            "confidence": 0.9
+          },
+          {
+            "category": "snacks_chips",
+            "shape": "pouch",
+            "dominant_colors_hex": [
+              "#DC2626",
+              "#FBBF24"
+            ],
+            "location_hint": "Top shelf center-right",
+            "confidence": 0.9
+          },
+          {
+            "category": "dal_pulses",
+            "shape": "pouch",
+            "dominant_colors_hex": [
+              "#EAB308",
+              "#CA8A04"
+            ],
+            "location_hint": "Top shelf right side",
+            "confidence": 0.9
+          },
+          {
+            "category": "shampoo_detergent",
+            "shape": "shampoo_bottle",
+            "dominant_colors_hex": [
+              "#0284C7",
+              "#1E293B"
+            ],
+            "location_hint": "Middle shelf right side",
+            "confidence": 0.9
+          },
+          {
+            "category": "rice_bag",
+            "shape": "sack",
+            "dominant_colors_hex": [
+              "#DC2626",
+              "#15803D",
+              "#FFFFFF"
+            ],
+            "location_hint": "Floor right corner next to shelving unit",
+            "confidence": 0.95
+          }
+        ],
+        "overall_confidence": 0.96,
+        "uncertain_or_occluded": [
+          "Left and right edges of the room are partially cut off by the frame."
+        ]
+      },
+      {
+        "image_name": "03_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+        "view_type": "left_aisle",
+        "camera_orientation_hint": "Facing down the length of the shop interior, angled toward the back right where a refrigerator stands",
+        "walls_summary": "Smooth plastered light beige walls with structural columns dividing sections, featuring open slotted metal brackets supporting shelves directly against the wall",
+        "walls_color_hex": "#F4F1EA",
+        "walls_material": "plaster",
+        "floor_summary": "Polished light grey ceramic or vitrified floor tiles with subtle veining",
+        "floor_color_hex": "#D6D5CE",
+        "floor_material": "ceramic_tile",
+        "ceiling_summary": "Flat false ceiling finished with smooth white plaster and recessed square LED panel lights",
+        "ceiling_color_hex": "#F0F0EE",
+        "ceiling_material": "gypsum_board",
+        "fixtures": [
+          {
+            "category": "wall_shelf",
+            "label": "Left wall large slotted shelving unit",
+            "relative_position": "left wall foreground to mid-ground",
+            "approx_size_impression": "tall full-height unit",
+            "material": "metal",
+            "primary_color_hex": "#FFFFFF",
+            "secondary_color_hex": "#1E1E1E",
+            "shelf_levels": 5,
+            "visible_products_summary": "Sparsely stocked with yellow chip packets, transparent dal pouches, oil bottles, and spice jars",
+            "confidence": 0.98,
+            "notes": "Open wall-mounted slotted brackets with the wall visible behind"
+          },
+          {
+            "category": "wall_shelf",
+            "label": "Middle wall shelving unit section",
+            "relative_position": "middle wall mid-ground",
+            "approx_size_impression": "tall full-height unit",
+            "material": "metal",
+            "primary_color_hex": "#FFFFFF",
+            "secondary_color_hex": "#1E1E1E",
+            "shelf_levels": 5,
+            "visible_products_summary": "Sparsely stocked with yellow oil bottles, small boxed items, and jars",
+            "confidence": 0.95,
+            "notes": "Continuation of the slotted bracket shelving system"
+          },
+          {
+            "category": "wall_shelf",
+            "label": "Rear-left wall shelving extension",
+            "relative_position": "back left wall section",
+            "approx_size_impression": "tall full-height unit",
+            "material": "metal",
+            "primary_color_hex": "#FFFFFF",
+            "secondary_color_hex": "#1E1E1E",
+            "shelf_levels": 5,
+            "visible_products_summary": "Very sparsely stocked with small canned or boxed grocery items",
+            "confidence": 0.93,
+            "notes": "Extends towards the back of the shop"
+          },
+          {
+            "category": "refrigerator",
+            "label": "Single door glass display refrigerator",
+            "relative_position": "back right corner",
+            "approx_size_impression": "tall full-height unit",
+            "material": "glass_and_metal",
+            "primary_color_hex": "#C0C0C0",
+            "secondary_color_hex": "#333333",
+            "shelf_levels": 6,
+            "visible_products_summary": "Bottled beverages and dairy items neatly arranged on internal glass shelves",
+            "confidence": 0.97,
+            "notes": "Fully operational lit display cooler at the rear"
+          }
+        ],
+        "lights_and_fans": [
+          {
+            "kind": "ceiling_light",
+            "description": "Square recessed LED panel light on ceiling",
+            "relative_position": "ceiling center foreground",
+            "color_hex": "#FFFFFF",
+            "confidence": 0.98
+          },
+          {
+            "kind": "ceiling_light",
+            "description": "Square recessed LED panel light further down the aisle",
+            "relative_position": "ceiling center mid-ground",
+            "color_hex": "#FFFFFF",
+            "confidence": 0.98
+          }
+        ],
+        "visible_products": [
+          {
+            "category": "snacks_chips",
+            "shape": "pouch",
+            "dominant_colors_hex": [
+              "#E53935",
+              "#FFEB3B"
+            ],
+            "location_hint": "Top and lower-mid levels of left wall shelving",
+            "confidence": 0.95
+          },
+          {
+            "category": "dal_pulses",
+            "shape": "pouch",
+            "dominant_colors_hex": [
+              "#D4AF37",
+              "#FFF8DC"
+            ],
+            "location_hint": "Third shelf down on the main left wall unit",
+            "confidence": 0.95
+          },
+          {
+            "category": "cooking_oil",
+            "shape": "bottle",
+            "dominant_colors_hex": [
+              "#FFEB3B",
+              "#FFC107"
+            ],
+            "location_hint": "Middle section shelves",
+            "confidence": 0.93
+          },
+          {
+            "category": "spice_jars",
+            "shape": "jar",
+            "dominant_colors_hex": [
+              "#FFFFFF",
+              "#D32F2F"
+            ],
+            "location_hint": "Bottom shelves of main wall unit",
+            "confidence": 0.92
+          },
+          {
+            "category": "wheat_flour",
+            "shape": "packet_stack",
+            "dominant_colors_hex": [
+              "#1976D2",
+              "#FFFFFF"
+            ],
+            "location_hint": "Bottom shelf left side",
+            "confidence": 0.9
+          }
+        ],
+        "overall_confidence": 0.96,
+        "uncertain_or_occluded": [
+          "Details of the rightmost wall outside the main camera frustum",
+          "Exact brand labels on distant merchandise"
+        ]
+      },
+      {
+        "image_name": "04_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+        "view_type": "wide_interior",
+        "camera_orientation_hint": "Looking down the right side wall towards the back corner refrigerator",
+        "walls_summary": "Smooth off-white plastered wall with structural column projections and grey tiled baseboard skirting along the floor junction.",
+        "walls_color_hex": "#EFECE6",
+        "walls_material": "plastered_wall",
+        "floor_summary": "Polished light grey-beige vitrified tiles with smooth reflective surface and dark grout lines.",
+        "floor_color_hex": "#C8C2B9",
+        "floor_material": "vitrified_tiles",
+        "ceiling_summary": "Flat off-white plaster false ceiling featuring square flush recessed LED light panels.",
+        "ceiling_color_hex": "#F4F2EE",
+        "ceiling_material": "gypsum_board",
+        "fixtures": [
+          {
+            "category": "wall_shelf",
+            "label": "Right wall-mounted open slotted channel shelving system",
+            "relative_position": "spanning along right wall from foreground to mid-depth",
+            "approx_size_impression": "large wall-length open shelving unit",
+            "material": "painted_metal_and_laminate",
+            "primary_color_hex": "#F5F5F5",
+            "secondary_color_hex": "#1A1A1A",
+            "shelf_levels": 4,
+            "visible_products_summary": "Sparsely stocked shelves with Lay's potato chip pouches, clear yellow cooking oil bottles, spice jars, blue tubs, transparent dal/grain bags, soft drink bottles, and biscuit boxes.",
+            "confidence": 0.95,
+            "notes": "Slotted black vertical metal tracks screwed to the wall; open wall visible behind wooden shelves."
+          },
+          {
+            "category": "refrigerator",
+            "label": "Vertical commercial display cooler",
+            "relative_position": "far back left wall corner",
+            "approx_size_impression": "tall single-door upright cooler",
+            "material": "metal_and_glass",
+            "primary_color_hex": "#ECEFF1",
+            "secondary_color_hex": "#263238",
+            "shelf_levels": 5,
+            "visible_products_summary": "Chilled dairy and beverage products illuminated on internal shelves.",
+            "confidence": 0.9,
+            "notes": "Located in the far corner, partially angled towards camera."
+          },
+          {
+            "category": "display_stand",
+            "label": "Payment QR code desktop acrylic stand",
+            "relative_position": "right wall shelf tier 2 edge",
+            "approx_size_impression": "small tabletop sign",
+            "material": "acrylic",
+            "primary_color_hex": "#FFFFFF",
+            "secondary_color_hex": "#1565C0",
+            "shelf_levels": 0,
+            "visible_products_summary": "Printed payment QR code graphic.",
+            "confidence": 0.85,
+            "notes": "Rests flat on the shelf surface."
+          }
+        ],
+        "lights_and_fans": [
+          {
+            "kind": "ceiling_light",
+            "description": "Square flush-mounted LED panel light fixture",
+            "relative_position": "ceiling overhead left corridor",
+            "color_hex": "#FFFFFF",
+            "confidence": 0.95
+          }
+        ],
+        "visible_products": [
+          {
+            "category": "snacks_chips",
+            "shape": "pouch",
+            "dominant_colors_hex": [
+              "#D32F2F Ah",
+              "#FBC02D",
+              "#FB8C00"
+            ],
+            "location_hint": "top right wall shelf",
+            "confidence": 0.95
+          },
+          {
+            "category": "cooking_oil",
+            "shape": "bottle",
+            "dominant_colors_hex": [
+              "#FBC02D",
+              "#FFF59D"
+            ],
+            "location_hint": "middle right wall shelf tier 2",
+            "confidence": 0.92
+          },
+          {
+            "category": "dal_pulses",
+            "shape": "dal_pouch",
+            "dominant_colors_hex": [
+              "#F57F17",
+              "#ECEFF1"
+            ],
+            "location_hint": "bottom right wall shelf tier 4",
+            "confidence": 0.9
+          },
+          {
+            "category": "soft_drinks",
+            "shape": "bottle",
+            "dominant_colors_hex": [
+              "#212121",
+              "#C62828"
+            ],
+            "location_hint": "middle left wall shelf tier 2",
+            "confidence": 0.88
+          },
+          {
+            "category": "spice_jars",
+            "shape": "jar",
+            "dominant_colors_hex": [
+              "#E53935",
+              "#F5F5F5"
+            ],
+            "location_hint": "middle right wall shelf tier 2",
+            "confidence": 0.85
+          }
+        ],
+        "overall_confidence": 0.92,
+        "uncertain_or_occluded": [
+          "Exact product brand names inside the far corner refrigerator due to distance",
+          "Full shop entrance area omitted on the immediate right side"
+        ]
+      },
+      {
+        "image_name": "05_WhatsApp_Image_2026-12-28_at_5_3.jpeg",
+        "view_type": "wide_interior",
+        "camera_orientation_hint": "looking from the entrance towards the back wall",
+        "walls_summary": "Smooth plaster painted in a muted cream/beige tone, with vertical structural columns on both sides",
+        "walls_color_hex": "#F4F1EA",
+        "walls_material": "plaster",
+        "floor_summary": "Light grey ceramic floor tiles with fine grout lines",
+        "floor_color_hex": "#D3D3CD",
+        "floor_material": "ceramic_tile",
+        "ceiling_summary": "Flat smooth white false ceiling with recessed square LED light panels and a white ceiling fan",
+        "ceiling_color_hex": "#F8F8F8",
+        "ceiling_material": "plasterboard",
+        "fixtures": [
+          {
+            "category": "wall_shelf",
+            "label": "Left wall shelving unit",
+            "relative_position": "left wall foreground to mid-back",
+            "approx_size_impression": "tall full-height unit",
+            "material": "painted_metal",
+            "primary_color_hex": "#000000",
+            "secondary_color_hex": "#FFFFFF",
+            "shelf_levels": 6,
+            "visible_products_summary": "Sparsely stocked with snack packets, biscuits, and packaged grains on lower shelves, plus hanging snack clips",
+            "confidence": 0.98,
+            "notes": "Open wall-mounted slotted bracket system with the wall visible behind the shelves"
+          },
+          {
+            "category": "wall_shelf",
+            "label": "Right wall shelving unit",
+            "relative_position": "right wall foreground to mid-back",
+            "approx_size_impression": "tall full-height unit",
+            "material": "painted_metal",
+            "primary_color_hex": "#000000",
+            "secondary_color_hex": "#FFFFFF",
+            "shelf_levels": 6,
+            "visible_products_summary": "Sparsely stocked with oil bottles, spice jars, snack bags, and small boxes",
+            "confidence": 0.98,
+            "notes": "Open wall-mounted slotted bracket system with the wall visible behind the shelves"
+          },
+          {
+            "category": "refrigerator",
+            "label": "Glass door beverage cooler",
+            "relative_position": "back wall center",
+            "approx_size_impression": "tall upright single-door unit",
+            "material": "glass_and_metal",
+            "primary_color_hex": "#8C929B",
+            "secondary_color_hex": "#1E293B",
+            "shelf_levels": 5,
+            "visible_products_summary": "Filled with rows of bottled beverages and soft drinks",
+            "confidence": 0.95,
+            "notes": "Illuminated glass door upright chiller"
+          },
+          {
+            "category": "billing_counter",
+            "label": "Checkout counter",
+            "relative_position": "foreground right",
+            "approx_size_impression": "medium waist-high counter",
+            "material": "laminate_wood",
+            "primary_color_hex": "#8B5A2B",
+            "secondary_color_hex": "#FFFFFF",
+            "shelf_levels": 0,
+            "visible_products_summary": "Small box tray on top, with an office chair behind",
+            "confidence": 0.95,
+            "notes": "Wood-patterned laminate top with white front panel"
+          }
+        ],
+        "lights_and_fans": [
+          {
+            "kind": "ceiling_light",
+            "description": "Square recessed LED panel lights on the ceiling",
+            "relative_position": "ceiling center and sides",
+            "color_hex": "#FFFFFF",
+            "confidence": 0.98
+          },
+          {
+            "kind": "ceiling_fan",
+            "description": "White three-blade ceiling fan",
+            "relative_position": "ceiling upper middle",
+            "color_hex": "#FFFFFF",
+            "confidence": 0.98
+          }
+        ],
+        "visible_products": [
+          {
+            "category": "snacks_chips",
+            "shape": "pouch",
+            "dominant_colors_hex": [
+              "#E11D48",
+              "#FACC15",
+              "#1D4ED8"
+            ],
+            "location_hint": "Left wall hanging strips and upper shelves",
+            "confidence": 0.95
+          },
+          {
+            "category": "cooking_oil",
+            "shape": "bottle",
+            "dominant_colors_hex": [
+              "#FACC15",
+              "#CA8A04"
+            ],
+            "location_hint": "Right wall shelves",
+            "confidence": 0.9
+          },
+          {
+            "category": "rice_bag",
+            "shape": "sack",
+            "dominant_colors_hex": [
+              "#EAB308",
+              "#CA8A04"
+            ],
+            "location_hint": "Left wall bottom shelves",
+            "confidence": 0.9
+          },
+          {
+            "category": "soft_drinks",
+            "shape": "bottle",
+            "dominant_colors_hex": [
+              "#22C55E",
+              "#EF4444",
+              "#3B82F6"
+            ],
+            "location_hint": "Back wall upright refrigerator",
+            "confidence": 0.92
+          }
+        ],
+        "overall_confidence": 0.96,
+        "uncertain_or_occluded": [
+          "Exact brand labels on most products are unreadable due to distance",
+          "Area behind the billing counter is partially obstructed"
+        ]
+      }
+    ],
+    "metadata": {
+      "provider": "gemini-vision",
+      "model": "gemini-3.5-flash",
+      "image_count": 5,
+      "generated_at_utc": "2026-12-30T10:23:27.063465+00:00",
+      "approximate_geometry_disclaimer": "Dimensions, positions, and layout are approximate visual reconstructions inferred from reference images and do not represent exact physical measurements."
+    }
+  },
+  "textures": {
+    "walls": {
+      "back": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_back.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_back_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_back_normal.png"
+      },
+      "front": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_front.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_front_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_front_normal.png"
+      },
+      "left": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_left.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_left_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_left_normal.png"
+      },
+      "right": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_right.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_right_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\wall_right_normal.png"
+      }
+    },
+    "objects": {
+      "left_wall_shelving_unit": {
+        "primary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_left_wall_shelving_unit_primary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_left_wall_shelving_unit_primary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_left_wall_shelving_unit_primary_normal.png"
+        },
+        "secondary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_left_wall_shelving_unit_secondary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_left_wall_shelving_unit_secondary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_left_wall_shelving_unit_secondary_normal.png"
+        }
+      },
+      "right_wall_shelving_unit": {
+        "primary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_right_wall_shelving_unit_primary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_right_wall_shelving_unit_primary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_right_wall_shelving_unit_primary_normal.png"
+        },
+        "secondary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_right_wall_shelving_unit_secondary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_right_wall_shelving_unit_secondary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_right_wall_shelving_unit_secondary_normal.png"
+        }
+      },
+      "back_wall_shelving_unit": {
+        "primary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_back_wall_shelving_unit_primary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_back_wall_shelving_unit_primary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_back_wall_shelving_unit_primary_normal.png"
+        },
+        "secondary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_back_wall_shelving_unit_secondary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_back_wall_shelving_unit_secondary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_back_wall_shelving_unit_secondary_normal.png"
+        }
+      },
+      "beverage_refrigerator": {
+        "primary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_beverage_refrigerator_primary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_beverage_refrigerator_primary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_beverage_refrigerator_primary_normal.png"
+        },
+        "secondary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_beverage_refrigerator_secondary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_beverage_refrigerator_secondary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_beverage_refrigerator_secondary_normal.png"
+        },
+        "header": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_beverage_refrigerator_header.png"
+      },
+      "billing_counter_desk": {
+        "primary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_billing_counter_desk_primary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_billing_counter_desk_primary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_billing_counter_desk_primary_normal.png"
+        },
+        "secondary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_billing_counter_desk_secondary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_billing_counter_desk_secondary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_billing_counter_desk_secondary_normal.png"
+        },
+        "countertop": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_billing_counter_desk_top.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_billing_counter_desk_top_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_billing_counter_desk_top_normal.png"
+        }
+      },
+      "ceiling_fan_main": {
+        "primary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_fan_main_primary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_fan_main_primary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_fan_main_primary_normal.png"
+        },
+        "secondary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_fan_main_secondary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_fan_main_secondary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_fan_main_secondary_normal.png"
+        }
+      },
+      "ceiling_light_panel_1": {
+        "primary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_1_primary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_1_primary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_1_primary_normal.png"
+        },
+        "secondary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_1_secondary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_1_secondary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_1_secondary_normal.png"
+        }
+      },
+      "ceiling_light_panel_2": {
+        "primary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_2_primary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_2_primary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_2_primary_normal.png"
+        },
+        "secondary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_2_secondary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_2_secondary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_2_secondary_normal.png"
+        }
+      },
+      "ceiling_light_panel_3": {
+        "primary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_3_primary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_3_primary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_3_primary_normal.png"
+        },
+        "secondary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_3_secondary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_3_secondary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_3_secondary_normal.png"
+        }
+      },
+      "ceiling_light_panel_4": {
+        "primary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_4_primary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_4_primary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_4_primary_normal.png"
+        },
+        "secondary": {
+          "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_4_secondary.png",
+          "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_4_secondary_rough.png",
+          "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\obj_ceiling_light_panel_4_secondary_normal.png"
+        }
+      }
+    },
+    "products": {
+      "packet_stack:#E11D48:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_packet_stack_0e2e36de34.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_packet_stack_0e2e36de34_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_packet_stack_0e2e36de34_normal.png"
+      },
+      "dal_pouch:#EAB308:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_dal_pouch_f051cf4fcf.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_dal_pouch_f051cf4fcf_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_dal_pouch_f051cf4fcf_normal.png"
+      },
+      "pouch:#2563EB:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_pouch_33d6cc3ac8.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_pouch_33d6cc3ac8_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_pouch_33d6cc3ac8_normal.png"
+      },
+      "bottle:#FACC15:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_1e7ff1e3b4.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_1e7ff1e3b4_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_1e7ff1e3b4_normal.png"
+      },
+      "pouch:#E11D48:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_pouch_0afeeb3cb7.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_pouch_0afeeb3cb7_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_pouch_0afeeb3cb7_normal.png"
+      },
+      "bottle:#FBC02D:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_0740e105a7.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_0740e105a7_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_0740e105a7_normal.png"
+      },
+      "jar:#E53935:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_jar_3ce96a71ae.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_jar_3ce96a71ae_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_jar_3ce96a71ae_normal.png"
+      },
+      "dal_pouch:#F57F17:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_dal_pouch_2e9c6a6002.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_dal_pouch_2e9c6a6002_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_dal_pouch_2e9c6a6002_normal.png"
+      },
+      "packet_stack:#2563EB:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_packet_stack_57fe9f3d89.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_packet_stack_57fe9f3d89_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_packet_stack_57fe9f3d89_normal.png"
+      },
+      "jerrycan:#EAB308:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_jerrycan_1bad1c4a98.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_jerrycan_1bad1c4a98_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_jerrycan_1bad1c4a98_normal.png"
+      },
+      "shampoo_bottle:#0284C7:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_shampoo_bottle_e9ea4746dc.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_shampoo_bottle_e9ea4746dc_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_shampoo_bottle_e9ea4746dc_normal.png"
+      },
+      "bottle:#E11D48:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_9df119a596.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_9df119a596_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_9df119a596_normal.png"
+      },
+      "bottle:#FFFFFF:#D8D3C8": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_03fabfb128.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_03fabfb128_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_03fabfb128_normal.png"
+      },
+      "dal_pouch:#D49B35:#2B5B3C": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_dal_pouch_a2ca600e8e.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_dal_pouch_a2ca600e8e_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_dal_pouch_a2ca600e8e_normal.png"
+      },
+      "bottle:#D69E2E:#B9382C": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_0cde5ae8d8.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_0cde5ae8d8_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_bottle_0cde5ae8d8_normal.png"
+      },
+      "jar:#9A3412:#D9A441": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_jar_ae7f285be4.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_jar_ae7f285be4_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_jar_ae7f285be4_normal.png"
+      },
+      "packet_stack:#C2410C:#E5C158": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_packet_stack_e72fbe89b9.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_packet_stack_e72fbe89b9_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_packet_stack_e72fbe89b9_normal.png"
+      },
+      "pouch:#B91C1C:#D97706": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_pouch_d8a89fc18a.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_pouch_d8a89fc18a_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_pouch_d8a89fc18a_normal.png"
+      },
+      "sack:#D6CEC0:#2E6F40": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_sack_52625a6ce0.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_sack_52625a6ce0_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_sack_52625a6ce0_normal.png"
+      },
+      "shampoo_bottle:#1F2937:#0F766E": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_shampoo_bottle_d4950ed57b.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_shampoo_bottle_d4950ed57b_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_shampoo_bottle_d4950ed57b_normal.png"
+      },
+      "box:#2563EB:#D97706": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_box_bccdf4bd0c.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_box_bccdf4bd0c_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\prod_box_bccdf4bd0c_normal.png"
+      }
+    },
+    "floor": {
+      "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\floor.png",
+      "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\floor_rough.png",
+      "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\floor_normal.png"
+    },
+    "ceiling": {
+      "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\ceiling.png",
+      "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\ceiling_rough.png",
+      "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\ceiling_normal.png"
+    },
+    "dark_interior": {
+      "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\dark_interior.png",
+      "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\dark_interior_rough.png",
+      "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\dark_interior_normal.png"
+    },
+    "powder_black": {
+      "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\powder_black.png",
+      "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\powder_black_rough.png",
+      "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\powder_black_normal.png"
+    },
+    "chrome_trim": {
+      "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\chrome_trim.png",
+      "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\chrome_trim_rough.png",
+      "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\chrome_trim_normal.png"
+    },
+    "anodized_frame": {
+      "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\anodized_frame.png",
+      "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\anodized_frame_rough.png",
+      "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\anodized_frame_normal.png"
+    },
+    "stone_counter": {
+      "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\stone_counter.png",
+      "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\stone_counter_rough.png",
+      "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\stone_counter_normal.png"
+    },
+    "glass_tint": {
+      "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\glass_tint.png",
+      "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\glass_tint_rough.png",
+      "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\glass_tint_normal.png"
+    },
+    "light_emissive": {
+      "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\light_emissive.png",
+      "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\light_emissive_rough.png",
+      "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\light_emissive_normal.png"
+    },
+    "shopkeeper": {
+      "skin": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\skin.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\skin_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\skin_normal.png"
+      },
+      "lips": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\lips.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\lips_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\lips_normal.png"
+      },
+      "shirt": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\shirt.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\shirt_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\shirt_normal.png"
+      },
+      "trousers": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\trousers.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\trousers_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\trousers_normal.png"
+      },
+      "hair": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\hair.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\hair_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\hair_normal.png"
+      },
+      "shoes": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\shoes.png",
+        "roughness": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\shoes_rough.png",
+        "normal": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\shoes_normal.png"
+      },
+      "eye": {
+        "albedo": "C:\\Users\\ct\\Documents\\3D Model Demo\\ImmersiveIndia\\storage\\shops\\shop-3daddb2a\\generations\\gen-20261230102042-a6405045\\analysis\\textures\\shopkeeper\\eye.png"
+      }
+    }
+  },
+  "shopkeeper": {
+    "x_m": 1.2,
+    "y_m": -1.965,
+    "z_m": 0.0,
+    "facing_yaw_deg": 0.0,
+    "counter_id": "billing_counter_desk"
+  }
+}
