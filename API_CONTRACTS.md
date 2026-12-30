@@ -1,6 +1,6 @@
 # Planned API contracts
 
-These are V3 contracts and approved access decisions. **`GET /health/live`, `GET /health/ready`, `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `GET /shops`, `GET /shops/{shopId}`, `GET /owner/shops`, and `GET /owner/shops/{shopId}` are implemented**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
+These are V3 contracts and approved access decisions. **`GET /health/live`, `GET /health/ready`, `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `GET /shops`, `GET /shops/{shopId}`, `GET /owner/shops`, `GET /owner/shops/{shopId}`, `GET /shops/{shopId}/products`, and `GET /shops/{shopId}/products/{productId}` are implemented**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
 
 ## Shared conventions
 
@@ -8,7 +8,7 @@ These are V3 contracts and approved access decisions. **`GET /health/live`, `GET
 - Request DTOs allowlist editable fields. Owner/user IDs, role claims, review metadata, pilot slot, storage keys, and publication audit fields come from the server or authenticated identity, never from owner-supplied input.
 - `201` means created, `200` means retrieved or updated, and `204` means success without a body. Validation uses `400`; missing/invalid authentication uses `401`; forbidden access uses `403`; hidden or missing resources use `404`; duplicate, occupied pilot slot, invalid state, or stale scene version uses `409`; unavailable dependencies use `503`.
 - Error bodies use Problem Details with `title`, `status`, safe `detail`, and `traceId`; include field errors when applicable. Do not return stack traces, private contact details, credentials, or database connection details.
-- Lists contain `items` and bounded pagination where needed. Both public and owner shop lists use the approved `{ "items": [...] }` envelope. The teammate product DTO currently uses `page`, `pageSize`, `totalCount`, and `totalPages`; product pagination will be settled with API-07.
+- Lists contain `items` and bounded pagination where needed. Both public and owner shop lists use `{ "items": [...] }`. The approved catalogue list uses `{ "items": [...], "page": 1, "pageSize": 10, "totalCount": 0, "totalPages": 0 }`; `pageSize` is capped at 100.
 - All **implemented** API endpoints must appear in Swagger/OpenAPI. Planned routes in this document must not be advertised as implemented operations.
 
 ## Authentication and onboarding — Kavan
@@ -43,7 +43,7 @@ Public registration must not accept Admin. Admin bootstrap is a separately autho
 
 The request Owner ID always comes from the token. Owners can see only their own requests. Admin review is restricted to Admin. An approved Owner account without an approved shop cannot manage products. Approval reserves internal `pilotSlot = "pilot-1"`; a different pending request receives `409` if the slot is occupied. Deactivation does not release it.
 
-## Shop and catalogue boundary — API-05 shop reads integrated from teammate source
+## Shop and catalogue boundary — API-05 and API-07 reads integrated from teammate source
 
 | Method | Route | Access and intent |
 | --- | --- | --- |
@@ -64,8 +64,8 @@ The public profile returns name, description, address, and approved photo refere
 | Owner shop detail | Owned approved shop information and status, including business contact and publication fields; server checks resource ownership. Owners may read their own inactive shop, but cannot modify its products or hotspots. |
 | Product create | Required `name`, `brand`, normalized `category`, `packageSize`, text `description`, nonnegative decimal-string `price`, and `isAvailable`. Product `shopId` comes from the owned route. V3's stored default is true, but the later approved product requirement makes availability explicit in the create request; the teammate DTO still treats it as optional and needs correction when integrated. |
 | Product update | Only supplied allowed product fields change. No stock quantity, product photo, hard delete, or embedded hotspot position. |
-| Product response | `id`, `shopId`, required text fields, decimal-string `price`, `isAvailable`, `createdAt`, and `updatedAt`. The teammate response also includes `currency: "INR"`. Unavailable products remain visible. |
-| Catalogue | Authenticated users may list/search/filter and read details for an active, approved, publicly visible shop, even before 3D publication. The existing teammate query uses `search`, `category`, `page`, and `pageSize`; final authorization must not restrict catalogue access to Customer alone. |
+| Product response | `id`, `shopId`, required text fields, decimal-string `price`, `currency: "INR"`, `isAvailable`, `createdAt`, and `updatedAt`. Unavailable products remain visible. |
+| Catalogue | Any authenticated role may list/search/filter and read details for an active, approved, publicly visible shop, even before 3D publication. The query uses case-insensitive literal name `search`, normalized `category`, `page` (default 1), and `pageSize` (default 10, maximum 100). |
 
 Product ownership derives from its parent shop. Multiple future hotspots may reference one product; products can exist without any hotspot. The teammate's shop/product DTO and pagination classes are reusable source, subject to the access and envelope agreements above.
 
@@ -98,7 +98,7 @@ Each hotspot belongs to an exact `sceneId` and `sceneVersion`. New model version
 
 - Renderer/model format, scene dependencies, coordinate space, units, movement/collision, position picking, and target spawn require the viewer/reconstruction handoff.
 - The final shop-list pagination envelope needs consumer agreement. It is not silently defined by the teammate's current DTO.
-- Nearby search (API-06) remains an official task with a proposed deferral; location schema and geospatial query contract require a scope decision.
+- Nearby search (API-06) is formally deferred for the one-shop pilot. Its official task ID remains recorded; no location schema or geospatial index is included in the current MVP.
 - Owner communication remains required, but voice versus text is undecided. No communication endpoint or schema is approved.
 
 ## Health and later work

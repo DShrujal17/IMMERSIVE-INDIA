@@ -13,6 +13,7 @@ This log records approved MVP decisions. The local V3 architecture specification
 | Admin bootstrap | Separately authorized, secure, idempotent provisioning. Read Admin email/password from .NET User Secrets or environment variables; hash the password; never duplicate or overwrite an existing Admin. No database provisioning without Kavan's approval. |
 | Pilot approval | Multiple Owners/requests, one approved pilot shop. Reserve internal `shops.pilotSlot = "pilot-1"` using a unique partial index for string values. Competing approval returns 409. Deactivation retains the slot. Unique `shopRequestId` also prevents duplicate approval. |
 | Public and catalogue access | Homepage and approved visible profile are public. Text catalogue and details require authentication and an active, approved, visible shop, independent of 3D publication. 3D customer access requires authentication and final publication. |
+| Nearby search (API-06) | Formally deferred for the one-shop pilot. Preserve the task ID; do not introduce location schema, radius filtering, or a geospatial index in this MVP. Revisit if multi-shop scope is approved. |
 | Owner products | Approved Owner manages own shop products independently of customer-facing catalogue permissions. Kavan is authorized to integrate the teammate's existing product and catalogue implementation. |
 | Contact exposure | Public shop DTO includes name, description, address, and approved photo references. Store business contact number but withhold it publicly. Never expose personal phone/email, password hash, storage paths, or credentials. |
 | Files and data | MongoDB stores metadata and opaque file keys; actual files use persistent storage. Atlas is the initial shared database. Docker comes later. |
@@ -21,7 +22,6 @@ This log records approved MVP decisions. The local V3 architecture specification
 
 - Voice versus text owner communication; no endpoint or schema yet.
 - Renderer/model format, coordinates, navigation, collision, position picking, and scene handover.
-- Nearby search (API-06) deferral needs approval; do not silently drop the official task.
 - Capture/publication consent evidence and any other V3 scope exceptions need review before implementation.
 - The unique nonpartial `users.email` index was created and verified in the initial Atlas database after a conflict-free preflight. An approved Customer/Owner HTTP integration check created and removed two synthetic accounts; a later read showed zero users. Running Admin bootstrap or future account-writing tests still requires separate database approval.
 - Confirm the other backend developer's .NET environment and share the `pilotSlot` contract before shop persistence work.

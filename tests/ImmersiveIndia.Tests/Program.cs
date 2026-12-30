@@ -134,6 +134,7 @@ Check(!UserEmailIndexDefinition.IsEquivalent(uniqueEmailIndex), "A partial email
 
 Console.WriteLine("API-10 auth checks passed without database access.");
 await ShopServiceChecks.RunAsync();
+await ProductCatalogueChecks.RunAsync();
 
 static void Check(bool condition, string message)
 {

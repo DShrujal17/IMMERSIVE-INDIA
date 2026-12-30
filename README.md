@@ -14,6 +14,8 @@ API-10 adds Customer/Owner registration, login, authenticated profile retrieval,
 
 API-05 adds public `GET /api/v1/shops` and `GET /api/v1/shops/{shopId}`, plus Owner-only `GET /api/v1/owner/shops` and `GET /api/v1/owner/shops/{shopId}`. Both lists return `{ "items": [...] }`. Public profiles include only active, visible approved shops and exclude business contact and internal fields. Owner detail checks the authenticated owner's ID and can include an inactive owned shop. This read-only integration adapts the teammate's shop code into the approved layers; it does not create shops or indexes.
 
+API-06 nearby search is formally deferred for the one-shop pilot. API-07 adds authenticated `GET /api/v1/shops/{shopId}/products` and `GET /api/v1/shops/{shopId}/products/{productId}`. The list supports name search, category filtering, and pagination; both routes require an active, visible approved shop but not 3D publication. Product prices are decimal strings. This read-only integration adapts the teammate's catalogue code into the approved layers; it does not create products or indexes.
+
 ## Planned stack
 
 ASP.NET Core Web API on `net10.0` and C#. API-01 uses Swashbuckle.AspNetCore 11.0.1 for development Swagger. API-02 uses MongoDB.Driver 3.14.2; Atlas is the planned shared integration database. API-10 uses Microsoft.AspNetCore.Authentication.JwtBearer 10.0.16 and ASP.NET Core's `PasswordHasher<User>`. It pins the transitive Microsoft.Bcl.Cryptography dependency to patched version 10.0.16. Docker comes later. The local machine has SDK 11.0.101, .NET 10 runtime, and .NET 10 reference pack; the `net10.0` project builds with these. Confirm compatibility with the other backend developer's machine before choosing repository-wide SDK pinning.
