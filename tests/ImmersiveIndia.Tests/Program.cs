@@ -133,6 +133,7 @@ uniqueEmailIndex["partialFilterExpression"] = new BsonDocument("role", UserRoles
 Check(!UserEmailIndexDefinition.IsEquivalent(uniqueEmailIndex), "A partial email index was accepted.");
 
 Console.WriteLine("API-10 auth checks passed without database access.");
+BackendIndexChecks.Run();
 await ShopServiceChecks.RunAsync();
 await ProductCatalogueChecks.RunAsync();
 await ShopPhotoChecks.RunAsync();

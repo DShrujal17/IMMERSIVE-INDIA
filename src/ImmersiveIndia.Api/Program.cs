@@ -21,17 +21,19 @@ using MongoDB.Bson;
 var bootstrapAdmin = args.Contains("--bootstrap-admin", StringComparer.Ordinal);
 var inspectUserIndex = args.Contains("--inspect-user-email-index", StringComparer.Ordinal);
 var ensureUserIndex = args.Contains("--ensure-user-email-index", StringComparer.Ordinal);
-if (new[] { bootstrapAdmin, inspectUserIndex, ensureUserIndex }.Count(selected => selected) > 1)
+var ensureBackendIndexes = args.Contains("--ensure-backend-indexes", StringComparer.Ordinal);
+if (new[] { bootstrapAdmin, inspectUserIndex, ensureUserIndex, ensureBackendIndexes }.Count(selected => selected) > 1)
 {
     throw new InvalidOperationException("Choose only one maintenance command.");
 }
 
 var hostArgs = args.Where(arg => arg is not (
-    "--bootstrap-admin" or "--inspect-user-email-index" or "--ensure-user-email-index")).ToArray();
+    "--bootstrap-admin" or "--inspect-user-email-index" or "--ensure-user-email-index" or
+    "--ensure-backend-indexes")).ToArray();
 var builder = WebApplication.CreateBuilder(hostArgs);
 
 var jwtSettings = builder.Configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>() ?? new();
-if (!bootstrapAdmin && !inspectUserIndex && !ensureUserIndex)
+if (!bootstrapAdmin && !inspectUserIndex && !ensureUserIndex && !ensureBackendIndexes)
 {
     jwtSettings.Validate();
 }
@@ -46,6 +48,7 @@ builder.Services.Configure<FileStorageSettings>(builder.Configuration.GetSection
 builder.Services.AddSingleton<IMongoDbContext, MongoDbContext>();
 builder.Services.AddSingleton<IFileStorage, VolumeFileStorage>();
 builder.Services.AddScoped<UserEmailIndexProvisioner>();
+builder.Services.AddScoped<BackendIndexProvisioner>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IShopRepository, ShopRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
@@ -142,6 +145,28 @@ builder.Services.AddAuthorization(options =>
 builder.Services.AddHealthChecks().AddCheck<MongoDbHealthCheck>("mongodb", tags: ["ready"]);
 
 var app = builder.Build();
+
+if (ensureBackendIndexes)
+{
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        var provisioner = scope.ServiceProvider.GetRequiredService<BackendIndexProvisioner>();
+        var created = await provisioner.EnsureAsync();
+        Console.WriteLine($"Required backend indexes verified. Created: {created}.");
+    }
+    catch (UserEmailIndexPreflightException exception)
+    {
+        Console.Error.WriteLine(exception.Message);
+        Environment.ExitCode = 2;
+    }
+    catch (Exception exception)
+    {
+        Console.Error.WriteLine($"Index initialization failed: {exception.GetType().Name}. Inspect indexes before retrying.");
+        Environment.ExitCode = 1;
+    }
+    return;
+}
 
 if (inspectUserIndex || ensureUserIndex)
 {
