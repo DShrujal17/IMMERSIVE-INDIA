@@ -1,0 +1,106 @@
+{
+  "store_name": "Shree Ganesh Kirana Store",
+  "version": "2.0-photorealistic-rectified",
+  "timestamp": "2026-12-29T07:22:46Z",
+  "elapsed_seconds": 3.37,
+  "output_glb": "output/shree_ganesh_kirana_store.glb",
+  "method": "Perspective-Rectified Photo-Projected 3D Reconstruction (Homography + Metric 3D Frames -> glTF 2.0 GLB)",
+  "dimensions_meters": {
+    "width": 6.0,
+    "length": 10.0,
+    "height": 3.2
+  },
+  "source_photos": [
+    {
+      "filename": "Shree Ganesh Kirana Storefront.png",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 2772422
+    },
+    {
+      "filename": "Indian Grocery Shop Layout Infographic.png",
+      "width": 1536,
+      "height": 1024,
+      "size_bytes": 2423350
+    },
+    {
+      "filename": "Brightly Stocked Kirana Store Interior.png",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 2496469
+    },
+    {
+      "filename": "Aisle of Everyday Essentials.png",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 2457304
+    },
+    {
+      "filename": "Organised Grocery Aisle and Checkout.png",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 2313374
+    },
+    {
+      "filename": "Organised Indian Grocery Store Aisle.png",
+      "width": 1672,
+      "height": 941,
+      "size_bytes": 2378673
+    },
+    {
+      "filename": "Welcoming Indian Grocery Store Checkout.png",
+      "width": 1671,
+      "height": 941,
+      "size_bytes": 2186213
+    }
+  ],
+  "extracted_textures": [
+    "awning_stripes",
+    "back_bay1",
+    "back_bay2",
+    "back_bay3",
+    "box_kelloggs",
+    "box_lipton",
+    "box_muesli",
+    "box_noors",
+    "box_red_label",
+    "box_tata_tea",
+    "burlap",
+    "ceiling_plaster",
+    "chalkboard_menu",
+    "cooler_inside",
+    "counter_wood",
+    "ext_plaster",
+    "floor_tiles",
+    "ganesha_painting",
+    "gondola_endcap",
+    "gondola_side",
+    "left_bay_far",
+    "left_bay_front",
+    "left_bay_mid",
+    "left_bay_near",
+    "oak_shelf",
+    "paytm_qr",
+    "pillar_left",
+    "pillar_right",
+    "right_bay_far",
+    "right_bay_mid",
+    "right_bay_near",
+    "signboard",
+    "stone_steps",
+    "wall_plaster"
+  ],
+  "glb_stats": {
+    "vertices": 26847,
+    "triangles": 30260,
+    "nodes": 17,
+    "materials": 55,
+    "textures": 28,
+    "bytes": 3322792
+  },
+  "known_limitations": [
+    "True neural 3D Gaussian Splatting (3DGS) or COLMAP photogrammetry requires an NVIDIA CUDA GPU and 30\u2013100+ overlapping real camera views; the 7 provided images are distinct single-angle shots plus a layout diagram.",
+    "Shopkeeper visible in the checkout photo is intentionally excluded from static 3D geometry so the store stays clean and explorable from all angles.",
+    "Side and rear exterior walls not shown in the storefront photo are inferred from the cream plaster wall palette and layout infographic."
+  ]
+}

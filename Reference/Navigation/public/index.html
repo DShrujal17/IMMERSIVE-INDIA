@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Immersive India — Shree Ganesh Kirana Store 3D</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js",
+        "three/addons/": "/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewer-container" aria-label="Interactive 3D view of Shree Ganesh Kirana Store">
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="overlay">
+      <div class="loader-card">
+        <div class="spinner"></div>
+        <h2>Loading Reconstructed Shop…</h2>
+        <p id="loading-text">Fetching shree_ganesh_kirana_store.glb</p>
+      </div>
+    </div>
+
+    <!-- Error Overlay -->
+    <div id="error-overlay" class="overlay hidden">
+      <div class="loader-card error-card">
+        <h2>3D Model Unavailable</h2>
+        <p id="error-text">Could not load the generated GLB model.</p>
+        <button id="btn-retry" class="btn btn-primary">Retry</button>
+      </div>
+    </div>
+
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">II</div>
+        <div>
+          <h1>Shree Ganesh Kirana Store</h1>
+          <p class="subtitle">Immersive India · Single-GLB 3D Reconstruction from 7 Real Photos</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="status-pill" class="pill">Ready</span>
+        <button id="btn-mode-toggle" class="btn btn-secondary" title="Switch between First-Person walk mode and Orbit 3D view">
+          Orbit 3D
+        </button>
+        <button id="btn-reconstruct" class="btn btn-secondary" title="Re-run Photo-to-3D reconstruction pipeline">
+          Rebuild 3D
+        </button>
+        <button id="btn-compare" class="btn btn-secondary" title="Compare original photos side-by-side with 3D model">
+          Compare Photos
+        </button>
+        <button id="btn-fullscreen" class="btn btn-primary" title="Toggle fullscreen viewing">
+          Fullscreen
+        </button>
+      </div>
+    </header>
+
+    <!-- First-Person Controls Guide -->
+    <div id="fp-guide" class="fp-guide">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+      <span><kbd>Mouse</kbd> Look Around</span>
+      <span><kbd>E</kbd> Chat</span>
+      <span><kbd>ESC</kbd> Release Mouse</span>
+    </div>
+
+    <!-- Counter Interaction Prompt -->
+    <div id="counter-prompt" class="counter-prompt hidden">
+      Press <kbd>E</kbd> to talk to the shopkeeper
+    </div>
+
+    <!-- Interactive AI Shopkeeper Chat Panel -->
+    <section id="chat-panel" class="chat-panel hidden" aria-label="Talk to the shopkeeper">
+      <div class="chat-header">
+        <div>
+          <div class="chat-title-row">
+            <span class="sk-dot"></span>
+            <h3>Ask the Shopkeeper</h3>
+          </div>
+          <p id="sk-status-text" class="chat-status">Loading 3D shopkeeper…</p>
+        </div>
+        <div class="chat-head-btns">
+          <label class="sk-follow" title="Follow shopkeeper with camera">
+            <input type="checkbox" id="toggle-sk-follow" />
+            Follow
+          </label>
+          <button id="btn-sk-play" class="sk-mini-btn" title="Pause or resume animation">Pause</button>
+          <button id="btn-sk-restart" class="sk-mini-btn" title="Reset products and inventory">Reset</button>
+          <button id="btn-chat-close" class="sk-mini-btn" title="Hide chat panel">✕</button>
+        </div>
+      </div>
+
+      <div id="chat-messages" class="chat-messages">
+        <div class="msg msg-bot">
+          Namaste! Welcome to <strong>Shree Ganesh Kirana Store</strong>. Tell me which product you need — e.g. <em>"I want Parle-G"</em>, <em>"Bring two packets of Maggi"</em>, <em>"Dove shampoo"</em>, or <em>"Do you have cold drinks?"</em> — and I'll walk over and bring it right to the counter!
+        </div>
+      </div>
+
+      <div class="chat-chips">
+        <button class="chip-btn" data-msg="I want two small packets of Parle-G, one bottle of Fortune oil and one packet of Maggi">Combo Trip (3 items)</button>
+        <button class="chip-btn" data-msg="Bring me two packets of Maggi and one Kurkure">2 Maggi + Kurkure</button>
+        <button class="chip-btn" data-msg="Bring me Dove shampoo">Dove</button>
+        <button class="chip-btn" data-msg="Also bring me one Sprite">Also +Sprite</button>
+        <button class="chip-btn" data-msg="Do you have cold drinks?">Cold Drinks?</button>
+      </div>
+
+      <div id="voice-status" class="voice-status hidden">Ready to listen</div>
+
+      <form id="chat-form" class="chat-form">
+        <select id="voice-lang" class="voice-lang" title="Speech recognition language">
+          <option value="en-IN">EN</option>
+          <option value="hi-IN">HI</option>
+          <option value="gu-IN">GU</option>
+        </select>
+        <button id="btn-mic" type="button" class="mic-btn" title="Speak your order">🎤</button>
+        <input id="chat-input" type="text" placeholder="Ask or speak multiple items..." autocomplete="off" />
+        <button id="chat-send" type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </section>
+
+    <!-- Camera Presets Dock -->
+    <nav class="camera-dock" aria-label="Camera views">
+      <button class="cam-btn active" data-preset="storefront">Storefront</button>
+      <button class="cam-btn" data-preset="interior">Interior</button>
+      <button class="cam-btn" data-preset="backwall">Back Wall</button>
+      <button class="cam-btn" data-preset="checkout">Checkout</button>
+      <button class="cam-btn" data-preset="leftaisle">Left Aisle</button>
+      <button class="cam-btn" data-preset="topdown">Top Layout</button>
+      <button class="cam-btn" data-preset="reset">Reset View</button>
+    </nav>
+
+    <!-- Bottom Controls Hint & Stats -->
+    <footer class="bottom-bar">
+      <div class="controls-hint">
+        <span><strong>Drag</strong> Rotate 360°</span>
+        <span><strong>Scroll</strong> Zoom</span>
+        <span><strong>Right-Drag</strong> Pan</span>
+      </div>
+      <div class="stats-bar" id="stats-bar">
+        <span id="stat-tris">—</span>
+        <span class="dot">•</span>
+        <span id="stat-tex">—</span>
+        <span class="dot">•</span>
+        <span id="stat-size">—</span>
+        <span class="dot">•</span>
+        <label class="toggle-inline">
+          <input type="checkbox" id="toggle-ceiling" />
+          Hide Roof
+        </label>
+        <label class="toggle-inline">
+          <input type="checkbox" id="toggle-fan" checked />
+          Fan
+        </label>
+      </div>
+    </footer>
+
+    <!-- Photo Comparison Drawer -->
+    <aside id="compare-drawer" class="drawer hidden" aria-label="Source photographs comparison">
+      <div class="drawer-header">
+        <div>
+          <h3>Original Source Photos</h3>
+          <p>Click any photo to jump the 3D camera to the matching angle</p>
+        </div>
+        <button id="btn-close-drawer" class="icon-btn" aria-label="Close panel">✕</button>
+      </div>
+      <div id="photo-grid" class="photo-grid"></div>
+      <div id="limitations-box" class="limitations-box"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
