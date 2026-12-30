@@ -1,8 +1,0 @@
-{
-  "/_not-found/page": "/_not-found",
-  "/api/shops/[shopId]/route": "/api/shops/[shopId]",
-  "/api/shops/route": "/api/shops",
-  "/api/assets/[assetId]/route": "/api/assets/[assetId]",
-  "/page": "/",
-  "/shops/[shopId]/page": "/shops/[shopId]"
-}

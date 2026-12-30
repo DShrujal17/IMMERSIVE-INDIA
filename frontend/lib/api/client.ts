@@ -1,4 +1,4 @@
-import type { ApiResult, ProblemDetails } from "./types";
+import type { ApiErrorCode, ApiResult, ProblemDetails } from "./types";
 
 const REQUEST_TIMEOUT_MS = 8000;
 
@@ -8,6 +8,47 @@ export function getBackendBaseUrl(): string | null {
     return null;
   }
   return raw.replace(/\/+$/, "");
+}
+
+function mapStatusToErrorCode(
+  status: number,
+  problem: ProblemDetails | null,
+  path: string
+): ApiErrorCode {
+  if (status === 400) {
+    if (
+      path.startsWith("/api/v1/shops") &&
+      !problem?.errors &&
+      (problem?.detail?.toLowerCase().includes("shopid") ?? true)
+    ) {
+      return "INVALID_SHOP_ID";
+    }
+    return "VALIDATION_ERROR";
+  }
+  if (status === 401) return "UNAUTHORIZED";
+  if (status === 403) return "FORBIDDEN";
+  if (status === 404) return "NOT_FOUND";
+  if (status === 409) return "CONFLICT";
+  if (status === 503) return "BACKEND_UNAVAILABLE";
+  return "UNKNOWN_ERROR";
+}
+
+function getDefaultErrorMessage(status: number, path: string): string {
+  if (status === 400) {
+    return path.startsWith("/api/v1/shops")
+      ? "The requested identifier is invalid."
+      : "Please review the submitted details and try again.";
+  }
+  if (status === 401) return "Invalid credentials or expired session.";
+  if (status === 403) return "You do not have permission to perform this action.";
+  if (status === 404) {
+    return path.startsWith("/api/v1/shops")
+      ? "The requested shop could not be found or is not publicly visible."
+      : "The requested resource could not be found.";
+  }
+  if (status === 409) return "A conflicting record already exists.";
+  if (status === 503) return "The Immersive India service is temporarily unavailable.";
+  return `Unexpected backend response (${status}).`;
 }
 
 export async function fetchFromBackend<T>(
@@ -49,52 +90,22 @@ export async function fetchFromBackend<T>(
         problem = null;
       }
 
-      if (response.status === 400) {
-        return {
-          ok: false,
-          error: {
-            code: "INVALID_SHOP_ID",
-            message: problem?.detail ?? "The requested identifier is invalid.",
-            status: 400,
-          },
-        };
-      }
-
-      if (response.status === 404) {
-        return {
-          ok: false,
-          error: {
-            code: "NOT_FOUND",
-            message:
-              problem?.detail ??
-              "The requested shop could not be found or is not publicly visible.",
-            status: 404,
-          },
-        };
-      }
-
-      if (response.status === 503) {
-        return {
-          ok: false,
-          error: {
-            code: "BACKEND_UNAVAILABLE",
-            message:
-              problem?.detail ??
-              "The Immersive India service is temporarily unavailable.",
-            status: 503,
-          },
-        };
-      }
+      const code = mapStatusToErrorCode(response.status, problem, normalizedPath);
+      const firstFieldError = problem?.errors
+        ? Object.values(problem.errors).flat().find(Boolean)
+        : undefined;
 
       return {
         ok: false,
         error: {
-          code: "UNKNOWN_ERROR",
+          code,
           message:
             problem?.detail ??
+            firstFieldError ??
             problem?.title ??
-            `Unexpected backend response (${response.status}).`,
+            getDefaultErrorMessage(response.status, normalizedPath),
           status: response.status,
+          fieldErrors: problem?.errors,
         },
       };
     }

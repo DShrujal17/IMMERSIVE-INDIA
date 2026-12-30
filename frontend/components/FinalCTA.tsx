@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, UserPlus } from "lucide-react";
 
 export function FinalCTA() {
   return (
@@ -30,13 +30,22 @@ export function FinalCTA() {
             </p>
           </div>
 
-          <Link
-            href="/#explore-shops"
-            className="inline-flex shrink-0 items-center gap-3 rounded-full bg-cream px-8 py-4 text-xs font-semibold tracking-[0.14em] text-charcoal uppercase transition-colors duration-300 hover:bg-beige focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
-          >
-            <span>Explore Virtual Shops</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3.5">
+            <Link
+              href="/register"
+              className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-cream/35 px-7 py-4 text-xs font-semibold tracking-[0.14em] text-cream uppercase transition-colors duration-300 hover:border-cream hover:bg-cream/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+            >
+              <UserPlus className="h-4 w-4" aria-hidden="true" />
+              <span>Create Account</span>
+            </Link>
+            <Link
+              href="/#explore-shops"
+              className="inline-flex shrink-0 items-center gap-3 rounded-full bg-cream px-8 py-4 text-xs font-semibold tracking-[0.14em] text-charcoal uppercase transition-colors duration-300 hover:bg-beige focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+            >
+              <span>Explore Virtual Shops</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </motion.div>
       </div>
     </section>

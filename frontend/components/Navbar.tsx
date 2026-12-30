@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, LogOut, User } from "lucide-react";
+import type { AuthUser } from "@/lib/api/types";
 
 const NAV_LINKS = [
   { label: "Home", href: "/#home" },
@@ -12,11 +14,18 @@ const NAV_LINKS = [
   { label: "About", href: "/#experience" },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  variant?: "overlay" | "solid";
+}
+
+export function Navbar({ variant = "overlay" }: NavbarProps) {
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [signingOut, setSigningOut] = useState(false);
 
-  const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || "/#explore-shops";
+  const isSolid = variant === "solid" || scrolled;
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,6 +34,23 @@ export function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { user?: AuthUser | null } | null) => {
+        if (active && data?.user) {
+          setUser(data.user);
+        }
+      })
+      .catch(() => {
+        // Ignore silent session probe failures
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -38,10 +64,22 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
+  async function handleSignOut() {
+    setSigningOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      setUser(null);
+      setMobileOpen(false);
+      router.refresh();
+    } finally {
+      setSigningOut(false);
+    }
+  }
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
+        isSolid
           ? "border-b border-charcoal/10 bg-cream/92 py-3.5 text-charcoal backdrop-blur-md"
           : "bg-gradient-to-b from-charcoal/55 via-charcoal/25 to-transparent py-5 text-cream"
       }`}
@@ -53,7 +91,7 @@ export function Navbar() {
         >
           <span
             className={`inline-block h-2.5 w-2.5 rounded-full transition-colors duration-300 ${
-              scrolled ? "bg-forest" : "bg-cream"
+              isSolid ? "bg-forest" : "bg-cream"
             }`}
           />
           <span>Immersive India</span>
@@ -68,7 +106,7 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               className={`text-xs font-medium tracking-[0.14em] uppercase transition-opacity duration-200 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
-                scrolled ? "text-charcoal" : "text-cream/95"
+                isSolid ? "text-charcoal" : "text-cream/95"
               }`}
             >
               {item.label}
@@ -77,19 +115,66 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-5 md:flex">
-          <Link
-            href={loginUrl}
-            title="Configurable login route (no auth backend in landing scope)"
-            className={`text-xs font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
-              scrolled ? "text-charcoal" : "text-cream/95"
-            }`}
-          >
-            Login
-          </Link>
+          {user ? (
+            <>
+              <div
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs ${
+                  isSolid
+                    ? "border-charcoal/15 bg-beige/70 text-charcoal"
+                    : "border-cream/25 bg-charcoal/35 text-cream backdrop-blur-sm"
+                }`}
+              >
+                <User className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="max-w-[140px] truncate font-medium">
+                  {user.fullName}
+                </span>
+                <span
+                  className={`rounded-full px-2 py-0.5 font-mono text-[10px] tracking-[0.1em] uppercase ${
+                    isSolid
+                      ? "bg-forest text-cream"
+                      : "bg-cream/90 text-charcoal"
+                  }`}
+                >
+                  {user.role}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                disabled={signingOut}
+                className={`inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-70 disabled:opacity-50 ${
+                  isSolid ? "text-charcoal" : "text-cream/95"
+                }`}
+              >
+                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{signingOut ? "Signing Out..." : "Sign Out"}</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className={`text-xs font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
+                  isSolid ? "text-charcoal" : "text-cream/95"
+                }`}
+              >
+                Login
+              </Link>
+              <Link
+                href="/register"
+                className={`text-xs font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
+                  isSolid ? "text-charcoal" : "text-cream/95"
+                }`}
+              >
+                Register
+              </Link>
+            </>
+          )}
+
           <Link
             href="/#explore-shops"
             className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
-              scrolled
+              isSolid
                 ? "bg-forest text-cream hover:bg-forest-dark"
                 : "bg-cream text-charcoal hover:bg-beige"
             }`}
@@ -105,7 +190,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
           className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors md:hidden ${
-            scrolled
+            isSolid
               ? "text-charcoal hover:bg-charcoal/5"
               : "text-cream hover:bg-cream/10"
           }`}
@@ -147,13 +232,45 @@ export function Navbar() {
             </nav>
 
             <div className="flex flex-col gap-3 pt-6">
-              <Link
-                href={loginUrl}
-                onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center rounded-full border border-charcoal/20 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase"
-              >
-                Login
-              </Link>
+              {user ? (
+                <>
+                  <div className="flex items-center justify-between border border-charcoal/12 bg-beige/60 px-5 py-3.5">
+                    <div className="flex items-center gap-2.5">
+                      <User className="h-4 w-4 text-forest" aria-hidden="true" />
+                      <span className="text-sm font-medium">{user.fullName}</span>
+                    </div>
+                    <span className="rounded-full bg-forest px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-cream uppercase">
+                      {user.role}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    disabled={signingOut}
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-charcoal/20 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase"
+                  >
+                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{signingOut ? "Signing Out..." : "Sign Out"}</span>
+                  </button>
+                </>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  <Link
+                    href="/login"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex w-full items-center justify-center rounded-full border border-charcoal/20 px-5 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    href="/register"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex w-full items-center justify-center rounded-full border border-charcoal/20 bg-beige px-5 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase"
+                  >
+                    Register
+                  </Link>
+                </div>
+              )}
               <Link
                 href="/#explore-shops"
                 onClick={() => setMobileOpen(false)}

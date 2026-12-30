@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { AlertCircle, RefreshCw, Store } from "lucide-react";
+import { AlertCircle, RefreshCw, Search, Store, X } from "lucide-react";
 import type { ApiResult, ShopListResponse } from "@/lib/api/types";
 import { ShopCard } from "./ShopCard";
 
 interface ShopDiscoveryProps {
   initialResult: ApiResult<ShopListResponse>;
 }
+
+type StatusFilter = "all" | "published" | "active";
 
 function ShopSkeletonGrid() {
   return (
@@ -35,6 +37,8 @@ function ShopSkeletonGrid() {
 export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
   const [result, setResult] = useState<ApiResult<ShopListResponse>>(initialResult);
   const [isLoading, setIsLoading] = useState(false);
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
   async function handleRetry() {
     setIsLoading(true);
@@ -70,13 +74,38 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
     }
   }
 
+  const filteredShops = useMemo(() => {
+    if (!result.ok) return [];
+    const normalized = query.trim().toLowerCase();
+
+    return result.data.items.filter((shop) => {
+      if (statusFilter === "published" && !shop.isPublished) return false;
+      if (statusFilter === "active" && shop.isPublished) return false;
+
+      if (!normalized) return true;
+      const haystack = [
+        shop.name,
+        shop.description,
+        shop.address?.city,
+        shop.address?.state,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+      return haystack.includes(normalized);
+    });
+  }, [result, query, statusFilter]);
+
+  const hasShops = result.ok && result.data.items.length > 0;
+
   return (
     <section
       id="explore-shops"
       className="border-t border-charcoal/10 bg-cream py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-16 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -118,6 +147,62 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
             </button>
           </motion.div>
         </div>
+
+        {hasShops && (
+          <div className="mb-12 flex flex-col gap-4 border-y border-charcoal/10 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative w-full sm:max-w-sm">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search by store name or city..."
+                aria-label="Search public stores"
+                className="w-full rounded-full border border-charcoal/15 bg-beige/45 py-2.5 pr-9 pl-10 text-sm text-charcoal placeholder:text-stone/70 focus:border-forest focus:bg-cream focus:outline-none"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-stone hover:text-charcoal"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            <div
+              role="group"
+              aria-label="Filter stores by status"
+              className="flex flex-wrap items-center gap-2"
+            >
+              {(
+                [
+                  { id: "all", label: "All Stores" },
+                  { id: "published", label: "3D Published" },
+                  { id: "active", label: "Profile Active" },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setStatusFilter(tab.id)}
+                  className={`rounded-full px-4 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${
+                    statusFilter === tab.id
+                      ? "bg-forest text-cream"
+                      : "border border-charcoal/15 bg-transparent text-stone hover:border-charcoal/35 hover:text-charcoal"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {isLoading ? (
           <ShopSkeletonGrid />
@@ -169,9 +254,28 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
               </button>
             </div>
           </div>
+        ) : filteredShops.length === 0 ? (
+          <div className="border border-charcoal/12 bg-beige/40 px-8 py-14 text-center sm:px-12">
+            <p className="text-lg font-medium text-charcoal">
+              No stores match your current filter
+            </p>
+            <p className="mt-2 text-sm text-stone">
+              Try clearing your search term or switching back to all stores.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setStatusFilter("all");
+              }}
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-charcoal/20 px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-charcoal uppercase transition-colors hover:border-forest hover:text-forest"
+            >
+              Clear Filters
+            </button>
+          </div>
         ) : (
           <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {result.data.items.map((shop, index) => (
+            {filteredShops.map((shop, index) => (
               <ShopCard key={shop.id} shop={shop} index={index} />
             ))}
           </div>
