@@ -12,6 +12,13 @@ public sealed class AssetRepository(IMongoDbContext context) : IAssetRepository
 
     private IMongoCollection<Asset> Collection => context.GetCollection<Asset>(CollectionName);
 
+    public async Task<Asset?> GetByIdAsync(ObjectId id, CancellationToken cancellationToken = default) =>
+        await Collection.Find(asset => asset.Id == id).FirstOrDefaultAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<Asset>> GetByIdsAsync(IReadOnlyList<ObjectId> ids,
+        CancellationToken cancellationToken = default) =>
+        await Collection.Find(asset => ids.Contains(asset.Id)).ToListAsync(cancellationToken);
+
     public Task InsertManyAsync(IReadOnlyList<Asset> assets, CancellationToken cancellationToken = default) =>
         Collection.InsertManyAsync(assets, cancellationToken: cancellationToken);
 

@@ -16,7 +16,11 @@ API-05 adds public `GET /api/v1/shops` and `GET /api/v1/shops/{shopId}`, plus Ow
 
 API-06 nearby search is formally deferred for the one-shop pilot. API-07 adds authenticated `GET /api/v1/shops/{shopId}/products` and `GET /api/v1/shops/{shopId}/products/{productId}`. The list supports name search, category filtering, and pagination; both routes require an active, visible approved shop but not 3D publication. Product prices are decimal strings. This read-only integration adapts the teammate's catalogue code into the approved layers; it does not create products or indexes.
 
-The first API-11 step adds Owner-only `POST /api/v1/owner/shop-photos`. Send 1–5 JPEG or PNG files per upload request in the multipart `files` field, each at most 5 MiB; multiple batches are allowed. It checks file signatures, saves files under opaque keys in a configured persistent directory, and creates `Ready` asset metadata. Shop requests, Admin approval, and public photo serving remain separate steps. The required unique `assets.storageKey` index and live Atlas upload test are pending separate database approval.
+The first API-11 step adds Owner-only `POST /api/v1/owner/shop-photos`. Send 1–5 JPEG or PNG files per upload request in the multipart `files` field, each at most 5 MiB; multiple batches are allowed. It checks file signatures, saves files under opaque keys in a configured persistent directory, and creates `Ready` asset metadata. The Owner request, Admin review/decision, and authorized photo-serving flows are described below. The required unique `assets.storageKey` index and live Atlas upload test are pending separate database approval.
+
+API-11 adds Owner-only shop request create, own-list, own-detail, and rejected-request resubmission routes. It accepts only Ready shop photo assets uploaded by that Owner. Resubmission keeps the request ID and resets review fields. The Owner request and Admin review flows have passed database-free checks; live Atlas request writes have not been run.
+
+Admin-only `GET /api/v1/admin/shop-requests` and `GET /api/v1/admin/shop-requests/{requestId}` provide a filtered review queue and detail with photo links. `GET /api/v1/assets/{assetId}/content` serves Ready shop photos to Admin, their uploading Owner, or the public when an active, visible approved shop references the photo. It does not serve scene assets. Admin approval and rejection endpoints are implemented; approval uses a MongoDB transaction, while live transaction, concurrency, and required-index verification remain pending.
 
 ## Planned stack
 
@@ -58,4 +62,8 @@ The optional `--atlas-auth-check` test mode performs live registration, login, a
 - [TASKS.md](TASKS.md): original IDs and current ownership/status.
 - [DECISIONS.md](DECISIONS.md): approved decisions and open questions.
 
-Test and Docker instructions will be added with the implementation they describe.
+Admin provisioning remains pending. To provision the first Admin, set `AdminBootstrap:FullName`, `AdminBootstrap:Email`, `AdminBootstrap:PhoneNumber`, and `AdminBootstrap:Password` through .NET User Secrets or environment variables, then run `dotnet run --project src/ImmersiveIndia.Api/ImmersiveIndia.Api.csproj -- --bootstrap-admin`. This command has not been executed in the shared database.
+
+API-11 locally implements owner photo upload, Owner request create/list/detail/resubmit, Admin review/approval/rejection, and authorized photo content. Admin routes require the Admin role; Owner request routes require Owner role. Offline checks passed. Live MongoDB transaction, concurrency, and required-index verification remain pending, as do product-change and scene-publication work; API-11 remains partial. The exported OpenAPI snapshot, fetched from the running Development endpoint, is at [docs/openapi/immersive-india-v1.json](docs/openapi/immersive-india-v1.json).
+
+Docker setup and verification remain pending (API-12). Scene asset/publication and viewer contracts remain pending (API-08/API-09 and the scene portion of API-11). API-06 remains deferred.

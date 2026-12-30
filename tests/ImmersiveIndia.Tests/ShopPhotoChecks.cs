@@ -154,6 +154,13 @@ internal static class ShopPhotoChecks
         public bool FailAfterFirstInsert { get; init; }
         public CancellationTokenSource? CancelDuringInsert { get; init; }
 
+        public Task<Asset?> GetByIdAsync(ObjectId id, CancellationToken cancellationToken = default) =>
+            Task.FromResult(All.FirstOrDefault(asset => asset.Id == id));
+
+        public Task<IReadOnlyList<Asset>> GetByIdsAsync(
+            IReadOnlyList<ObjectId> ids, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<Asset>>(All.Where(asset => ids.Contains(asset.Id)).ToList());
+
         public Task InsertManyAsync(IReadOnlyList<Asset> assets, CancellationToken cancellationToken = default)
         {
             if (FailAfterFirstInsert)

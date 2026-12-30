@@ -27,6 +27,19 @@ public sealed class ShopRepository(IMongoDbContext context) : IShopRepository
     public async Task<Shop?> GetByIdAsync(ObjectId shopId, CancellationToken cancellationToken = default) =>
         await Collection.Find(shop => shop.Id == shopId).FirstOrDefaultAsync(cancellationToken);
 
+    public async Task<bool> IsPublicPhotoAsync(ObjectId assetId, CancellationToken cancellationToken = default)
+    {
+        var shop = await Collection.Find(shop => shop.IsActive && shop.IsProfileVisible &&
+            shop.PhotoAssetIds.Contains(assetId)).FirstOrDefaultAsync(cancellationToken);
+        if (shop is null) return false;
+        var requests = context.GetCollection<ShopRequest>(ShopRequestCollectionName);
+        return await requests.Find(request => request.Id == shop.ShopRequestId &&
+            request.Status == ShopRequestStatuses.Approved && request.ApprovedShopId == shop.Id)
+            .AnyAsync(cancellationToken);
+    }
+
+    private const string ShopRequestCollectionName = "shopRequests";
+
     public async Task<IReadOnlyList<Shop>> GetByOwnerIdAsync(
         ObjectId ownerId, CancellationToken cancellationToken = default) =>
         await Collection.Find(shop => shop.OwnerId == ownerId)

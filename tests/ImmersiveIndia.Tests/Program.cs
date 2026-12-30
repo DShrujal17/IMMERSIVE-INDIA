@@ -136,6 +136,8 @@ Console.WriteLine("API-10 auth checks passed without database access.");
 await ShopServiceChecks.RunAsync();
 await ProductCatalogueChecks.RunAsync();
 await ShopPhotoChecks.RunAsync();
+await ShopRequestChecks.RunAsync();
+await AdminReviewChecks.RunAsync();
 
 static void Check(bool condition, string message)
 {

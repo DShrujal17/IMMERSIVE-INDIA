@@ -40,6 +40,14 @@ public sealed class VolumeFileStorage(
         return Path.Combine(GetRootPath(), key);
     }
 
+    public Task<Stream> OpenReadAsync(string key, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        Stream source = new FileStream(ResolvePath(key), FileMode.Open, FileAccess.Read,
+            FileShare.Read, bufferSize: 81920, useAsync: true);
+        return Task.FromResult(source);
+    }
+
     public async Task<long> WriteAsync(string key, Stream source, ReadOnlyMemory<byte> prefix,
         long maxBytes, CancellationToken cancellationToken = default)
     {

@@ -103,6 +103,10 @@ internal static class ProductCatalogueChecks
 
     private sealed class FakeShopRepository(IReadOnlyList<Shop> shops) : IShopRepository
     {
+        public Task<bool> IsPublicPhotoAsync(ObjectId assetId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(shops.Any(shop => shop.IsActive && shop.IsProfileVisible &&
+                shop.PhotoAssetIds.Contains(assetId)));
+
         public Task<IReadOnlyList<Shop>> GetPublicShopsAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<Shop>>(shops.Where(shop => shop.IsActive && shop.IsProfileVisible).ToList());
 
