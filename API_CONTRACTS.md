@@ -1,6 +1,6 @@
 # Planned API contracts
 
-These are V3 contracts and approved access decisions. **Only `GET /health/live` and `GET /health/ready` are implemented so far**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
+These are V3 contracts and approved access decisions. **`GET /health/live`, `GET /health/ready`, `POST /auth/register`, `POST /auth/login`, and `GET /auth/me` are implemented**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
 
 ## Shared conventions
 
@@ -28,14 +28,14 @@ These are V3 contracts and approved access decisions. **Only `GET /health/live` 
 | POST | `/admin/shop-requests/{requestId}/approve` | Admin; idempotent approval and pilot-slot reservation |
 | POST | `/admin/shop-requests/{requestId}/reject` | Admin; mandatory reason |
 
-Public registration must not accept Admin. Admin bootstrap is a separately authorized operation, not a public endpoint. A different request attempting to take occupied `pilot-1` returns 409. Repeated approval of an already approved request must not create another shop.
+Public registration must not accept Admin. Admin bootstrap is a separately authorized one-time command, not a public endpoint or startup side effect. A different request attempting to take occupied `pilot-1` returns 409. Repeated approval of an already approved request must not create another shop.
 
 ### Initial request and response shapes
 
 | Operation | Confirmed fields and rules |
 | --- | --- |
-| Register | `fullName`, normalized unique `email`, `phoneNumber`, `password`, and role `Customer` or `Owner`; Admin is rejected. Password hash and phone number are not public response fields. |
-| Login | Credentials are verified server-side. Response includes `accessToken`, UTC `expiresAt`, and a safe `user` object with `id`, `role`, and `fullName`. JWT claim names must match the later validation/ownership implementation; their exact mapping is not yet implemented. |
+| Register | `fullName`, normalized unique `email`, `phoneNumber`, password of at least 8 characters, and role `Customer` or `Owner`; Admin is rejected. Returns 201 with a safe user object (`id`, `fullName`, `role`) and no token. Password hash and phone number are not response fields. Requires the unique `users.email` index to be provisioned. |
+| Login | Credentials are verified server-side. Response includes `accessToken`, UTC `expiresAt`, and a safe `user` object with `id`, `role`, and `fullName`. Issued JWTs use `sub` for the user ID and `role` for authorization. |
 | `GET /auth/me` | Authenticated safe user profile; never return `passwordHash`. |
 | Shop photo upload | Multipart form data; response contains an `assets` list with `assetId`, kind `ShopPhoto`, and status `Ready`. The server validates actual file type and size and stores an opaque key, not a client path. Exact accepted types/limits remain to be agreed before upload implementation. |
 | Shop request create/resubmit | `shopName`, `description`, `address`, `contactNumber`, and `photoAssetIds`. Address has `street`, `city`, `state`, `postalCode`, and `country`. Photos must be ready `ShopPhoto` assets owned by the authenticated Owner. |
@@ -97,7 +97,7 @@ Each hotspot belongs to an exact `sceneId` and `sceneVersion`. New model version
 ## Open contract decisions
 
 - Renderer/model format, scene dependencies, coordinate space, units, movement/collision, position picking, and target spawn require the viewer/reconstruction handoff.
-- The final shop-list pagination envelope and exact registration response need consumer agreement. They are not silently defined by the teammate's current DTOs.
+- The final shop-list pagination envelope needs consumer agreement. It is not silently defined by the teammate's current DTO.
 - Nearby search (API-06) remains an official task with a proposed deferral; location schema and geospatial query contract require a scope decision.
 - Owner communication remains required, but voice versus text is undecided. No communication endpoint or schema is approved.
 

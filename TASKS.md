@@ -13,7 +13,7 @@ The original workbook supplies the official API-01–API-12 IDs. Its four-week s
 | API-07 | Product list/detail | Teammate source; Kavan integration | Implemented in reference with contract corrections pending |
 | API-08 | Scene metadata and assets after handover | Kavan, later | Not started |
 | API-09 | Hotspot reads and placement extension | Kavan takeover; teammate originally assigned | Not started locally |
-| API-10 | Authentication, roles, ownership | Kavan; teammate uses agreed policies | Not started |
+| API-10 | Authentication, roles, ownership | Kavan; teammate uses agreed policies | Registration/login/JWT/roles verified locally and against Atlas; test accounts removed; resource ownership checks await shop routes |
 | API-11 | Approval, product changes, publication | Kavan; reuse teammate product changes | Partly implemented in reference, not integrated |
 | API-12 | Incremental tests and deployment instructions | Each owner for their slice | Not started |
 
@@ -21,6 +21,8 @@ Kavan also owns Customer/Owner registration, login/JWT, shop photo upload, owner
 
 ## Next task gate
 
-API-01 through API-03 are committed. API-02 builds, returns 503 without configuration, and returned 200 for a read-only Atlas ping using User Secrets. API-04 only adds models and documents indexes; it has not created database resources. Auth/approval features remain unstarted until their own plans and approvals. **Share the internal `shops.pilotSlot = "pilot-1"` and unique partial index contract with the shop-management teammate before they implement the shop schema.**
+API-01 through API-04 are committed. API-02 readiness returned 200 for a read-only Atlas ping using User Secrets. API-10 authentication has passed local and Atlas integration checks, but Admin bootstrap has not been run and shop approval remains unstarted. **Share the internal `shops.pilotSlot = "pilot-1"` and unique partial index contract with the shop-management teammate before integrating shop persistence.**
 
 Task IDs are for traceability. Prefer ascending order, but complete technical dependencies under their correct IDs first and record why the sequence changed. Return to the interrupted task and verify its acceptance criteria. Teammate code integration begins in dependency-ready, task-associated changes after the API-01/API-02 checkpoints. Each completed official task needs a meaningful task-associated commit with subject `TASK-ID : Commit message`; a deferred task remains tracked without an artificial commit.
+
+API-05 owner shop retrieval requires secure JWT role and identity handling, so API-10 was implemented before API-05. Return to API-05 after the API-10 checkpoint is reviewed; resource ownership enforcement is verified with those shop routes.

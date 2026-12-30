@@ -9,6 +9,7 @@ This is a working summary of the local V3 specification and Kavan's approved MVP
 - MongoDB.Driver with MongoDB Atlas for initial shared integration. MongoDB stores documents and opaque file references. Files belong in persistent storage; Docker and local MongoDB come later. Atlas alone does not share locally stored uploads.
 - Collections: `users`, `shopRequests`, `shops`, `products`, `assets`, `scenes`, `hotspots`. Use BSON ObjectId, UTC timestamps, camelCase stored fields, and PascalCase C# properties.
 - JWT Bearer protects authenticated routes. Roles are Customer, Owner, and Admin. Owner management also requires resource ownership, not just an Owner role.
+- API-10 uses `sub` for the ObjectId user ID and `role` for authorization. Tokens require a configured issuer, audience, signature, and lifetime; protected requests check that the user still exists, is active, and has the same role. JWT configuration fails closed when incomplete. Public registration allows only Customer or Owner; passwords are hashed with ASP.NET Core `PasswordHasher<User>`.
 
 ## Initial document models and planned indexes (API-04)
 
@@ -23,6 +24,8 @@ The first five collections have C# document models. Shop and Product are adapted
 | `assets` | Unique `storageKey`; `uploadedBy`; `shopId` | Opaque file identity, ownership, and shop assets. |
 
 These are index specifications only. API-04 does not connect to Atlas, create collections or indexes, or validate existing data. Later persistence tasks must create and verify indexes with explicit database approval. In this MVP, approval must set `pilotSlot` to `pilot-1` before inserting a shop; the partial index then protects concurrent approvals. Validation of ready, owned shop photos also requires database lookups in the later request flow.
+
+API-10 reads the `users` index list before registration, login, or Admin bootstrap. If the nonpartial unique `email` index is absent, those operations fail closed rather than risking duplicate identities. Normal startup and authentication requests do not create the index. Explicit `--inspect-user-email-index` and `--ensure-user-email-index` commands check existing normalized emails and index definitions before an authorized index change. Admin bootstrap is a separate one-time command, not a startup side effect; it skips an existing Admin and never overwrites one.
 
 ## Accounts and onboarding
 

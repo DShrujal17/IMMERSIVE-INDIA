@@ -1,23 +1,194 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+using ImmersiveIndia.Api.Authorization;
 using ImmersiveIndia.Api.Configuration;
 using ImmersiveIndia.Api.HealthChecks;
 using ImmersiveIndia.Api.Infrastructure.MongoDB;
+using ImmersiveIndia.Api.Middleware;
+using ImmersiveIndia.Api.Models;
+using ImmersiveIndia.Api.Repositories.Implementations;
+using ImmersiveIndia.Api.Repositories.Interfaces;
+using ImmersiveIndia.Api.Services.Implementations;
+using ImmersiveIndia.Api.Services.Interfaces;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
+using MongoDB.Bson;
 
-var builder = WebApplication.CreateBuilder(args);
+var bootstrapAdmin = args.Contains("--bootstrap-admin", StringComparer.Ordinal);
+var inspectUserIndex = args.Contains("--inspect-user-email-index", StringComparer.Ordinal);
+var ensureUserIndex = args.Contains("--ensure-user-email-index", StringComparer.Ordinal);
+if (new[] { bootstrapAdmin, inspectUserIndex, ensureUserIndex }.Count(selected => selected) > 1)
+{
+    throw new InvalidOperationException("Choose only one maintenance command.");
+}
 
-builder.Services.AddControllers();
-builder.Services.AddSwaggerGen();
+var hostArgs = args.Where(arg => arg is not (
+    "--bootstrap-admin" or "--inspect-user-email-index" or "--ensure-user-email-index")).ToArray();
+var builder = WebApplication.CreateBuilder(hostArgs);
+
+var jwtSettings = builder.Configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>() ?? new();
+if (!bootstrapAdmin && !inspectUserIndex && !ensureUserIndex)
+{
+    jwtSettings.Validate();
+}
+
+var adminSettings = builder.Configuration.GetSection(AdminBootstrapSettings.SectionName)
+    .Get<AdminBootstrapSettings>() ?? new();
+
+builder.Services.AddSingleton(jwtSettings);
+builder.Services.AddSingleton(adminSettings);
 builder.Services.Configure<MongoDbSettings>(builder.Configuration.GetSection(MongoDbSettings.SectionName));
 builder.Services.AddSingleton<IMongoDbContext, MongoDbContext>();
+builder.Services.AddScoped<UserEmailIndexProvisioner>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IAdminBootstrapService, AdminBootstrapService>();
+builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
+builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
+
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddControllers();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        Description = "JWT access token"
+    });
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+    });
+    options.OperationFilter<BearerSecurityOperationFilter>();
+});
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.MapInboundClaims = false;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = jwtSettings.Issuer,
+            ValidateAudience = true,
+            ValidAudience = jwtSettings.Audience,
+            ValidateLifetime = true,
+            RequireExpirationTime = true,
+            RequireSignedTokens = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Key)),
+            ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
+            NameClaimType = JwtRegisteredClaimNames.Sub,
+            RoleClaimType = "role",
+            ClockSkew = TimeSpan.FromSeconds(30)
+        };
+        options.Events = new JwtBearerEvents
+        {
+            OnChallenge = context =>
+            {
+                context.HandleResponse();
+                context.Response.Headers.WWWAuthenticate = "Bearer";
+                return AuthFailureResponse.WriteAsync(context.HttpContext, StatusCodes.Status401Unauthorized);
+            },
+            OnForbidden = context =>
+                AuthFailureResponse.WriteAsync(context.HttpContext, StatusCodes.Status403Forbidden),
+            OnTokenValidated = async context =>
+            {
+                var subject = context.Principal?.FindFirstValue(JwtRegisteredClaimNames.Sub);
+                var role = context.Principal?.FindFirstValue("role");
+                if (!ObjectId.TryParse(subject, out var userId) ||
+                    role is not (UserRoles.Customer or UserRoles.Owner or UserRoles.Admin))
+                {
+                    context.Fail("Invalid user identity.");
+                    return;
+                }
+
+                var repository = context.HttpContext.RequestServices.GetRequiredService<IUserRepository>();
+                var user = await repository.GetByIdAsync(userId, context.HttpContext.RequestAborted);
+                if (user is null || !user.IsActive || user.Role != role)
+                {
+                    context.Fail("Inactive or invalid user identity.");
+                }
+            }
+        };
+    });
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("Owner", policy => policy.RequireRole(UserRoles.Owner));
+    options.AddPolicy("Admin", policy => policy.RequireRole(UserRoles.Admin));
+    options.FallbackPolicy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+});
 builder.Services.AddHealthChecks().AddCheck<MongoDbHealthCheck>("mongodb", tags: ["ready"]);
 
 var app = builder.Build();
 
+if (inspectUserIndex || ensureUserIndex)
+{
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        var provisioner = scope.ServiceProvider.GetRequiredService<UserEmailIndexProvisioner>();
+        if (inspectUserIndex)
+        {
+            var inspection = await provisioner.InspectAsync();
+            Console.WriteLine($"Users inspected: {inspection.UserCount}; unique email index exists: {inspection.Exists}.");
+        }
+        else
+        {
+            var created = await provisioner.EnsureAsync();
+            Console.WriteLine(created ? "Unique email index created and verified." : "Unique email index already exists; no changes made.");
+        }
+    }
+    catch (UserEmailIndexPreflightException exception)
+    {
+        Console.Error.WriteLine(exception.Message);
+        Environment.ExitCode = 2;
+    }
+    catch (Exception exception)
+    {
+        Console.Error.WriteLine($"Index command failed: {exception.GetType().Name}. No further changes attempted.");
+        Environment.ExitCode = 1;
+    }
+
+    return;
+}
+
+if (bootstrapAdmin)
+{
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        var created = await scope.ServiceProvider.GetRequiredService<IAdminBootstrapService>()
+            .BootstrapAsync();
+        Console.WriteLine(created ? "Admin account created." : "An Admin account already exists; no changes made.");
+    }
+    catch (Exception exception)
+    {
+        Console.Error.WriteLine($"Admin bootstrap failed: {exception.GetType().Name}. No credentials were displayed.");
+        Environment.ExitCode = 1;
+    }
+
+    return;
+}
+
+app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 
 app.Run();

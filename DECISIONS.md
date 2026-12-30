@@ -9,6 +9,7 @@ This log records approved MVP decisions. The local V3 architecture specification
 | Project layout | Use the approved layer-based directories in `ARCHITECTURE.md`, including `Models/` for document models. Do not retain a top-level `Features/` directory; place future teammate code by technical responsibility. |
 | Framework | Target `net10.0`. Use the existing SDK if it builds the target; install another only for a demonstrated compatibility issue. Check compatibility with the other backend developer's environment. |
 | Public registration | Customer and Owner only. No public Admin registration. |
+| Authentication (API-10) | Registration requires a password of at least 8 characters and returns 201 with a safe profile only; login issues JWT. Use ASP.NET Core `PasswordHasher<User>`. JWT validation requires issuer, audience, signature, lifetime, and an active matching user. The one-time Admin bootstrap command reads credentials from User Secrets or environment variables and is never run automatically. |
 | Admin bootstrap | Separately authorized, secure, idempotent provisioning. Read Admin email/password from .NET User Secrets or environment variables; hash the password; never duplicate or overwrite an existing Admin. No database provisioning without Kavan's approval. |
 | Pilot approval | Multiple Owners/requests, one approved pilot shop. Reserve internal `shops.pilotSlot = "pilot-1"` using a unique partial index for string values. Competing approval returns 409. Deactivation retains the slot. Unique `shopRequestId` also prevents duplicate approval. |
 | Public and catalogue access | Homepage and approved visible profile are public. Text catalogue and details require authentication and an active, approved, visible shop, independent of 3D publication. 3D customer access requires authentication and final publication. |
@@ -22,5 +23,5 @@ This log records approved MVP decisions. The local V3 architecture specification
 - Renderer/model format, coordinates, navigation, collision, position picking, and scene handover.
 - Nearby search (API-06) deferral needs approval; do not silently drop the official task.
 - Capture/publication consent evidence and any other V3 scope exceptions need review before implementation.
-- Exact Admin bootstrap command and password hashing API will be chosen during their own approved task.
+- The unique nonpartial `users.email` index was created and verified in the initial Atlas database after a conflict-free preflight. An approved Customer/Owner HTTP integration check created and removed two synthetic accounts; a later read showed zero users. Running Admin bootstrap or future account-writing tests still requires separate database approval.
 - Confirm the other backend developer's .NET environment and share the `pilotSlot` contract before shop persistence work.
