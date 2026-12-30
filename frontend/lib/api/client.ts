@@ -1,6 +1,6 @@
 import type { ApiErrorCode, ApiResult, ProblemDetails } from "./types";
 
-const REQUEST_TIMEOUT_MS = 8000;
+const REQUEST_TIMEOUT_MS = 12000;
 
 export function getBackendBaseUrl(): string | null {
   const raw = process.env.BACKEND_API_BASE_URL?.trim();
@@ -18,6 +18,7 @@ function mapStatusToErrorCode(
   if (status === 400) {
     if (
       path.startsWith("/api/v1/shops") &&
+      !path.includes("/products") &&
       !problem?.errors &&
       (problem?.detail?.toLowerCase().includes("shopid") ?? true)
     ) {
@@ -29,24 +30,26 @@ function mapStatusToErrorCode(
   if (status === 403) return "FORBIDDEN";
   if (status === 404) return "NOT_FOUND";
   if (status === 409) return "CONFLICT";
+  if (status === 413) return "PAYLOAD_TOO_LARGE";
   if (status === 503) return "BACKEND_UNAVAILABLE";
   return "UNKNOWN_ERROR";
 }
 
 function getDefaultErrorMessage(status: number, path: string): string {
   if (status === 400) {
-    return path.startsWith("/api/v1/shops")
+    return path.startsWith("/api/v1/shops") && !path.includes("/products")
       ? "The requested identifier is invalid."
       : "Please review the submitted details and try again.";
   }
   if (status === 401) return "Invalid credentials or expired session.";
   if (status === 403) return "You do not have permission to perform this action.";
   if (status === 404) {
-    return path.startsWith("/api/v1/shops")
+    return path.startsWith("/api/v1/shops") && !path.includes("/products")
       ? "The requested shop could not be found or is not publicly visible."
       : "The requested resource could not be found.";
   }
-  if (status === 409) return "A conflicting record already exists.";
+  if (status === 409) return "A conflicting record or state already exists.";
+  if (status === 413) return "Uploaded files exceed the maximum allowed size (5 MiB per photo).";
   if (status === 503) return "The Immersive India service is temporarily unavailable.";
   return `Unexpected backend response (${status}).`;
 }

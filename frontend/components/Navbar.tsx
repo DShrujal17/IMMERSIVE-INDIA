@@ -70,6 +70,7 @@ export function Navbar({ variant = "overlay" }: NavbarProps) {
       await fetch("/api/auth/logout", { method: "POST" });
       setUser(null);
       setMobileOpen(false);
+      router.push("/");
       router.refresh();
     } finally {
       setSigningOut(false);
@@ -80,17 +81,17 @@ export function Navbar({ variant = "overlay" }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         isSolid
-          ? "border-b border-charcoal/10 bg-cream/92 py-3.5 text-charcoal backdrop-blur-md"
-          : "bg-gradient-to-b from-charcoal/55 via-charcoal/25 to-transparent py-5 text-cream"
+          ? "border-b border-charcoal/10 bg-cream/95 py-3.5 text-charcoal backdrop-blur-md"
+          : "bg-gradient-to-b from-charcoal/60 via-charcoal/25 to-transparent py-4 text-cream"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 lg:px-10">
         <Link
           href="/#home"
-          className="group flex items-center gap-3 text-sm font-semibold tracking-[0.18em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+          className="group flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-[0.18em] whitespace-nowrap uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
         >
           <span
-            className={`inline-block h-2.5 w-2.5 rounded-full transition-colors duration-300 ${
+            className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full transition-colors duration-300 ${
               isSolid ? "bg-forest" : "bg-cream"
             }`}
           />
@@ -99,37 +100,47 @@ export function Navbar({ variant = "overlay" }: NavbarProps) {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-9 md:flex"
+          className="hidden items-center gap-6 xl:gap-8 lg:flex"
         >
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`text-xs font-medium tracking-[0.14em] uppercase transition-opacity duration-200 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
+              className={`text-xs font-medium tracking-[0.13em] whitespace-nowrap uppercase transition-opacity duration-200 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
                 isSolid ? "text-charcoal" : "text-cream/95"
               }`}
             >
               {item.label}
             </Link>
           ))}
+          {user && (
+            <Link
+              href="/dashboard"
+              className={`text-xs font-semibold tracking-[0.13em] whitespace-nowrap uppercase transition-opacity duration-200 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
+                isSolid ? "text-forest" : "text-cream"
+              }`}
+            >
+              Dashboard
+            </Link>
+          )}
         </nav>
 
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="hidden shrink-0 items-center gap-4 lg:flex">
           {user ? (
             <>
               <div
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs ${
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs whitespace-nowrap ${
                   isSolid
                     ? "border-charcoal/15 bg-beige/70 text-charcoal"
                     : "border-cream/25 bg-charcoal/35 text-cream backdrop-blur-sm"
                 }`}
               >
-                <User className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="max-w-[140px] truncate font-medium">
+                <User className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="max-w-[110px] truncate font-medium">
                   {user.fullName}
                 </span>
                 <span
-                  className={`rounded-full px-2 py-0.5 font-mono text-[10px] tracking-[0.1em] uppercase ${
+                  className={`rounded-full px-2 py-0.5 font-mono text-[10px] tracking-[0.08em] uppercase ${
                     isSolid
                       ? "bg-forest text-cream"
                       : "bg-cream/90 text-charcoal"
@@ -142,11 +153,11 @@ export function Navbar({ variant = "overlay" }: NavbarProps) {
                 type="button"
                 onClick={handleSignOut}
                 disabled={signingOut}
-                className={`inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-70 disabled:opacity-50 ${
+                className={`inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.13em] whitespace-nowrap uppercase transition-opacity hover:opacity-70 disabled:opacity-50 ${
                   isSolid ? "text-charcoal" : "text-cream/95"
                 }`}
               >
-                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{signingOut ? "Signing Out..." : "Sign Out"}</span>
               </button>
             </>
@@ -154,7 +165,7 @@ export function Navbar({ variant = "overlay" }: NavbarProps) {
             <>
               <Link
                 href="/login"
-                className={`text-xs font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
+                className={`text-xs font-medium tracking-[0.13em] whitespace-nowrap uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
                   isSolid ? "text-charcoal" : "text-cream/95"
                 }`}
               >
@@ -162,7 +173,7 @@ export function Navbar({ variant = "overlay" }: NavbarProps) {
               </Link>
               <Link
                 href="/register"
-                className={`text-xs font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
+                className={`text-xs font-medium tracking-[0.13em] whitespace-nowrap uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
                   isSolid ? "text-charcoal" : "text-cream/95"
                 }`}
               >
@@ -173,14 +184,14 @@ export function Navbar({ variant = "overlay" }: NavbarProps) {
 
           <Link
             href="/#explore-shops"
-            className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-[0.12em] whitespace-nowrap uppercase transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
               isSolid
                 ? "bg-forest text-cream hover:bg-forest-dark"
                 : "bg-cream text-charcoal hover:bg-beige"
             }`}
           >
             <span>Explore Now</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Link>
         </div>
 
@@ -189,7 +200,7 @@ export function Navbar({ variant = "overlay" }: NavbarProps) {
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors md:hidden ${
+          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors lg:hidden ${
             isSolid
               ? "text-charcoal hover:bg-charcoal/5"
               : "text-cream hover:bg-cream/10"
@@ -210,7 +221,7 @@ export function Navbar({ variant = "overlay" }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 top-[64px] bottom-0 z-40 flex flex-col justify-between bg-cream px-6 py-10 text-charcoal md:hidden"
+            className="fixed inset-x-0 top-[64px] bottom-0 z-40 flex flex-col justify-between bg-cream px-6 py-10 text-charcoal lg:hidden"
           >
             <nav
               aria-label="Mobile navigation"
@@ -243,6 +254,13 @@ export function Navbar({ variant = "overlay" }: NavbarProps) {
                       {user.role}
                     </span>
                   </div>
+                  <Link
+                    href="/dashboard"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex w-full items-center justify-center rounded-full bg-forest px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-cream uppercase"
+                  >
+                    Open Dashboard
+                  </Link>
                   <button
                     type="button"
                     onClick={handleSignOut}

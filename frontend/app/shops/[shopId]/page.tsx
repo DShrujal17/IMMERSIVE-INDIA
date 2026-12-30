@@ -4,6 +4,9 @@ import { ArrowLeft, AlertCircle, Box, Lock, MapPin } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ShopPhotoGallery } from "@/components/ShopPhotoGallery";
+import { ProductCatalogue } from "@/components/ProductCatalogue";
+import { getCurrentUser } from "@/lib/api/auth";
+import { getAccessToken } from "@/lib/api/proxy";
 import { getPublicShopById } from "@/lib/api/shops";
 import type { ShopAddress } from "@/lib/api/types";
 
@@ -32,10 +35,13 @@ export default async function ShopDetailPage({
 }) {
   const { shopId } = await params;
   const result = await getPublicShopById(shopId);
+  const token = await getAccessToken();
+  const authResult = token ? await getCurrentUser(token) : null;
+  const authenticatedUser = authResult?.ok ? authResult.data : null;
 
   return (
     <>
-      <Navbar />
+      <Navbar variant="solid" />
       <main className="min-h-screen bg-cream pt-28 pb-24 text-charcoal lg:pt-36">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <Link
@@ -78,6 +84,7 @@ export default async function ShopDetailPage({
               </div>
             </div>
           ) : (
+            <>
             <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <ShopPhotoGallery
@@ -150,28 +157,42 @@ export default async function ShopDetailPage({
                     </div>
                   </div>
 
-                  <div className="border border-charcoal/10 bg-cream p-5">
-                    <div className="flex items-start gap-3">
-                      <Lock
-                        className="mt-0.5 h-4 w-4 shrink-0 text-stone"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <h2 className="text-xs font-semibold tracking-wider text-charcoal uppercase">
-                          Product Catalogue Access
-                        </h2>
-                        <p className="mt-1 text-xs leading-relaxed text-stone">
-                          Per the Immersive India API specification, browsing a
-                          store&apos;s product catalogue requires customer
-                          authentication and is not exposed anonymously on this
-                          landing page.
-                        </p>
+                  {!authenticatedUser && (
+                    <div className="border border-charcoal/10 bg-cream p-5">
+                      <div className="flex items-start gap-3">
+                        <Lock
+                          className="mt-0.5 h-4 w-4 shrink-0 text-stone"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <h2 className="text-xs font-semibold tracking-wider text-charcoal uppercase">
+                            Product Catalogue Access
+                          </h2>
+                          <p className="mt-1 text-xs leading-relaxed text-stone">
+                            Sign in with a Customer, Owner, or Admin account to
+                            browse this store&apos;s live product catalogue.
+                          </p>
+                          <Link
+                            href="/login"
+                            className="mt-3 inline-flex items-center rounded-full bg-forest px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-cream uppercase transition-colors hover:bg-forest-dark"
+                          >
+                            Sign In to View Catalogue
+                          </Link>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
+
+            {authenticatedUser && (
+              <ProductCatalogue
+                shopId={result.data.id}
+                shopName={result.data.name}
+              />
+            )}
+          </>
           )}
         </div>
       </main>

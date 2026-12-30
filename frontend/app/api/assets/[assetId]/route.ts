@@ -1,4 +1,6 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { AUTH_COOKIE_NAME } from "@/lib/api/auth";
 import { getBackendBaseUrl } from "@/lib/api/client";
 
 export const dynamic = "force-dynamic";
@@ -18,10 +20,14 @@ export async function GET(
   const { assetId } = await context.params;
   const targetUrl = `${baseUrl}/api/v1/assets/${encodeURIComponent(assetId)}/content`;
 
+  const cookieStore = await cookies();
+  const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
+
   try {
     const response = await fetch(targetUrl, {
       cache: "no-store",
-      signal: AbortSignal.timeout(8000),
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) {
