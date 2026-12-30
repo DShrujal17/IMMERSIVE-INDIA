@@ -45,7 +45,9 @@ builder.Services.Configure<MongoDbSettings>(builder.Configuration.GetSection(Mon
 builder.Services.AddSingleton<IMongoDbContext, MongoDbContext>();
 builder.Services.AddScoped<UserEmailIndexProvisioner>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IShopRepository, ShopRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IShopService, ShopService>();
 builder.Services.AddScoped<IAdminBootstrapService, AdminBootstrapService>();
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();

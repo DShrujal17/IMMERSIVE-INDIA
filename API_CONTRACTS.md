@@ -1,6 +1,6 @@
 # Planned API contracts
 
-These are V3 contracts and approved access decisions. **`GET /health/live`, `GET /health/ready`, `POST /auth/register`, `POST /auth/login`, and `GET /auth/me` are implemented**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
+These are V3 contracts and approved access decisions. **`GET /health/live`, `GET /health/ready`, `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `GET /shops`, `GET /shops/{shopId}`, `GET /owner/shops`, and `GET /owner/shops/{shopId}` are implemented**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
 
 ## Shared conventions
 
@@ -8,7 +8,7 @@ These are V3 contracts and approved access decisions. **`GET /health/live`, `GET
 - Request DTOs allowlist editable fields. Owner/user IDs, role claims, review metadata, pilot slot, storage keys, and publication audit fields come from the server or authenticated identity, never from owner-supplied input.
 - `201` means created, `200` means retrieved or updated, and `204` means success without a body. Validation uses `400`; missing/invalid authentication uses `401`; forbidden access uses `403`; hidden or missing resources use `404`; duplicate, occupied pilot slot, invalid state, or stale scene version uses `409`; unavailable dependencies use `503`.
 - Error bodies use Problem Details with `title`, `status`, safe `detail`, and `traceId`; include field errors when applicable. Do not return stack traces, private contact details, credentials, or database connection details.
-- Lists contain `items` and bounded pagination where needed. The teammate product DTO currently uses `page`, `pageSize`, `totalCount`, and `totalPages`; the one-pilot shop list currently uses only `items`. The final shared shop-list envelope needs consumer agreement before integration.
+- Lists contain `items` and bounded pagination where needed. Both public and owner shop lists use the approved `{ "items": [...] }` envelope. The teammate product DTO currently uses `page`, `pageSize`, `totalCount`, and `totalPages`; product pagination will be settled with API-07.
 - All **implemented** API endpoints must appear in Swagger/OpenAPI. Planned routes in this document must not be advertised as implemented operations.
 
 ## Authentication and onboarding — Kavan
@@ -43,7 +43,7 @@ Public registration must not accept Admin. Admin bootstrap is a separately autho
 
 The request Owner ID always comes from the token. Owners can see only their own requests. Admin review is restricted to Admin. An approved Owner account without an approved shop cannot manage products. Approval reserves internal `pilotSlot = "pilot-1"`; a different pending request receives `409` if the slot is occupied. Deactivation does not release it.
 
-## Shop and catalogue boundary — teammate source, Kavan integration
+## Shop and catalogue boundary — API-05 shop reads integrated from teammate source
 
 | Method | Route | Access and intent |
 | --- | --- | --- |

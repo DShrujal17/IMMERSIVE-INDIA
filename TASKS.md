@@ -8,20 +8,20 @@ The original workbook supplies the official API-01–API-12 IDs. Its four-week s
 | API-02 | MongoDB configuration, connection, readiness | Kavan | Committed and pushed; verified |
 | API-03 | Confirm API and provisional scene contracts | Shared coordination; Kavan maintains common contract | Contract draft committed and pushed; consumer decisions remain open |
 | API-04 | Users, shop requests, shops, products, assets; scenes/hotspots later | Split by resource; agree shared shop schema first | Five document models and validation implemented; build and local checks passed; indexes documented, not created |
-| API-05 | Public/owner shop retrieval | Teammate source; Kavan integration | Implemented in reference, not integrated or verified locally |
+| API-05 | Public/owner shop retrieval | Teammate source; Kavan integration | Four read routes integrated in approved layers; build, database-free tests, and Swagger checks passed; Atlas shop reads not tested |
 | API-06 | Nearby search | Deferral proposed in V3; approval pending | Not started |
 | API-07 | Product list/detail | Teammate source; Kavan integration | Implemented in reference with contract corrections pending |
 | API-08 | Scene metadata and assets after handover | Kavan, later | Not started |
 | API-09 | Hotspot reads and placement extension | Kavan takeover; teammate originally assigned | Not started locally |
-| API-10 | Authentication, roles, ownership | Kavan; teammate uses agreed policies | Registration/login/JWT/roles verified locally and against Atlas; test accounts removed; resource ownership checks await shop routes |
+| API-10 | Authentication, roles, ownership | Kavan; teammate uses agreed policies | Registration/login/JWT verified locally and against Atlas; test accounts removed; API-05 shop read ownership checked locally; other resource ownership awaits those routes |
 | API-11 | Approval, product changes, publication | Kavan; reuse teammate product changes | Partly implemented in reference, not integrated |
-| API-12 | Incremental tests and deployment instructions | Each owner for their slice | Not started |
+| API-12 | Incremental tests and deployment instructions | Each owner for their slice | Database-free auth and shop checks exist; deployment instructions not started |
 
 Kavan also owns Customer/Owner registration, login/JWT, shop photo upload, owner requests, rejection/resubmission, and Admin review. Preserve and correct the teammate's shop/product work during progressive integration; do not independently duplicate functioning endpoints. Acknowledge imported work in relevant commit descriptions.
 
 ## Next task gate
 
-API-01 through API-04 are committed. API-02 readiness returned 200 for a read-only Atlas ping using User Secrets. API-10 authentication has passed local and Atlas integration checks, but Admin bootstrap has not been run and shop approval remains unstarted. **Share the internal `shops.pilotSlot = "pilot-1"` and unique partial index contract with the shop-management teammate before integrating shop persistence.**
+API-01 through API-04 and the API-10 authentication checkpoint are committed. API-02 readiness returned 200 for a read-only Atlas ping using User Secrets. API-05 shop reads have passed local checks and await commit review; no shop data or indexes were changed in Atlas. Admin bootstrap has not been run and shop approval remains unstarted. **Share the internal `shops.pilotSlot = "pilot-1"` and unique partial index contract with the shop-management teammate before integrating shop persistence.**
 
 Task IDs are for traceability. Prefer ascending order, but complete technical dependencies under their correct IDs first and record why the sequence changed. Return to the interrupted task and verify its acceptance criteria. Teammate code integration begins in dependency-ready, task-associated changes after the API-01/API-02 checkpoints. Each completed official task needs a meaningful task-associated commit with subject `TASK-ID : Commit message`; a deferred task remains tracked without an artificial commit.
 
