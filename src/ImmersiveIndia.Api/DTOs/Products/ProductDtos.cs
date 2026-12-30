@@ -1,6 +1,30 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace ImmersiveIndia.Api.DTOs.Products;
 
-// Read contracts adapted from the teammate's product DTOs. Write contracts belong to API-11.
+// Contracts adapted from the teammate's product DTOs.
+public sealed class CreateProductRequest
+{
+    [Required, StringLength(200)] public string Name { get; init; } = string.Empty;
+    [Required, StringLength(150)] public string Brand { get; init; } = string.Empty;
+    [Required, StringLength(100)] public string Category { get; init; } = string.Empty;
+    [Required, StringLength(100)] public string PackageSize { get; init; } = string.Empty;
+    [Required, StringLength(2000)] public string Description { get; init; } = string.Empty;
+    [Required] public string? Price { get; init; }
+    [Required] public bool? IsAvailable { get; init; }
+}
+
+public sealed class UpdateProductRequest
+{
+    [StringLength(200)] public string? Name { get; init; }
+    [StringLength(150)] public string? Brand { get; init; }
+    [StringLength(100)] public string? Category { get; init; }
+    [StringLength(100)] public string? PackageSize { get; init; }
+    [StringLength(2000)] public string? Description { get; init; }
+    public string? Price { get; init; }
+    public bool? IsAvailable { get; init; }
+}
+
 public sealed class ProductResponse
 {
     public string Id { get; init; } = string.Empty;

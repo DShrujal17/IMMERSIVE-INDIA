@@ -121,6 +121,12 @@ internal static class ProductCatalogueChecks
     private sealed class FakeProductRepository(IReadOnlyList<Product> products) : IProductRepository
     {
         public string? LastCategory { get; private set; }
+        public Task<Product?> GetByIdAsync(ObjectId productId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(products.FirstOrDefault(p => p.Id == productId));
+        public Task InsertAsync(Product product, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
+        public Task<Product?> UpdateAsync(Product product, UpdateProductFields fields,
+            CancellationToken cancellationToken = default) => throw new NotSupportedException();
 
         public Task<(IReadOnlyList<Product> Items, long TotalCount)> GetByShopIdAsync(
             ObjectId shopId, string? search, string? normalizedCategory,

@@ -57,6 +57,7 @@ builder.Services.AddScoped<IShopRequestRepository, ShopRequestRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IShopService, ShopService>();
 builder.Services.AddScoped<IProductCatalogueService, ProductCatalogueService>();
+builder.Services.AddScoped<IOwnerProductService, OwnerProductService>();
 builder.Services.AddScoped<IShopPhotoService, ShopPhotoService>();
 builder.Services.AddScoped<IShopRequestService, ShopRequestService>();
 builder.Services.AddScoped<IAdminShopRequestService, AdminShopRequestService>();

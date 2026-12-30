@@ -7,7 +7,7 @@ using MongoDB.Driver;
 
 namespace ImmersiveIndia.Api.Repositories.Implementations;
 
-// Read-only queries adapted from the teammate's repository. Product writes and indexes belong to later tasks.
+// Queries and field updates adapted from the teammate's repository.
 public sealed class ProductRepository(IMongoDbContext context) : IProductRepository
 {
     public const string CollectionName = "products";
@@ -49,4 +49,28 @@ public sealed class ProductRepository(IMongoDbContext context) : IProductReposit
         ObjectId productId, ObjectId shopId, CancellationToken cancellationToken = default) =>
         await Collection.Find(product => product.Id == productId && product.ShopId == shopId)
             .FirstOrDefaultAsync(cancellationToken);
+
+    public async Task<Product?> GetByIdAsync(ObjectId productId, CancellationToken cancellationToken = default) =>
+        await Collection.Find(product => product.Id == productId).FirstOrDefaultAsync(cancellationToken);
+
+    public Task InsertAsync(Product product, CancellationToken cancellationToken = default) =>
+        Collection.InsertOneAsync(product, cancellationToken: cancellationToken);
+
+    public async Task<Product?> UpdateAsync(Product product, UpdateProductFields fields,
+        CancellationToken cancellationToken = default)
+    {
+        var updates = new List<UpdateDefinition<Product>>();
+        var update = Builders<Product>.Update;
+        if (fields.Name) updates.Add(update.Set(p => p.Name, product.Name));
+        if (fields.Brand) updates.Add(update.Set(p => p.Brand, product.Brand));
+        if (fields.Category) updates.Add(update.Set(p => p.Category, product.Category));
+        if (fields.PackageSize) updates.Add(update.Set(p => p.PackageSize, product.PackageSize));
+        if (fields.Description) updates.Add(update.Set(p => p.Description, product.Description));
+        if (fields.Price) updates.Add(update.Set(p => p.Price, product.Price));
+        if (fields.IsAvailable) updates.Add(update.Set(p => p.IsAvailable, product.IsAvailable));
+        updates.Add(update.Set(p => p.UpdatedAt, product.UpdatedAt));
+        return await Collection.FindOneAndUpdateAsync(
+            p => p.Id == product.Id && p.ShopId == product.ShopId, update.Combine(updates),
+            new FindOneAndUpdateOptions<Product> { ReturnDocument = ReturnDocument.After }, cancellationToken);
+    }
 }

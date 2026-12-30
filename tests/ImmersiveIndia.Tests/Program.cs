@@ -136,6 +136,7 @@ Console.WriteLine("API-10 auth checks passed without database access.");
 BackendIndexChecks.Run();
 await ShopServiceChecks.RunAsync();
 await ProductCatalogueChecks.RunAsync();
+await OwnerProductChecks.RunAsync();
 await ShopPhotoChecks.RunAsync();
 await ShopRequestChecks.RunAsync();
 await AdminReviewChecks.RunAsync();

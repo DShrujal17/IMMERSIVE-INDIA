@@ -63,7 +63,7 @@ public sealed class ProductCatalogueService(IProductRepository products, IShopRe
         }
     }
 
-    private static ProductResponse MapToResponse(Product product) => new()
+    internal static ProductResponse MapToResponse(Product product) => new()
     {
         Id = product.Id.ToString(),
         ShopId = product.ShopId.ToString(),
