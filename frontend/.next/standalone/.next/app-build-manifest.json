@@ -1,0 +1,56 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/webpack-e9f186bf932914b2.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-7494a9ede854e6b1.js",
+      "static/chunks/main-app-62aa0704745a949a.js",
+      "static/chunks/app/_not-found/page-43167ebf03a7827a.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-e9f186bf932914b2.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-7494a9ede854e6b1.js",
+      "static/chunks/main-app-62aa0704745a949a.js",
+      "static/css/a18e7df447eb30bd.css",
+      "static/chunks/app/layout-776c3ffa2b0064e0.js"
+    ],
+    "/api/shops/[shopId]/route": [
+      "static/chunks/webpack-e9f186bf932914b2.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-7494a9ede854e6b1.js",
+      "static/chunks/main-app-62aa0704745a949a.js",
+      "static/chunks/app/api/shops/[shopId]/route-2fa3c7027f640607.js"
+    ],
+    "/api/shops/route": [
+      "static/chunks/webpack-e9f186bf932914b2.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-7494a9ede854e6b1.js",
+      "static/chunks/main-app-62aa0704745a949a.js",
+      "static/chunks/app/api/shops/route-2fa3c7027f640607.js"
+    ],
+    "/api/assets/[assetId]/route": [
+      "static/chunks/webpack-e9f186bf932914b2.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-7494a9ede854e6b1.js",
+      "static/chunks/main-app-62aa0704745a949a.js",
+      "static/chunks/app/api/assets/[assetId]/route-2fa3c7027f640607.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-e9f186bf932914b2.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-7494a9ede854e6b1.js",
+      "static/chunks/main-app-62aa0704745a949a.js",
+      "static/chunks/801-4e4a9d7da58a93b4.js",
+      "static/chunks/app/page-78bfb2d834809f02.js"
+    ],
+    "/shops/[shopId]/page": [
+      "static/chunks/webpack-e9f186bf932914b2.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-7494a9ede854e6b1.js",
+      "static/chunks/main-app-62aa0704745a949a.js",
+      "static/chunks/801-4e4a9d7da58a93b4.js",
+      "static/chunks/app/shops/[shopId]/page-167b6e01edc06d33.js"
+    ]
+  }
+}
