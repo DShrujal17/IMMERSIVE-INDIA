@@ -16,6 +16,9 @@ import {
 import type { ApiError, PublicShop, ShopListResponse } from "@/lib/api/types";
 import { getShopPhotoProxyUrl } from "@/lib/api/shops";
 import { ProductCatalogue } from "@/components/ProductCatalogue";
+import { PaginationControls } from "@/components/PaginationControls";
+
+const SHOPS_PER_PAGE = 6;
 
 type StatusFilter = "all" | "published" | "active";
 
@@ -25,6 +28,7 @@ export function CustomerDashboard() {
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [page, setPage] = useState(1);
   const [selectedShop, setSelectedShop] = useState<PublicShop | null>(null);
 
   async function loadShops() {
@@ -87,6 +91,13 @@ export function CustomerDashboard() {
     [shops]
   );
 
+  const totalPages = Math.max(1, Math.ceil(filteredShops.length / SHOPS_PER_PAGE));
+  const safePage = Math.min(page, totalPages);
+  const paginatedShops = useMemo(() => {
+    const start = (safePage - 1) * SHOPS_PER_PAGE;
+    return filteredShops.slice(start, start + SHOPS_PER_PAGE);
+  }, [filteredShops, safePage]);
+
   return (
     <div className="space-y-10">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -121,7 +132,10 @@ export function CustomerDashboard() {
           <input
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
             placeholder="Search stores by name or city..."
             aria-label="Search stores"
             className="w-full rounded-full border border-charcoal/15 bg-beige/45 py-2.5 pr-9 pl-10 text-sm text-charcoal placeholder:text-stone/70 focus:border-forest focus:bg-cream focus:outline-none"
@@ -129,7 +143,10 @@ export function CustomerDashboard() {
           {query && (
             <button
               type="button"
-              onClick={() => setQuery("")}
+              onClick={() => {
+                setQuery("");
+                setPage(1);
+              }}
               aria-label="Clear search"
               className="absolute top-1/2 right-3 -translate-y-1/2 text-stone hover:text-charcoal"
             >
@@ -151,7 +168,10 @@ export function CustomerDashboard() {
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setStatusFilter(tab.id)}
+                onClick={() => {
+                  setStatusFilter(tab.id);
+                  setPage(1);
+                }}
                 className={`relative rounded-full px-4 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${
                   isActive
                     ? "text-cream"
@@ -221,8 +241,9 @@ export function CustomerDashboard() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredShops.map((shop, idx) => {
+        <>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {paginatedShops.map((shop, idx) => {
             const isSelected = selectedShop?.id === shop.id;
             const photoId = shop.photoAssetIds?.[0];
             return (
@@ -305,7 +326,17 @@ export function CustomerDashboard() {
               </motion.div>
             );
           })}
-        </div>
+          </div>
+
+          <PaginationControls
+            page={safePage}
+            totalPages={totalPages}
+            totalItems={filteredShops.length}
+            pageSize={SHOPS_PER_PAGE}
+            itemLabel="stores"
+            onPageChange={setPage}
+          />
+        </>
       )}
 
       {selectedShop && (

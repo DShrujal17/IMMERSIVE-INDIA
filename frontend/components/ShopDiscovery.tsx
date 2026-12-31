@@ -5,6 +5,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, RefreshCw, Search, Store, X } from "lucide-react";
 import type { ApiResult, ShopListResponse } from "@/lib/api/types";
 import { ShopCard } from "./ShopCard";
+import { PaginationControls } from "./PaginationControls";
+
+const SHOPS_PER_PAGE = 6;
 
 interface ShopDiscoveryProps {
   initialResult: ApiResult<ShopListResponse>;
@@ -39,6 +42,7 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [page, setPage] = useState(1);
 
   async function handleRetry() {
     setIsLoading(true);
@@ -98,6 +102,12 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
   }, [result, query, statusFilter]);
 
   const hasShops = result.ok && result.data.items.length > 0;
+  const totalPages = Math.max(1, Math.ceil(filteredShops.length / SHOPS_PER_PAGE));
+  const safePage = Math.min(page, totalPages);
+  const paginatedShops = useMemo(() => {
+    const start = (safePage - 1) * SHOPS_PER_PAGE;
+    return filteredShops.slice(start, start + SHOPS_PER_PAGE);
+  }, [filteredShops, safePage]);
 
   return (
     <section
@@ -158,7 +168,10 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
               <input
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setPage(1);
+                }}
                 placeholder="Search by store name or city..."
                 aria-label="Search public stores"
                 className="w-full rounded-full border border-charcoal/15 bg-beige/45 py-2.5 pr-9 pl-10 text-sm text-charcoal transition-colors placeholder:text-stone/70 focus:border-forest focus:bg-cream focus:outline-none"
@@ -166,7 +179,10 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
               {query && (
                 <button
                   type="button"
-                  onClick={() => setQuery("")}
+                  onClick={() => {
+                    setQuery("");
+                    setPage(1);
+                  }}
                   aria-label="Clear search"
                   className="absolute top-1/2 right-3 -translate-y-1/2 text-stone hover:text-charcoal"
                 >
@@ -192,7 +208,10 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setStatusFilter(tab.id)}
+                    onClick={() => {
+                      setStatusFilter(tab.id);
+                      setPage(1);
+                    }}
                     className={`relative rounded-full px-4 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${
                       isActive
                         ? "text-cream"
@@ -288,16 +307,27 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
             </button>
           </motion.div>
         ) : (
-          <motion.div
-            layout
-            className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
-          >
-            <AnimatePresence mode="popLayout">
-              {filteredShops.map((shop, index) => (
-                <ShopCard key={shop.id} shop={shop} index={index} />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          <>
+            <motion.div
+              layout
+              className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
+            >
+              <AnimatePresence mode="popLayout">
+                {paginatedShops.map((shop, index) => (
+                  <ShopCard key={shop.id} shop={shop} index={index} />
+                ))}
+              </AnimatePresence>
+            </motion.div>
+
+            <PaginationControls
+              page={safePage}
+              totalPages={totalPages}
+              totalItems={filteredShops.length}
+              pageSize={SHOPS_PER_PAGE}
+              itemLabel="stores"
+              onPageChange={setPage}
+            />
+          </>
         )}
       </div>
     </section>
