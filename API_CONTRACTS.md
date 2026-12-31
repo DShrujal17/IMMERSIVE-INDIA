@@ -1,6 +1,10 @@
 # Planned API contracts
 
+<<<<<<< Updated upstream
 These are V3 contracts and approved access decisions. **`GET /health/live`, `GET /health/ready`, `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `POST /owner/shop-photos`, `GET /assets/{assetId}/content`, `POST /owner/shop-requests`, `GET /owner/shop-requests`, `GET /owner/shop-requests/{requestId}`, `PUT /owner/shop-requests/{requestId}/resubmit`, `GET /admin/shop-requests`, `GET /admin/shop-requests/{requestId}`, `POST /admin/shop-requests/{requestId}/approve`, `POST /admin/shop-requests/{requestId}/reject`, `GET /shops`, `GET /shops/{shopId}`, `GET /owner/shops`, `GET /owner/shops/{shopId}`, `GET /shops/{shopId}/products`, `GET /shops/{shopId}/products/{productId}`, `POST /owner/shops/{shopId}/products`, `GET /owner/shops/{shopId}/products`, `GET /owner/products/{productId}`, and `PATCH /owner/products/{productId}` are implemented**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
+=======
+These are V3 contracts and approved access decisions. **`GET /health/live`, `GET /health/ready`, `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `POST /owner/shop-photos`, `GET /assets/{assetId}/content`, `POST /owner/shop-requests`, `GET /owner/shop-requests`, `GET /owner/shop-requests/{requestId}`, `PUT /owner/shop-requests/{requestId}/resubmit`, `GET /admin/shop-requests`, `GET /admin/shop-requests/{requestId}`, `POST /admin/shop-requests/{requestId}/approve`, `POST /admin/shop-requests/{requestId}/reject`, `POST /admin/shops/{shopId}/reconstruct`, `POST /admin/shops/{shopId}/assets`, `POST /admin/shops/{shopId}/publish`, `POST /admin/shops/{shopId}/unpublish`, `GET /shops`, `GET /shops/{shopId}`, `GET /shops/{shopId}/scenes`, `GET /owner/shops`, `GET /owner/shops/{shopId}`, `GET /shops/{shopId}/products`, and `GET /shops/{shopId}/products/{productId}` are implemented**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
+>>>>>>> Stashed changes
 
 ## Shared conventions
 
@@ -25,10 +29,15 @@ These are V3 contracts and approved access decisions. **`GET /health/live`, `GET
 | PUT | `/owner/shop-requests/{requestId}/resubmit` | Owning Owner; Rejected only |
 | GET | `/admin/shop-requests` | Admin; filtered, paged review list |
 | GET | `/admin/shop-requests/{requestId}` | Admin; request and photo review |
-| POST | `/admin/shop-requests/{requestId}/approve` | Admin; transactional approval of a Pending request |
+| POST | `/admin/shop-requests/{requestId}/accept` | Admin; accepts Pending request (`Accepted`) to build 3D shop before assignment |
+| POST | `/admin/shop-requests/{requestId}/assign` | Admin; requires generated/uploaded 3D draft scene, creates Shop, and assigns to Owner (`Approved`) |
+| POST | `/admin/shop-requests/{requestId}/approve` | Admin; direct transactional approval of a Pending request |
 | POST | `/admin/shop-requests/{requestId}/reject` | Admin; mandatory reason |
+| POST | `/admin/shop-requests/{requestId}/reconstruct` | Admin; generates draft `shop-v{N}.glb` for an `Accepted` request |
+| POST | `/admin/shop-requests/{requestId}/assets` | Admin; direct `.glb` upload backup for an `Accepted` request |
+| GET | `/admin/shop-requests/{requestId}/scene` | Admin; retrieves draft or assigned 3D scene for preview |
 
-Public registration must not accept Admin. Admin bootstrap is a separately authorized one-time command, not a public endpoint or startup side effect. Independent requests can each be approved. Repeated approval returns 409 and cannot create another shop.
+Public registration must not accept Admin. Admin bootstrap is a separately authorized one-time command, not a public endpoint or startup side effect. Multiple approved shops are allowed across the platform, while each Owner is restricted to one approved shop; approving a second shop for the same Owner returns 409. Repeated approval of an already approved request must not create another shop.
 
 ### Initial request and response shapes
 
@@ -41,7 +50,7 @@ Public registration must not accept Admin. Admin bootstrap is a separately autho
 | Shop request create/resubmit | `shopName`, `description`, `address`, `contactNumber`, and `photoAssetIds`. Address has `street`, `city`, `state`, `postalCode`, and `country`. Photos must be ready `ShopPhoto` assets owned by the authenticated Owner. Owners may reference photos from multiple upload batches. Create returns 201 and Pending. Own-list returns `{ "items": [...] }`; detail is scoped to the Owner. Only a Rejected request may be resubmitted, retaining its ID and clearing review fields. |
 | Request review | Admin queue/detail, approval, and rejection are implemented. The queue filters by optional `status` (`Pending`, `Approved`, `Rejected`) and uses `page` (default 1) and `pageSize` (default 20, maximum 100). Detail returns owner, review metadata, and photo content URLs without storage keys. Approval creates the shop and transitions the request in a MongoDB transaction; repeated decisions do not create a second shop. Rejection requires a nonblank `reason`. Live transaction, concurrency, and required-index verification remain pending. |
 
-The request Owner ID always comes from the token. Owners can see only their own requests. Admin review is restricted to Admin. An approved Owner account without an approved shop cannot manage products. Approval requires the unique `shops.shopRequestId` index and does not reserve a global slot. Legacy `pilotSlot` fields have no effect on visibility or approval.
+The request Owner ID always comes from the token. Owners can see only their own requests. Admin review is restricted to Admin. An approved Owner account without an approved shop cannot manage products. Approval requires the unique `shops.shopRequestId` index and enforces a unique `shops.ownerId` constraint (one approved shop per Owner, returning `409` if that Owner already has a shop). Legacy `pilotSlot` fields have no effect on visibility or approval. File storage is configurable between local `Volume` and S3-compatible object storage (`MinIO` / AWS S3) using structured `{ownerId}/{shopId}/...` keys.
 
 `GET /assets/{assetId}/content` currently serves only Ready `ShopPhoto` assets. Admin can read any; an Owner can read their own; anonymous or other authenticated users can read a photo only when an active, visible approved shop references it. This public photo access does not require 3D publication. Missing or private content returns 404; scene asset access remains pending.
 
@@ -71,7 +80,30 @@ The public profile returns name, description, address, and approved photo refere
 
 Product ownership derives from its parent shop. Multiple future hotspots may reference one product; products can exist without any hotspot. The teammate's shop/product DTO and pagination classes are reusable source, subject to the access and envelope agreements above.
 
-## Provisional 3D and publication contracts — not implemented
+## Phase 1 3D Scene & Publication Endpoints — implemented
+
+| Method | Route (relative to `/api/v1`) | Access and intent |
+| --- | --- | --- |
+| POST | `/admin/shops/{shopId}/reconstruct` | Admin; calls `reconstruction-service` with owner photos to generate `shop-v{N}.glb` + scene metadata |
+| POST | `/admin/shops/{shopId}/assets` | Admin; direct multipart `.glb` upload backup (up to 50 MiB, `glTF` header validated) |
+| POST | `/admin/shops/{shopId}/publish` | Admin; validates an active scene version exists (`409` if missing) and publishes 3D shop |
+| POST | `/admin/shops/{shopId}/unpublish` | Admin; unpublishes customer 3D shop access |
+| GET | `/shops/{shopId}/scenes` | Admin, owning Owner, or public/Customer when shop is active and `isPublished` |
+
+`GET /assets/{assetId}/content` serves `Ready` `ShopPhoto` and `SceneModel` (`.glb`) assets. `SceneModel` access is granted to Admin, the owning Owner, or anyone when the shop is active and `isPublished`.
+
+## Phase 2 3D Product & Shelf Hotspot Endpoints — implemented
+
+| Method | Route (relative to `/api/v1`) | Access and intent |
+| --- | --- | --- |
+| POST | `/owner/shops/{shopId}/products-3d` | Owning Owner; multipart product fields + `frontImage` (plus optional `backImage`, `sideImage`) + `sceneId`/`sceneVersion`/`slotId`/coordinates; generates `product.glb` and saves Product + Hotspot (`409` if slot occupied or version stale) |
+| DELETE | `/owner/products/{productId}` | Owning Owner; deletes product and frees its 3D shelf slot |
+| DELETE | `/owner/hotspots/{hotspotId}` | Owning Owner; clears a 3D shelf placement |
+| GET | `/scenes/{sceneId}/hotspots?version=` | Admin, owning Owner, or public/Customer for published shop; returns live hotspots with product details and `modelUrl` |
+
+`Product` responses now also include `availableQuantity`, `discountPercent`, `offerLabel`, `frontImageUrl`, `backImageUrl`, `sideImageUrl`, and `modelUrl`.
+
+## Provisional 3D and hotspot contracts — not implemented
 
 The routes below are coordination contracts from V3. They depend on the agreed viewer and reconstruction handoff; do not infer a particular model format, coordinate system, or navigation engine from the examples.
 

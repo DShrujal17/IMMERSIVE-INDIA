@@ -78,6 +78,7 @@ internal static class OwnerProductChecks
         public Task<IReadOnlyList<Shop>> GetPublicShopsAsync(CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<IReadOnlyList<Shop>> GetByOwnerIdAsync(ObjectId id, CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<bool> IsPublicPhotoAsync(ObjectId id, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public Task UpdateScenePublicationAsync(ObjectId shopId, ObjectId? startSceneId, bool isPublished, ObjectId? publishedBy, DateTime? publishedAt, CancellationToken cancellationToken = default) => throw new NotSupportedException();
     }
 
     private sealed class Products : IProductRepository
@@ -85,6 +86,8 @@ internal static class OwnerProductChecks
         public List<Product> All { get; } = [];
         public Task<Product?> GetByIdAsync(ObjectId id, CancellationToken cancellationToken = default) =>
             Task.FromResult(All.FirstOrDefault(p => p.Id == id));
+        public Task<IReadOnlyList<Product>> GetByIdsAsync(IReadOnlyList<ObjectId> ids, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<Product>>(All.Where(p => ids.Contains(p.Id)).ToList());
         public Task InsertAsync(Product product, CancellationToken cancellationToken = default)
         {
             All.Add(product);
@@ -92,6 +95,8 @@ internal static class OwnerProductChecks
         }
         public Task<Product?> UpdateAsync(Product product, UpdateProductFields fields, CancellationToken cancellationToken = default) =>
             Task.FromResult<Product?>(product);
+        public Task<bool> DeleteAsync(ObjectId productId, ObjectId shopId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(All.RemoveAll(p => p.Id == productId && p.ShopId == shopId) > 0);
         public Task<Product?> GetByIdAndShopIdAsync(ObjectId id, ObjectId shopId, CancellationToken cancellationToken = default) =>
             Task.FromResult(All.FirstOrDefault(p => p.Id == id && p.ShopId == shopId));
         public Task<(IReadOnlyList<Product> Items, long TotalCount)> GetByShopIdAsync(ObjectId shopId,

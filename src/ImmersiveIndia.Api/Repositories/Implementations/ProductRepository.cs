@@ -53,6 +53,12 @@ public sealed class ProductRepository(IMongoDbContext context) : IProductReposit
     public async Task<Product?> GetByIdAsync(ObjectId productId, CancellationToken cancellationToken = default) =>
         await Collection.Find(product => product.Id == productId).FirstOrDefaultAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<Product>> GetByIdsAsync(
+        IReadOnlyList<ObjectId> ids, CancellationToken cancellationToken = default) =>
+        ids.Count == 0
+            ? []
+            : await Collection.Find(product => ids.Contains(product.Id)).ToListAsync(cancellationToken);
+
     public Task InsertAsync(Product product, CancellationToken cancellationToken = default) =>
         Collection.InsertOneAsync(product, cancellationToken: cancellationToken);
 
@@ -68,9 +74,27 @@ public sealed class ProductRepository(IMongoDbContext context) : IProductReposit
         if (fields.Description) updates.Add(update.Set(p => p.Description, product.Description));
         if (fields.Price) updates.Add(update.Set(p => p.Price, product.Price));
         if (fields.IsAvailable) updates.Add(update.Set(p => p.IsAvailable, product.IsAvailable));
+        if (fields.AvailableQuantity) updates.Add(update.Set(p => p.AvailableQuantity, product.AvailableQuantity));
+        if (fields.DiscountPercent) updates.Add(update.Set(p => p.DiscountPercent, product.DiscountPercent));
+        if (fields.OfferLabel) updates.Add(update.Set(p => p.OfferLabel, product.OfferLabel));
+        if (fields.Assets)
+        {
+            updates.Add(update.Set(p => p.FrontImageAssetId, product.FrontImageAssetId));
+            updates.Add(update.Set(p => p.BackImageAssetId, product.BackImageAssetId));
+            updates.Add(update.Set(p => p.SideImageAssetId, product.SideImageAssetId));
+            updates.Add(update.Set(p => p.ModelAssetId, product.ModelAssetId));
+        }
         updates.Add(update.Set(p => p.UpdatedAt, product.UpdatedAt));
         return await Collection.FindOneAndUpdateAsync(
             p => p.Id == product.Id && p.ShopId == product.ShopId, update.Combine(updates),
             new FindOneAndUpdateOptions<Product> { ReturnDocument = ReturnDocument.After }, cancellationToken);
+    }
+
+    public async Task<bool> DeleteAsync(
+        ObjectId productId, ObjectId shopId, CancellationToken cancellationToken = default)
+    {
+        var result = await Collection.DeleteOneAsync(
+            p => p.Id == productId && p.ShopId == shopId, cancellationToken);
+        return result.DeletedCount > 0;
     }
 }

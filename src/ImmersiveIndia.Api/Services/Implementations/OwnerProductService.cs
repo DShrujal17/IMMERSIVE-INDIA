@@ -24,6 +24,9 @@ public sealed class OwnerProductService(IProductRepository products, IShopReposi
             PackageSize = RequiredText(request.PackageSize), Description = RequiredText(request.Description),
             Price = ParsePrice(request.Price), IsAvailable = request.IsAvailable
                 ?? throw new BadRequestAppException("Availability is required."),
+            AvailableQuantity = request.AvailableQuantity ?? 0,
+            DiscountPercent = request.DiscountPercent ?? 0m,
+            OfferLabel = string.IsNullOrWhiteSpace(request.OfferLabel) ? null : request.OfferLabel.Trim(),
             CreatedAt = now, UpdatedAt = now
         };
         await products.InsertAsync(product, cancellationToken);
@@ -59,9 +62,11 @@ public sealed class OwnerProductService(IProductRepository products, IShopReposi
         var product = await RequireProductAsync(ownerId, productId, true, cancellationToken);
         var fields = new UpdateProductFields(request.Name is not null, request.Brand is not null,
             request.Category is not null, request.PackageSize is not null, request.Description is not null,
-            request.Price is not null, request.IsAvailable.HasValue);
+            request.Price is not null, request.IsAvailable.HasValue,
+            request.AvailableQuantity.HasValue, request.DiscountPercent.HasValue, request.OfferLabel is not null);
         if (!fields.Name && !fields.Brand && !fields.Category && !fields.PackageSize &&
-            !fields.Description && !fields.Price && !fields.IsAvailable)
+            !fields.Description && !fields.Price && !fields.IsAvailable &&
+            !fields.AvailableQuantity && !fields.DiscountPercent && !fields.OfferLabel)
             throw new BadRequestAppException("At least one updatable field is required.");
 
         if (fields.Name) product.Name = RequiredText(request.Name);
@@ -71,6 +76,9 @@ public sealed class OwnerProductService(IProductRepository products, IShopReposi
         if (fields.Description) product.Description = RequiredText(request.Description);
         if (fields.Price) product.Price = ParsePrice(request.Price);
         if (fields.IsAvailable) product.IsAvailable = request.IsAvailable!.Value;
+        if (fields.AvailableQuantity) product.AvailableQuantity = request.AvailableQuantity!.Value;
+        if (fields.DiscountPercent) product.DiscountPercent = request.DiscountPercent!.Value;
+        if (fields.OfferLabel) product.OfferLabel = string.IsNullOrWhiteSpace(request.OfferLabel) ? null : request.OfferLabel.Trim();
         product.UpdatedAt = DateTime.UtcNow;
         var updated = await products.UpdateAsync(product, fields, cancellationToken)
             ?? throw new NotFoundAppException("Product was not found.");

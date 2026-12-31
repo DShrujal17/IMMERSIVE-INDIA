@@ -116,6 +116,11 @@ internal static class ProductCatalogueChecks
         public Task<IReadOnlyList<Shop>> GetByOwnerIdAsync(
             ObjectId ownerId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<Shop>>(shops.Where(shop => shop.OwnerId == ownerId).ToList());
+
+        public Task UpdateScenePublicationAsync(
+            ObjectId shopId, ObjectId? startSceneId, bool isPublished, ObjectId? publishedBy,
+            DateTime? publishedAt, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
     }
 
     private sealed class FakeProductRepository(IReadOnlyList<Product> products) : IProductRepository
@@ -123,10 +128,14 @@ internal static class ProductCatalogueChecks
         public string? LastCategory { get; private set; }
         public Task<Product?> GetByIdAsync(ObjectId productId, CancellationToken cancellationToken = default) =>
             Task.FromResult(products.FirstOrDefault(p => p.Id == productId));
+        public Task<IReadOnlyList<Product>> GetByIdsAsync(IReadOnlyList<ObjectId> ids, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<Product>>(products.Where(p => ids.Contains(p.Id)).ToList());
         public Task InsertAsync(Product product, CancellationToken cancellationToken = default) =>
             throw new NotSupportedException();
         public Task<Product?> UpdateAsync(Product product, UpdateProductFields fields,
             CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public Task<bool> DeleteAsync(ObjectId productId, ObjectId shopId, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
 
         public Task<(IReadOnlyList<Product> Items, long TotalCount)> GetByShopIdAsync(
             ObjectId shopId, string? search, string? normalizedCategory,

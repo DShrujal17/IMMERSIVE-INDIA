@@ -2,6 +2,7 @@ import shutil
 import subprocess
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 
+from app.product_reconstructor import encode_product_glb_response
 from app.shop_reconstructor import encode_glb_response
 
 app = FastAPI(
@@ -47,3 +48,19 @@ async def reconstruct_shop_endpoint(
         raise HTTPException(status_code=400, detail="Uploaded image files must not be empty.")
 
     return encode_glb_response(shopName, images_bytes)
+
+
+@app.post("/reconstruct/product")
+async def reconstruct_product_endpoint(
+    productName: str = Form("Product"),
+    front: UploadFile = File(...),
+    back: UploadFile | None = File(default=None),
+    side: UploadFile | None = File(default=None),
+) -> dict:
+    front_bytes = await front.read()
+    if not front_bytes:
+        raise HTTPException(status_code=400, detail="Front product image is required.")
+
+    back_bytes = await back.read() if back is not None else None
+    side_bytes = await side.read() if side is not None else None
+    return encode_product_glb_response(front_bytes, back_bytes, side_bytes)

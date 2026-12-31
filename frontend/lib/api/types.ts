@@ -250,6 +250,9 @@ export interface HotspotItemResponse {
   sceneVersion: number;
   slotId: string;
   shelfId: string;
+  slotKind?: string;
+  meshPrefix?: string | null;
+  replacesDefaultMesh?: boolean;
   productId: string;
   position: [number, number, number];
   rotation: [number, number, number];

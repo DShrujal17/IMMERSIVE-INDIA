@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import logging
+import math
 import os
 import tempfile
 from io import BytesIO
@@ -140,39 +141,109 @@ def _build_fallback_scene_dict(shop_name: str, images_bytes: list[bytes]) -> dic
     }
 
 
-def _enrich_metadata_for_platform(shop_name: str, shop_metadata: dict) -> dict:
-    """Ensure metadata always includes platform-required spawnPoint, counterPosition, and placeholders."""
-    hotspots = shop_metadata.get("hotspots") or []
-    placeholders = []
-    for idx, hs in enumerate(hotspots[:12], start=1):
-        pos = hs.get("position") or [0.0, 1.35, -3.2]
-        if isinstance(pos, dict):
-            pos_list = [float(pos.get("x", 0.0)), float(pos.get("y", 1.35)), float(pos.get("z", -3.2))]
-        else:
-            pos_list = list(pos)
-        placeholders.append({
-            "slotId": hs.get("id") or f"slot-{idx}",
-            "shelfId": hs.get("fixtureId") or "Shelf",
-            "position": pos_list,
-            "rotation": [0, 0, 0],
-            "scale": [0.35, 0.4, 0.3],
-            "pickupPosition": [pos_list[0], 0.0, round(pos_list[2] + 0.85, 3)],
-        })
+def _enrich_metadata_for_platform(
+    shop_name: str,
+    normalized_scene: dict,
+    shop_metadata: dict,
+) -> dict:
+    """Build Three.js Y-up shelf placeholders directly from normalized Blender shelf geometry."""
+    room = normalized_scene.get("room") or {}
+    half_w = float(room.get("width_m", 8.0)) * 0.5
+    half_d = float(room.get("depth_m", 9.0)) * 0.5
 
-    if not placeholders:
-        placeholders = [
-            {"slotId": "slot-1", "shelfId": "BackShelf_1", "position": [-2.2, 1.35, -3.2], "rotation": [0, 0, 0], "scale": [0.35, 0.4, 0.3], "pickupPosition": [-2.2, 0.0, -2.3]},
-            {"slotId": "slot-2", "shelfId": "BackShelf_1", "position": [0.0, 1.35, -3.2], "rotation": [0, 0, 0], "scale": [0.35, 0.4, 0.3], "pickupPosition": [0.0, 0.0, -2.3]},
-            {"slotId": "slot-3", "shelfId": "BackShelf_1", "position": [2.2, 1.35, -3.2], "rotation": [0, 0, 0], "scale": [0.35, 0.4, 0.3], "pickupPosition": [2.2, 0.0, -2.3]},
+    placeholders: list[dict] = []
+    slot_num = 1
+
+    shelf_categories = {"wall_shelf", "central_rack", "display_stand"}
+    for obj in normalized_scene.get("objects") or []:
+        cat = obj.get("category")
+        if cat not in shelf_categories:
+            continue
+
+        oid = str(obj.get("id") or f"shelf_{slot_num}")
+        cx = float(obj.get("x_m", 0.0))
+        cy = float(obj.get("y_m", 0.0))
+        width_m = max(0.8, float(obj.get("width_m", 2.0)))
+        depth_m = max(0.35, float(obj.get("depth_m", 0.6)))
+        height_m = max(1.0, float(obj.get("height_m", 2.0)))
+        rot_deg = float(obj.get("rotation_z_deg", 0.0))
+        rot_rad = math.radians(rot_deg)
+        levels = max(2, int(obj.get("shelf_levels", 3)))
+
+        # In Blender local space: +X is along shelf width, -Y is front facing into room.
+        # Convert to Three.js Y-up: (x_three = x_bl, y_three = z_bl, z_three = -y_bl)
+        cos_r = math.cos(rot_rad)
+        sin_r = math.sin(rot_rad)
+
+        # Pick 2 reachable shelf tiers (lower-mid & eye-level)
+        tier_indices = [1, min(levels - 1, 2)] if levels >= 3 else [0, 1]
+        tier_heights = [
+            round(0.22 + (height_m - 0.35) * (t / max(1, levels - 1)), 3)
+            for t in tier_indices
         ]
+
+        # 3 horizontal bays along shelf width
+        bay_count = 3 if width_m >= 2.0 else 2
+        u_offsets = [
+            round((-0.34 + 0.68 * (i / max(1, bay_count - 1))) * width_m, 3)
+            for i in range(bay_count)
+        ]
+
+        # Front direction in Blender: (sin(rot), -cos(rot)) -> Three.js: (sin(rot), 0, cos(rot))
+        front_x = math.sin(rot_rad)
+        front_z = math.cos(rot_rad)
+        # Slightly forward of shelf center so dot sits on the shelf front edge
+        front_nudge = depth_m * 0.25
+        pickup_dist = depth_m * 0.5 + 0.65
+
+        obj_products = obj.get("products") or []
+        prod_idx = 0
+
+        for t_idx, y_h in enumerate(tier_heights):
+            for u in u_offsets:
+                px = cx + u * cos_r + front_x * front_nudge
+                pz = -cy - u * sin_r + front_z * front_nudge
+
+                pick_x = max(-half_w + 0.45, min(half_w - 0.45, cx + u * cos_r + front_x * pickup_dist))
+                pick_z = max(-half_d + 0.45, min(half_d - 0.45, -cy - u * sin_r + front_z * pickup_dist))
+
+                is_default_prod = prod_idx < len(obj_products)
+                prod_info = obj_products[prod_idx] if is_default_prod else None
+                if is_default_prod:
+                    prod_idx += 1
+
+                placeholders.append({
+                    "slotId": f"{oid}_t{t_idx}_b{slot_num}",
+                    "shelfId": oid,
+                    "kind": "default_product" if is_default_prod else "empty_slot",
+                    "meshPrefix": f"S_{oid}" if cat == "wall_shelf" else f"R_{oid}",
+                    "defaultTitle": (
+                        f"{str(prod_info.get('category', 'Product')).replace('_', ' ').title()}"
+                        if prod_info
+                        else None
+                    ),
+                    "position": [round(px, 3), y_h, round(pz, 3)],
+                    "rotation": [0.0, round(rot_rad, 3), 0.0],
+                    "scale": [0.3, 0.35, 0.25],
+                    "pickupPosition": [round(pick_x, 3), 0.0, round(pick_z, 3)],
+                })
+                slot_num += 1
 
     return {
         **shop_metadata,
         "shopName": shop_name,
         "format": "glb",
         "units": "meters",
-        "spawnPoint": shop_metadata.get("spawnPoint") or [0.0, 1.6, 3.2],
-        "counterPosition": shop_metadata.get("counterPosition") or [-2.2, 0.0, 2.4],
+        "spawnPoint": [
+            float((shop_metadata.get("entranceSpawn") or {}).get("x", 0.0)),
+            float((shop_metadata.get("entranceSpawn") or {}).get("y", 1.65)),
+            float((shop_metadata.get("entranceSpawn") or {}).get("z", 3.2)),
+        ],
+        "counterPosition": [
+            float(((shop_metadata.get("shopkeeper") or {}).get("position") or {}).get("x", -2.2)),
+            0.0,
+            float(((shop_metadata.get("shopkeeper") or {}).get("position") or {}).get("z", 2.2)),
+        ],
         "placeholders": placeholders,
     }
 
@@ -220,7 +291,7 @@ def reconstruct_shop(shop_name: str, images_bytes: list[bytes]) -> tuple[bytes, 
             logger.warning("GLB validation warning: %s", exc)
 
         engine = "gemini-vision-blender" if used_gemini else "blender-procedural"
-        enriched = _enrich_metadata_for_platform(shop_name, shop_metadata)
+        enriched = _enrich_metadata_for_platform(shop_name, _normalized, shop_metadata)
         return glb_path.read_bytes(), enriched, engine
 
 

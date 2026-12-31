@@ -9,6 +9,8 @@ public static class AssetKinds
     public const string ShopPhoto = "ShopPhoto";
     public const string SceneModel = "SceneModel";
     public const string Texture = "Texture";
+    public const string ProductImage = "ProductImage";
+    public const string ProductModelGlb = "ProductModelGlb";
 }
 
 public static class AssetStatuses
