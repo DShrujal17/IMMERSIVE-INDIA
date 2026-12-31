@@ -73,20 +73,29 @@ export function HowItWorks() {
                   delay: index * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
+                whileHover={{ y: -4 }}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                className={`flex flex-col justify-between p-8 transition-colors duration-300 lg:min-h-[300px] lg:p-10 ${
-                  isHighlighted ? "bg-beige/75" : "bg-cream"
+                className={`relative flex flex-col justify-between p-8 transition-colors duration-300 lg:min-h-[300px] lg:p-10 ${
+                  isHighlighted ? "bg-beige/85" : "bg-cream"
                 }`}
               >
+                {isHighlighted && (
+                  <motion.span
+                    layoutId="how-it-works-top-bar"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute top-0 right-0 left-0 h-[3px] bg-forest"
+                  />
+                )}
+
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-sm font-medium tracking-[0.16em] text-forest">
                     {step.number}
                   </span>
                   <span
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-300 ${
+                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 ${
                       isHighlighted
-                        ? "bg-forest text-cream"
+                        ? "scale-110 bg-forest text-cream"
                         : "bg-beige text-charcoal"
                     }`}
                   >

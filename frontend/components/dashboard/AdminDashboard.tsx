@@ -209,6 +209,38 @@ export function AdminDashboard() {
 
   return (
     <div className="space-y-8">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {[
+          {
+            label: "Total in Filter",
+            value: String(queue?.totalCount ?? 0),
+          },
+          {
+            label: "Current Filter",
+            value: statusFilter || "All Requests",
+          },
+          {
+            label: "Inspected Photos",
+            value: String(detail?.photos.length ?? 0),
+          },
+        ].map((stat, i) => (
+          <motion.div
+            key={stat.label}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: i * 0.06 }}
+            className="border border-charcoal/12 bg-beige/45 px-5 py-4"
+          >
+            <p className="font-mono text-[11px] tracking-[0.14em] text-stone uppercase">
+              {stat.label}
+            </p>
+            <p className="mt-1.5 text-2xl font-semibold tracking-tight text-charcoal">
+              {stat.value}
+            </p>
+          </motion.div>
+        ))}
+      </div>
+
       <div className="flex flex-wrap items-center justify-between gap-4 border-y border-charcoal/12 py-4">
         <div className="flex flex-wrap items-center gap-2">
           {(
@@ -218,23 +250,33 @@ export function AdminDashboard() {
               { label: "Rejected", value: "Rejected" },
               { label: "All Requests", value: "" },
             ] as const
-          ).map((tab) => (
-            <button
-              key={tab.label}
-              type="button"
-              onClick={() => {
-                setStatusFilter(tab.value);
-                setPage(1);
-              }}
-              className={`rounded-full px-4 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${
-                statusFilter === tab.value
-                  ? "bg-forest text-cream"
-                  : "border border-charcoal/15 text-stone hover:border-charcoal/35 hover:text-charcoal"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          ).map((tab) => {
+            const isActive = statusFilter === tab.value;
+            return (
+              <button
+                key={tab.label}
+                type="button"
+                onClick={() => {
+                  setStatusFilter(tab.value);
+                  setPage(1);
+                }}
+                className={`relative rounded-full px-4 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${
+                  isActive
+                    ? "text-cream"
+                    : "border border-charcoal/15 text-stone hover:border-charcoal/35 hover:text-charcoal"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="admin-status-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-forest"
+                  />
+                )}
+                <span className="relative z-10">{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         <button

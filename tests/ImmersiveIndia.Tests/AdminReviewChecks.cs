@@ -32,7 +32,15 @@ internal static class AdminReviewChecks
         var second = MakeRequest(ObjectId.GenerateNewId(), photoId, ShopRequestStatuses.Pending);
         var rejected = MakeRequest(ownerId, photoId, ShopRequestStatuses.Rejected);
         var requests = new FakeShopRequestRepository([first, second, rejected]);
-        var assets = new FakeAssetRepository([photo]);
+        var otherOwnerId = ObjectId.GenerateNewId();
+        var otherPhotoId = ObjectId.GenerateNewId();
+        var otherPhoto = new Asset
+        {
+            Id = otherPhotoId, UploadedBy = otherOwnerId, Kind = AssetKinds.ShopPhoto,
+            Status = AssetStatuses.Ready, OriginalFileName = "other.png",
+            ContentType = "image/png", SizeBytes = 8, StorageKey = Guid.NewGuid().ToString("N")
+        };
+        var assets = new FakeAssetRepository([photo, otherPhoto]);
         var shop = new Shop
         {
             Id = ObjectId.GenerateNewId(), OwnerId = ownerId,
@@ -76,6 +84,16 @@ internal static class AdminReviewChecks
             "Admin approval did not update the request and return the created shop reference.");
         await ExpectAsync<ConflictAppException>(() => review.ApproveAsync(pendingDecision.Id, adminId));
         await ExpectAsync<ConflictAppException>(() => review.RejectAsync(pendingDecision.Id, adminId, "late"));
+        var approvedIds = new HashSet<string?> { approval.ApprovedShopId };
+        foreach (var independent in new[] { MakeRequest(ownerId, photoId, ShopRequestStatuses.Pending),
+                     MakeRequest(otherOwnerId, otherPhotoId, ShopRequestStatuses.Pending) })
+        {
+            requests.Add(independent);
+            var result = await review.ApproveAsync(independent.Id, adminId);
+            Check(result.Status == ShopRequestStatuses.Approved && result.ApprovedShopId is not null &&
+                  approvedIds.Add(result.ApprovedShopId),
+                "An independent request did not receive a distinct shop.");
+        }
 
         var rejectMe = MakeRequest(ownerId, photoId, ShopRequestStatuses.Pending);
         requests.Add(rejectMe);
@@ -205,7 +223,7 @@ internal static class AdminReviewChecks
         }
         public Task<ShopRequest?> ApprovePendingAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default)
         {
-            if (FailNextApproval) { FailNextApproval = false; throw new InvalidOperationException("Simulated repository conflict."); }
+            if (FailNextApproval) { FailNextApproval = false; throw new ConflictAppException("Simulated repository conflict."); }
             var r = requests.FirstOrDefault(x => x.Id == id && x.Status == ShopRequestStatuses.Pending);
             if (r is not null) { r.Status = ShopRequestStatuses.Approved; r.ReviewedBy = adminId; r.ReviewedAt = DateTime.UtcNow; r.ApprovedShopId = ObjectId.GenerateNewId(); }
             return Task.FromResult(r);

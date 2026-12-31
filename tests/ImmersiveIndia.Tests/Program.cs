@@ -18,6 +18,17 @@ if (args.Contains("--atlas-auth-check", StringComparer.Ordinal))
     return;
 }
 
+if (args.Contains("--multi-shop-integration", StringComparer.Ordinal))
+{
+    try { await MultiShopIntegration.RunAsync(); }
+    catch (Exception exception)
+    {
+        Console.Error.WriteLine($"Local multi-shop test failed ({exception.GetType().Name}). Review fixture cleanup before retrying.");
+        Environment.ExitCode = 1;
+    }
+    return;
+}
+
 var users = new FakeUserRepository();
 var hasher = new PasswordHasher<User>();
 var jwt = new JwtSettings

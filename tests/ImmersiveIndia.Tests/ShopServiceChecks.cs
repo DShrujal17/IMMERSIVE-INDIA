@@ -5,6 +5,7 @@ using ImmersiveIndia.Api.Models;
 using ImmersiveIndia.Api.Repositories.Interfaces;
 using ImmersiveIndia.Api.Services.Implementations;
 using MongoDB.Bson;
+using MongoDB.Bson.Serialization;
 
 internal static class ShopServiceChecks
 {
@@ -16,6 +17,11 @@ internal static class ShopServiceChecks
         var hidden = MakeShop(ownerId, isActive: true, isProfileVisible: false);
         var inactive = MakeShop(ownerId, isActive: false, isProfileVisible: true);
         var other = MakeShop(otherOwnerId, isActive: true, isProfileVisible: true);
+        var legacy = visible.ToBsonDocument();
+        legacy["pilotSlot"] = "pilot-1";
+        var readLegacy = BsonSerializer.Deserialize<Shop>(legacy);
+        Check(readLegacy.Id == visible.Id && !readLegacy.ToBsonDocument().Contains("pilotSlot"),
+            "Legacy pilot slot should be readable and omitted from new shop documents.");
         var service = new ShopService(new FakeShopRepository([visible, hidden, inactive, other]));
 
         var publicList = await service.GetPublicShopsAsync();
@@ -55,7 +61,6 @@ internal static class ShopServiceChecks
         Id = ObjectId.GenerateNewId(),
         OwnerId = ownerId,
         ShopRequestId = ObjectId.GenerateNewId(),
-        PilotSlot = "pilot-1",
         Name = "Test shop",
         Description = "Test description",
         Address = new ShopAddress

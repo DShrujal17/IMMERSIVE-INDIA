@@ -1,12 +1,12 @@
 # Planned API contracts
 
-These are V3 contracts and approved access decisions. **`GET /health/live`, `GET /health/ready`, `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `POST /owner/shop-photos`, `GET /assets/{assetId}/content`, `POST /owner/shop-requests`, `GET /owner/shop-requests`, `GET /owner/shop-requests/{requestId}`, `PUT /owner/shop-requests/{requestId}/resubmit`, `GET /admin/shop-requests`, `GET /admin/shop-requests/{requestId}`, `POST /admin/shop-requests/{requestId}/approve`, `POST /admin/shop-requests/{requestId}/reject`, `GET /shops`, `GET /shops/{shopId}`, `GET /owner/shops`, `GET /owner/shops/{shopId}`, `GET /shops/{shopId}/products`, and `GET /shops/{shopId}/products/{productId}` are implemented**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
+These are V3 contracts and approved access decisions. **`GET /health/live`, `GET /health/ready`, `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `POST /owner/shop-photos`, `GET /assets/{assetId}/content`, `POST /owner/shop-requests`, `GET /owner/shop-requests`, `GET /owner/shop-requests/{requestId}`, `PUT /owner/shop-requests/{requestId}/resubmit`, `GET /admin/shop-requests`, `GET /admin/shop-requests/{requestId}`, `POST /admin/shop-requests/{requestId}/approve`, `POST /admin/shop-requests/{requestId}/reject`, `GET /shops`, `GET /shops/{shopId}`, `GET /owner/shops`, `GET /owner/shops/{shopId}`, `GET /shops/{shopId}/products`, `GET /shops/{shopId}/products/{productId}`, `POST /owner/shops/{shopId}/products`, `GET /owner/shops/{shopId}/products`, `GET /owner/products/{productId}`, and `PATCH /owner/products/{productId}` are implemented**; the other routes remain planned. Versioned routes use `/api/v1`. Protected routes use JWT Bearer. Planned errors use ASP.NET Core Problem Details with safe detail and trace ID; use 400 for validation, 401 for missing/invalid authentication, 403 for forbidden access, 404 for missing/hidden resources, 409 for duplicate or invalid state, and 503 for unavailable dependencies.
 
 ## Shared conventions
 
 - JSON uses camelCase fields and ObjectIds as strings. MongoDB stores ObjectIds, UTC dates, and Decimal128 prices; JSON prices use decimal strings such as `"120.00"` in INR.
 - Request DTOs allowlist editable fields. Owner/user IDs, role claims, review metadata, pilot slot, storage keys, and publication audit fields come from the server or authenticated identity, never from owner-supplied input.
-- `201` means created, `200` means retrieved or updated, and `204` means success without a body. Validation uses `400`; missing/invalid authentication uses `401`; forbidden access uses `403`; hidden or missing resources use `404`; duplicate, occupied pilot slot, invalid state, or stale scene version uses `409`; unavailable dependencies use `503`.
+- `201` means created, `200` means retrieved or updated, and `204` means success without a body. Validation uses `400`; missing/invalid authentication uses `401`; forbidden access uses `403`; hidden or missing resources use `404`; duplicate, invalid state, or stale scene version uses `409`; unavailable dependencies use `503`.
 - Error bodies use Problem Details with `title`, `status`, safe `detail`, and `traceId`; include field errors when applicable. Do not return stack traces, private contact details, credentials, or database connection details.
 - Lists contain `items` and bounded pagination where needed. Both public and owner shop lists use `{ "items": [...] }`. The approved catalogue list uses `{ "items": [...], "page": 1, "pageSize": 10, "totalCount": 0, "totalPages": 0 }`; `pageSize` is capped at 100.
 - All **implemented** API endpoints must appear in Swagger/OpenAPI. Planned routes in this document must not be advertised as implemented operations.
@@ -25,10 +25,10 @@ These are V3 contracts and approved access decisions. **`GET /health/live`, `GET
 | PUT | `/owner/shop-requests/{requestId}/resubmit` | Owning Owner; Rejected only |
 | GET | `/admin/shop-requests` | Admin; filtered, paged review list |
 | GET | `/admin/shop-requests/{requestId}` | Admin; request and photo review |
-| POST | `/admin/shop-requests/{requestId}/approve` | Admin; idempotent approval and pilot-slot reservation |
+| POST | `/admin/shop-requests/{requestId}/approve` | Admin; transactional approval of a Pending request |
 | POST | `/admin/shop-requests/{requestId}/reject` | Admin; mandatory reason |
 
-Public registration must not accept Admin. Admin bootstrap is a separately authorized one-time command, not a public endpoint or startup side effect. A different request attempting to take occupied `pilot-1` returns 409. Repeated approval of an already approved request must not create another shop.
+Public registration must not accept Admin. Admin bootstrap is a separately authorized one-time command, not a public endpoint or startup side effect. Independent requests can each be approved. Repeated approval returns 409 and cannot create another shop.
 
 ### Initial request and response shapes
 
@@ -41,7 +41,7 @@ Public registration must not accept Admin. Admin bootstrap is a separately autho
 | Shop request create/resubmit | `shopName`, `description`, `address`, `contactNumber`, and `photoAssetIds`. Address has `street`, `city`, `state`, `postalCode`, and `country`. Photos must be ready `ShopPhoto` assets owned by the authenticated Owner. Owners may reference photos from multiple upload batches. Create returns 201 and Pending. Own-list returns `{ "items": [...] }`; detail is scoped to the Owner. Only a Rejected request may be resubmitted, retaining its ID and clearing review fields. |
 | Request review | Admin queue/detail, approval, and rejection are implemented. The queue filters by optional `status` (`Pending`, `Approved`, `Rejected`) and uses `page` (default 1) and `pageSize` (default 20, maximum 100). Detail returns owner, review metadata, and photo content URLs without storage keys. Approval creates the shop and transitions the request in a MongoDB transaction; repeated decisions do not create a second shop. Rejection requires a nonblank `reason`. Live transaction, concurrency, and required-index verification remain pending. |
 
-The request Owner ID always comes from the token. Owners can see only their own requests. Admin review is restricted to Admin. An approved Owner account without an approved shop cannot manage products. Approval reserves internal `pilotSlot = "pilot-1"`; a different pending request receives `409` if the slot is occupied. Deactivation does not release it.
+The request Owner ID always comes from the token. Owners can see only their own requests. Admin review is restricted to Admin. An approved Owner account without an approved shop cannot manage products. Approval requires the unique `shops.shopRequestId` index and does not reserve a global slot. Legacy `pilotSlot` fields have no effect on visibility or approval.
 
 `GET /assets/{assetId}/content` currently serves only Ready `ShopPhoto` assets. Admin can read any; an Owner can read their own; anonymous or other authenticated users can read a photo only when an active, visible approved shop references it. This public photo access does not require 3D publication. Missing or private content returns 404; scene asset access remains pending.
 
@@ -64,7 +64,7 @@ The public profile returns name, description, address, and approved photo refere
 | --- | --- |
 | Public shop profile | `id`, `name`, `description`, address, and approved `photoAssetIds`. The teammate DTO also has `isPublished` and `createdAt`. Public visibility requires active + approved + `isProfileVisible`; 3D publication is a separate gate. Business contact remains absent. |
 | Owner shop detail | Owned approved shop information and status, including business contact and publication fields; server checks resource ownership. Owners may read their own inactive shop, but cannot modify its products or hotspots. |
-| Product create | Required `name`, `brand`, normalized `category`, `packageSize`, text `description`, nonnegative decimal-string `price`, and `isAvailable`. Product `shopId` comes from the owned route. V3's stored default is true, but the later approved product requirement makes availability explicit in the create request; the teammate DTO still treats it as optional and needs correction when integrated. |
+| Product create | Required `name`, `brand`, normalized `category`, `packageSize`, text `description`, nonnegative decimal-string `price`, and `isAvailable`. Product `shopId` comes from the owned route. V3's stored default is true, but the later approved product requirement makes availability explicit in the create request; the create DTO requires an explicit value. |
 | Product update | Only supplied allowed product fields change. No stock quantity, product photo, hard delete, or embedded hotspot position. |
 | Product response | `id`, `shopId`, required text fields, decimal-string `price`, `currency: "INR"`, `isAvailable`, `createdAt`, and `updatedAt`. Unavailable products remain visible. |
 | Catalogue | Any authenticated role may list/search/filter and read details for an active, approved, publicly visible shop, even before 3D publication. The query uses case-insensitive literal name `search`, normalized `category`, `page` (default 1), and `pageSize` (default 10, maximum 100). |
@@ -100,7 +100,7 @@ Each hotspot belongs to an exact `sceneId` and `sceneVersion`. New model version
 
 - Renderer/model format, scene dependencies, coordinate space, units, movement/collision, position picking, and target spawn require the viewer/reconstruction handoff.
 - The final shop-list pagination envelope needs consumer agreement. It is not silently defined by the teammate's current DTO.
-- Nearby search (API-06) is formally deferred for the one-shop pilot. Its official task ID remains recorded; no location schema or geospatial index is included in the current MVP.
+- Nearby search (API-06) is formally deferred. Its official task ID remains recorded; no location schema or geospatial index is included in the current MVP.
 - Owner communication remains required, but voice versus text is undecided. No communication endpoint or schema is approved.
 
 ## Health and later work

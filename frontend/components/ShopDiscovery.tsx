@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, RefreshCw, Search, Store, X } from "lucide-react";
 import type { ApiResult, ShopListResponse } from "@/lib/api/types";
 import { ShopCard } from "./ShopCard";
@@ -161,7 +161,7 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by store name or city..."
                 aria-label="Search public stores"
-                className="w-full rounded-full border border-charcoal/15 bg-beige/45 py-2.5 pr-9 pl-10 text-sm text-charcoal placeholder:text-stone/70 focus:border-forest focus:bg-cream focus:outline-none"
+                className="w-full rounded-full border border-charcoal/15 bg-beige/45 py-2.5 pr-9 pl-10 text-sm text-charcoal transition-colors placeholder:text-stone/70 focus:border-forest focus:bg-cream focus:outline-none"
               />
               {query && (
                 <button
@@ -186,20 +186,30 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
                   { id: "published", label: "3D Published" },
                   { id: "active", label: "Profile Active" },
                 ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setStatusFilter(tab.id)}
-                  className={`rounded-full px-4 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${
-                    statusFilter === tab.id
-                      ? "bg-forest text-cream"
-                      : "border border-charcoal/15 bg-transparent text-stone hover:border-charcoal/35 hover:text-charcoal"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+              ).map((tab) => {
+                const isActive = statusFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setStatusFilter(tab.id)}
+                    className={`relative rounded-full px-4 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${
+                      isActive
+                        ? "text-cream"
+                        : "border border-charcoal/15 bg-transparent text-stone hover:border-charcoal/35 hover:text-charcoal"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="landing-shop-filter-pill"
+                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                        className="absolute inset-0 rounded-full bg-forest"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
@@ -255,7 +265,11 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
             </div>
           </div>
         ) : filteredShops.length === 0 ? (
-          <div className="border border-charcoal/12 bg-beige/40 px-8 py-14 text-center sm:px-12">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="border border-charcoal/12 bg-beige/40 px-8 py-14 text-center sm:px-12"
+          >
             <p className="text-lg font-medium text-charcoal">
               No stores match your current filter
             </p>
@@ -272,13 +286,18 @@ export function ShopDiscovery({ initialResult }: ShopDiscoveryProps) {
             >
               Clear Filters
             </button>
-          </div>
+          </motion.div>
         ) : (
-          <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {filteredShops.map((shop, index) => (
-              <ShopCard key={shop.id} shop={shop} index={index} />
-            ))}
-          </div>
+          <motion.div
+            layout
+            className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
+          >
+            <AnimatePresence mode="popLayout">
+              {filteredShops.map((shop, index) => (
+                <ShopCard key={shop.id} shop={shop} index={index} />
+              ))}
+            </AnimatePresence>
+          </motion.div>
         )}
       </div>
     </section>

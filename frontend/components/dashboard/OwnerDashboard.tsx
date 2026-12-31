@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
   CheckCircle2,
@@ -416,19 +416,53 @@ export function OwnerDashboard() {
     );
   }
 
+  const pendingCount = requests.filter((r) => r.status === "Pending").length;
+
   return (
     <div className="space-y-10">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {[
+          { label: "Shop Requests", value: String(requests.length) },
+          { label: "Pending Review", value: String(pendingCount) },
+          { label: "Approved Shops", value: String(shops.length) },
+        ].map((stat, i) => (
+          <motion.div
+            key={stat.label}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: i * 0.06 }}
+            className="border border-charcoal/12 bg-beige/45 px-5 py-4"
+          >
+            <p className="font-mono text-[11px] tracking-[0.14em] text-stone uppercase">
+              {stat.label}
+            </p>
+            <p className="mt-1.5 text-2xl font-semibold tracking-tight text-charcoal">
+              {stat.value}
+            </p>
+          </motion.div>
+        ))}
+      </div>
+
       <div className="flex flex-wrap items-center gap-3 border-b border-charcoal/12 pb-4">
         <button
           type="button"
           onClick={() => setActiveTab("onboarding")}
-          className={`rounded-full px-5 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors ${
+          className={`relative rounded-full px-5 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors ${
             activeTab === "onboarding"
-              ? "bg-forest text-cream"
+              ? "text-cream"
               : "border border-charcoal/15 text-stone hover:text-charcoal"
           }`}
         >
-          Onboarding &amp; Requests ({requests.length})
+          {activeTab === "onboarding" && (
+            <motion.span
+              layoutId="owner-tab-pill"
+              transition={{ type: "spring", stiffness: 360, damping: 30 }}
+              className="absolute inset-0 rounded-full bg-forest"
+            />
+          )}
+          <span className="relative z-10">
+            Onboarding &amp; Requests ({requests.length})
+          </span>
         </button>
         <button
           type="button"
@@ -436,13 +470,22 @@ export function OwnerDashboard() {
             setActiveTab("shops");
             loadShops();
           }}
-          className={`rounded-full px-5 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors ${
+          className={`relative rounded-full px-5 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors ${
             activeTab === "shops"
-              ? "bg-forest text-cream"
+              ? "text-cream"
               : "border border-charcoal/15 text-stone hover:text-charcoal"
           }`}
         >
-          My Shops &amp; Products ({shops.length})
+          {activeTab === "shops" && (
+            <motion.span
+              layoutId="owner-tab-pill"
+              transition={{ type: "spring", stiffness: 360, damping: 30 }}
+              className="absolute inset-0 rounded-full bg-forest"
+            />
+          )}
+          <span className="relative z-10">
+            My Shops &amp; Products ({shops.length})
+          </span>
         </button>
       </div>
 
@@ -1132,80 +1175,89 @@ export function OwnerDashboard() {
       )}
 
       {/* Edit Product Modal */}
-      {editingProduct && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 p-4 backdrop-blur-sm"
-          onClick={() => setEditingProduct(null)}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md border border-charcoal/15 bg-cream p-7 text-charcoal shadow-2xl"
+      <AnimatePresence>
+        {editingProduct && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/60 p-4 backdrop-blur-sm"
+            onClick={() => setEditingProduct(null)}
           >
-            <div className="flex items-center justify-between">
-              <h3 className="text-xl font-semibold">
-                Update {editingProduct.name}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setEditingProduct(null)}
-                className="p-1 text-stone hover:text-charcoal"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <form onSubmit={handleSaveEdit} className="mt-5 space-y-4">
-              <div>
-                <label className="block font-mono text-xs uppercase">
-                  Price (INR)
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={editPrice}
-                  onChange={(e) => setEditPrice(e.target.value)}
-                  className="mt-1 w-full border border-charcoal/15 bg-beige/40 px-3 py-2 font-mono text-sm focus:border-forest focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block font-mono text-xs uppercase">
-                  Description
-                </label>
-                <textarea
-                  rows={3}
-                  value={editDescription}
-                  onChange={(e) => setEditDescription(e.target.value)}
-                  className="mt-1 w-full border border-charcoal/15 bg-beige/40 px-3 py-2 text-sm focus:border-forest focus:outline-none"
-                />
-              </div>
-              <label className="flex items-center gap-2.5 text-sm">
-                <input
-                  type="checkbox"
-                  checked={editAvailable}
-                  onChange={(e) => setEditAvailable(e.target.checked)}
-                  className="h-4 w-4 accent-forest"
-                />
-                <span>Available in store</span>
-              </label>
-              <div className="flex justify-end gap-3 pt-2">
+            <motion.div
+              initial={{ opacity: 0, y: 14, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 14, scale: 0.98 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md border border-charcoal/15 bg-cream p-7 text-charcoal shadow-2xl"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-semibold">
+                  Update {editingProduct.name}
+                </h3>
                 <button
                   type="button"
                   onClick={() => setEditingProduct(null)}
-                  className="rounded-full border border-charcoal/20 px-5 py-2.5 text-xs font-semibold uppercase"
+                  className="p-1 text-stone hover:text-charcoal"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={savingEdit}
-                  className="rounded-full bg-forest px-6 py-2.5 text-xs font-semibold text-cream uppercase hover:bg-forest-dark disabled:opacity-50"
-                >
-                  {savingEdit ? "Saving..." : "Save Changes"}
+                  <X className="h-5 w-5" />
                 </button>
               </div>
-            </form>
-          </div>
-        </div>
-      )}
+              <form onSubmit={handleSaveEdit} className="mt-5 space-y-4">
+                <div>
+                  <label className="block font-mono text-xs uppercase">
+                    Price (INR)
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={editPrice}
+                    onChange={(e) => setEditPrice(e.target.value)}
+                    className="mt-1 w-full border border-charcoal/15 bg-beige/40 px-3 py-2 font-mono text-sm focus:border-forest focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block font-mono text-xs uppercase">
+                    Description
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={editDescription}
+                    onChange={(e) => setEditDescription(e.target.value)}
+                    className="mt-1 w-full border border-charcoal/15 bg-beige/40 px-3 py-2 text-sm focus:border-forest focus:outline-none"
+                  />
+                </div>
+                <label className="flex items-center gap-2.5 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={editAvailable}
+                    onChange={(e) => setEditAvailable(e.target.checked)}
+                    className="h-4 w-4 accent-forest"
+                  />
+                  <span>Available in store</span>
+                </label>
+                <div className="flex justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditingProduct(null)}
+                    className="rounded-full border border-charcoal/20 px-5 py-2.5 text-xs font-semibold uppercase"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingEdit}
+                    className="rounded-full bg-forest px-6 py-2.5 text-xs font-semibold text-cream uppercase hover:bg-forest-dark disabled:opacity-50"
+                  >
+                    {savingEdit ? "Saving..." : "Save Changes"}
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

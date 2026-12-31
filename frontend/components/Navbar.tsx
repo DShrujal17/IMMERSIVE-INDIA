@@ -10,8 +10,8 @@ import type { AuthUser } from "@/lib/api/types";
 const NAV_LINKS = [
   { label: "Home", href: "/#home" },
   { label: "Explore Shops", href: "/#explore-shops" },
-  { label: "How It Works", href: "/#how-it-works" },
   { label: "About", href: "/#experience" },
+  { label: "How It Works", href: "/#how-it-works" }
 ];
 
 interface NavbarProps {
