@@ -37,9 +37,6 @@ public sealed class BackendIndexProvisioner(IMongoDbContext context, UserEmailIn
 
             var collection = context.GetCollection<BsonDocument>(definition.Collection);
             var options = new CreateIndexOptions<BsonDocument> { Name = definition.Name, Unique = true };
-            if (definition.StringPartial)
-                options.PartialFilterExpression = new BsonDocumentFilterDefinition<BsonDocument>(
-                    new BsonDocument(definition.Field, new BsonDocument("$type", "string")));
             var keys = new BsonDocumentIndexKeysDefinition<BsonDocument>(new BsonDocument(definition.Field, 1));
             await collection.Indexes.CreateOneAsync(new CreateIndexModel<BsonDocument>(keys, options),
                 cancellationToken: cancellationToken);
@@ -70,8 +67,7 @@ public sealed class BackendIndexProvisioner(IMongoDbContext context, UserEmailIn
         var collection = context.GetCollection<BsonDocument>(definition.Collection);
         var field = definition.Field;
         var type = field == "shopRequestId" ? "objectId" : "string";
-        // Pilot slots may be absent. Other indexed fields must have a valid scalar value.
-        var validTypes = definition.StringPartial ? new BsonArray { "missing", "string" } : new BsonArray { type };
+        var validTypes = new BsonArray { type };
         var typeCheck = new BsonDocument("$in", new BsonArray
         {
             new BsonDocument("$type", "$" + field), validTypes
@@ -83,12 +79,8 @@ public sealed class BackendIndexProvisioner(IMongoDbContext context, UserEmailIn
             throw new UserEmailIndexPreflightException(
                 $"Invalid {definition.Collection}.{field} values. No writes attempted.");
 
-        var filter = definition.StringPartial
-            ? new BsonDocument(field, new BsonDocument("$type", "string"))
-            : new BsonDocument();
         var pipeline = new[]
         {
-            new BsonDocument("$match", filter),
             new BsonDocument("$group", new BsonDocument
             {
                 ["_id"] = "$" + field, ["count"] = new BsonDocument("$sum", 1)

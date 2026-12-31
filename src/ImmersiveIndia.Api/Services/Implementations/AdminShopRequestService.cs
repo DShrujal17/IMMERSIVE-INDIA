@@ -13,9 +13,8 @@ public sealed class AdminShopRequestService(
 {
     public async Task<AdminShopRequestDetailResponse> ApproveAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default)
     {
-        try { _ = await requests.ApprovePendingAsync(id, adminId, cancellationToken)
-            ?? throw new ConflictAppException("Only a pending request can be approved."); }
-        catch (InvalidOperationException ex) { throw new ConflictAppException(ex.Message); }
+        _ = await requests.ApprovePendingAsync(id, adminId, cancellationToken)
+            ?? throw new ConflictAppException("Only a pending request can be approved.");
         return await GetByIdAsync(id, cancellationToken);
     }
 

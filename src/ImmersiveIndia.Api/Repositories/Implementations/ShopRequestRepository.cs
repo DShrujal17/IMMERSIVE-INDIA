@@ -1,4 +1,5 @@
 using ImmersiveIndia.Api.Infrastructure.MongoDB;
+using ImmersiveIndia.Api.Exceptions;
 using ImmersiveIndia.Api.Models;
 using ImmersiveIndia.Api.Repositories.Interfaces;
 using MongoDB.Bson;
@@ -82,30 +83,48 @@ public sealed class ShopRequestRepository(IMongoDbContext context) : IShopReques
 
     public async Task<ShopRequest?> ApprovePendingAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default)
     {
-        using var session = await context.Database.Client.StartSessionAsync(cancellationToken: cancellationToken);
-        session.StartTransaction();
+        var shops = context.GetCollection<Shop>(ShopRepository.CollectionName);
         try
         {
-            var request = await Collection.Find(session, r => r.Id == id && r.Status == ShopRequestStatuses.Pending)
-                .FirstOrDefaultAsync(cancellationToken);
-            if (request is null) { await session.AbortTransactionAsync(cancellationToken); return null; }
-            var now = DateTime.UtcNow;
-            var shop = new Shop { Id = ObjectId.GenerateNewId(), OwnerId = request.OwnerId, ShopRequestId = request.Id,
-                PilotSlot = "pilot-1", Name = request.ShopName, Description = request.Description, Address = request.Address,
-                ContactNumber = request.ContactNumber, PhotoAssetIds = request.PhotoAssetIds, IsActive = true,
-                IsProfileVisible = true, CreatedAt = now, UpdatedAt = now };
-            await context.GetCollection<Shop>("shops").InsertOneAsync(session, shop, cancellationToken: cancellationToken);
-            var update = Builders<ShopRequest>.Update.Set(r => r.Status, ShopRequestStatuses.Approved)
-                .Set(r => r.ReviewedBy, adminId).Set(r => r.ReviewedAt, now).Set(r => r.ApprovedShopId, shop.Id)
-                .Set(r => r.RejectionReason, null).Set(r => r.UpdatedAt, now);
-            var result = await Collection.UpdateOneAsync(session,
-                r => r.Id == id && r.Status == ShopRequestStatuses.Pending, update, cancellationToken: cancellationToken);
-            if (result.ModifiedCount != 1) { await session.AbortTransactionAsync(cancellationToken); return null; }
-            await session.CommitTransactionAsync(cancellationToken);
-            return await Collection.Find(r => r.Id == id).FirstOrDefaultAsync(cancellationToken);
+            using var indexes = await shops.Indexes.ListAsync(cancellationToken);
+            var definitions = await indexes.ToListAsync(cancellationToken);
+            var required = BackendIndexDefinition.Required.Single(d => d.Collection == "shops");
+            if (!definitions.Any(required.IsEquivalent))
+                throw new DependencyUnavailableAppException("Shop approval requires the unique shop request index.");
+        }
+        catch (MongoCommandException exception) when (exception.Code == 26)
+        {
+            throw new DependencyUnavailableAppException("Shop approval requires the unique shop request index.");
+        }
+
+        using var session = await context.Database.Client.StartSessionAsync(cancellationToken: cancellationToken);
+        try
+        {
+            // The driver retries transient transaction conflicts and uncertain commits.
+            return await session.WithTransactionAsync<ShopRequest?>(async (transaction, token) =>
+            {
+                var request = await Collection.Find(transaction, r => r.Id == id && r.Status == ShopRequestStatuses.Pending)
+                    .FirstOrDefaultAsync(token);
+                if (request is null) return null;
+                var now = DateTime.UtcNow;
+                var shop = new Shop { Id = ObjectId.GenerateNewId(), OwnerId = request.OwnerId, ShopRequestId = request.Id,
+                    Name = request.ShopName, Description = request.Description, Address = request.Address,
+                    ContactNumber = request.ContactNumber, PhotoAssetIds = request.PhotoAssetIds, IsActive = true,
+                    IsProfileVisible = true, CreatedAt = now, UpdatedAt = now };
+                var update = Builders<ShopRequest>.Update.Set(r => r.Status, ShopRequestStatuses.Approved)
+                    .Set(r => r.ReviewedBy, adminId).Set(r => r.ReviewedAt, now).Set(r => r.ApprovedShopId, shop.Id)
+                    .Set(r => r.RejectionReason, null).Set(r => r.UpdatedAt, now);
+                var updated = await Collection.FindOneAndUpdateAsync(transaction,
+                    Builders<ShopRequest>.Filter.Where(r => r.Id == id && r.Status == ShopRequestStatuses.Pending), update,
+                    new FindOneAndUpdateOptions<ShopRequest> { ReturnDocument = ReturnDocument.After }, token);
+                if (updated is null) return null;
+                await shops.InsertOneAsync(transaction, shop, cancellationToken: token);
+                return updated;
+            }, cancellationToken: cancellationToken);
         }
         catch (MongoWriteException ex) when (ex.WriteError.Category == ServerErrorCategory.DuplicateKey)
-        { if (session.IsInTransaction) await session.AbortTransactionAsync(cancellationToken); throw new InvalidOperationException("Pilot slot or request already exists.", ex); }
-        catch { if (session.IsInTransaction) await session.AbortTransactionAsync(cancellationToken); throw; }
+        { throw new ConflictAppException("A shop already exists for this request."); }
+        catch (MongoCommandException ex) when (ex.Code == 11000)
+        { throw new ConflictAppException("A shop already exists for this request."); }
     }
 }

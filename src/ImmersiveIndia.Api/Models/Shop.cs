@@ -4,7 +4,7 @@ using MongoDB.Bson.Serialization.Attributes;
 
 namespace ImmersiveIndia.Api.Models;
 
-// Adapted from the teammate's Shop model; pilotSlot is the approved MVP addition.
+// Adapted from the teammate's Shop model.
 [BsonIgnoreExtraElements]
 public sealed class Shop : IValidatableObject
 {
@@ -18,11 +18,6 @@ public sealed class Shop : IValidatableObject
     [BsonElement("shopRequestId")]
     [RequiredObjectId]
     public ObjectId ShopRequestId { get; set; }
-    // Internal approval slot; the unique partial index reserves the pilot shop atomically.
-    [BsonElement("pilotSlot")]
-    [BsonIgnoreIfNull]
-    public string? PilotSlot { get; set; }
-
     [BsonElement("name")]
     [Required]
     public string Name { get; set; } = string.Empty;

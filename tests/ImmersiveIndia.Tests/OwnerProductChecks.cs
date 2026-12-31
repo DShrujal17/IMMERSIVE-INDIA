@@ -12,7 +12,9 @@ internal static class OwnerProductChecks
     {
         var owner = ObjectId.GenerateNewId();
         var shop = new Shop { Id = ObjectId.GenerateNewId(), OwnerId = owner, IsActive = true, IsPublished = false };
-        var shops = new Shops(shop);
+        var otherOwner = ObjectId.GenerateNewId();
+        var otherShop = new Shop { Id = ObjectId.GenerateNewId(), OwnerId = otherOwner, IsActive = true };
+        var shops = new Shops(shop, otherShop);
         var products = new Products();
         var service = new OwnerProductService(products, shops);
         var input = new CreateProductRequest
@@ -43,6 +45,12 @@ internal static class OwnerProductChecks
         }));
         var updated = await service.UpdateAsync(owner, id, new UpdateProductRequest { IsAvailable = true, Price = "90.00" });
         Check(updated.IsAvailable && updated.Price == "90.00" && updated.Name == "Rice", "Partial update failed.");
+        var otherProduct = await service.CreateAsync(otherOwner, otherShop.Id, input);
+        Check((await service.GetAsync(otherOwner, ObjectId.Parse(otherProduct.Id))).ShopId == otherShop.Id.ToString(),
+            "Second Owner cannot read their product.");
+        await Expect<ForbiddenAppException>(() => service.UpdateAsync(owner, ObjectId.Parse(otherProduct.Id),
+            new UpdateProductRequest { IsAvailable = false }));
+        await Expect<ForbiddenAppException>(() => service.ListAsync(otherOwner, shop.Id, 1, 20));
         shop.IsActive = false;
         Check((await service.GetAsync(owner, id)).Id == created.Id, "Inactive shop should remain readable.");
         Check((await service.ListAsync(owner, shop.Id, 1, 20)).TotalCount == 1, "Inactive shop list failed.");
@@ -63,10 +71,10 @@ internal static class OwnerProductChecks
         throw new InvalidOperationException($"Expected {typeof(T).Name}.");
     }
 
-    private sealed class Shops(Shop shop) : IShopRepository
+    private sealed class Shops(params Shop[] shops) : IShopRepository
     {
         public Task<Shop?> GetByIdAsync(ObjectId id, CancellationToken cancellationToken = default) =>
-            Task.FromResult(id == shop.Id ? shop : null);
+            Task.FromResult(shops.FirstOrDefault(shop => id == shop.Id));
         public Task<IReadOnlyList<Shop>> GetPublicShopsAsync(CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<IReadOnlyList<Shop>> GetByOwnerIdAsync(ObjectId id, CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<bool> IsPublicPhotoAsync(ObjectId id, CancellationToken cancellationToken = default) => throw new NotSupportedException();
