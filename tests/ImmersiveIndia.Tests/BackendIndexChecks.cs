@@ -12,9 +12,6 @@ internal static class BackendIndexChecks
                 ["key"] = new BsonDocument(definition.Field, 1),
                 ["unique"] = true
             };
-            if (definition.StringPartial)
-                index["partialFilterExpression"] = new BsonDocument(definition.Field,
-                    new BsonDocument("$type", "string"));
             Check(definition.IsEquivalent(index), "Required index was rejected.");
             index["unique"] = false;
             Check(!definition.IsEquivalent(index), "Nonunique index was accepted.");
@@ -26,7 +23,9 @@ internal static class BackendIndexChecks
                 new BsonDocument("$type", "number"));
             Check(!definition.IsEquivalent(index), "Incorrect partial filter was accepted.");
         }
-        Check(BackendIndexDefinition.Required.Count == 4, "Unexpected index scope.");
+        Check(BackendIndexDefinition.Required.Count == 3, "Unexpected index scope.");
+        Check(BackendIndexDefinition.Required.Any(d => d.Collection == "shops" && d.Field == "shopRequestId"),
+            "Shop request uniqueness is required.");
         Console.WriteLine("Backend index definition checks passed without database access.");
     }
 

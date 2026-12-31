@@ -20,11 +20,11 @@ The first five collections have C# document models. Shop and Product are adapted
 | --- | --- | --- |
 | `users` | Unique `email` | One account per normalized email. |
 | `shopRequests` | `ownerId`; `status, createdAt` | Owner history and Admin review queue. |
-| `shops` | `ownerId`; unique `shopRequestId`; `isActive, isProfileVisible`; unique partial `pilotSlot` where `pilotSlot` is a string | Ownership, public profiles, duplicate approval prevention, and one pilot slot. |
+| `shops` | `ownerId`; unique `shopRequestId`; `isActive, isProfileVisible` | Ownership, public profiles and duplicate approval prevention. |
 | `products` | `shopId`; `shopId, category`; `shopId, name` | Shop catalogue and common filters. |
 | `assets` | Unique `storageKey`; `uploadedBy`; `shopId` | Opaque file identity, ownership, and shop assets. |
 
-These are index specifications only. API-04 does not connect to Atlas, create collections or indexes, or validate existing data. Later persistence tasks must create and verify indexes with explicit database approval. In this MVP, approval must set `pilotSlot` to `pilot-1` before inserting a shop; the partial index then protects concurrent approvals. Validation of ready, owned shop photos also requires database lookups in the later request flow.
+The explicit `--ensure-backend-indexes` command initializes only unique `users.email`, `assets.storageKey` and `shops.shopRequestId` after preflight. Other supporting indexes remain planned. Initialization requires database approval and never runs on normal startup. Ready, owned shop photos are validated on request submission.
 
 API-10 reads the `users` index list before registration, login, or Admin bootstrap. If the nonpartial unique `email` index is absent, those operations fail closed rather than risking duplicate identities. Normal startup and authentication requests do not create the index. Explicit `--inspect-user-email-index` and `--ensure-user-email-index` commands check existing normalized emails and index definitions before an authorized index change. Admin bootstrap is a separate one-time command, not a startup side effect; it skips an existing Admin and never overwrites one.
 
@@ -34,13 +34,26 @@ API-10 reads the `users` index list before registration, login, or Admin bootstr
 - An Owner uploads validated `ShopPhoto` assets, then submits a `shopRequests` document referencing ready assets owned by that Owner. Status moves from Pending to Approved or Rejected. A rejected request can be revised and resubmitted with the same ID; an approved request cannot.
 - Approval creates the shop once, links the accepted photos and Owner, and records review metadata. A unique `shops.shopRequestId` index prevents duplicate shops for one request. Multi-document approval must be safely retryable.
 
-## One pilot shop
+## Multiple approved shops
 
-Multiple Owners and shop requests are allowed, while only one shop may be approved in this MVP. Add an internal `shops.pilotSlot` string with value `pilot-1` for the approved pilot shop. A **unique partial index on `pilotSlot` for shops with a string `pilotSlot`** reserves that value atomically; other shops without this field remain possible for future multi-shop design. A competing approval must fail as HTTP 409 Conflict. Deactivation does not clear `pilotSlot`.
+One working 3D shop is the minimum deliverable. Multiple independent requests may be approved. Approval uses a transaction, a Pending-state update and the unique `shopRequestId` index. The driver retries transient transaction conflicts. Repeated decisions return 409. Shop profile visibility and text catalogue access do not depend on 3D publication.
 
-Proposed MongoDB index specification for the shop schema owner (documented only; not created): `keys: { pilotSlot: 1 }`, `unique: true`, `partialFilterExpression: { pilotSlot: { $type: "string" } }`. Keep `pilotSlot` absent until a shop claims a slot; never clear it merely because that shop becomes inactive.
+The model no longer writes `pilotSlot`. Legacy documents containing it remain readable and are not rewritten. The old unique partial index is no longer required and is not removed by the initializer.
 
-The approval flow must combine the pilot-slot invariant with the unique `shopRequestId` constraint, request status checks, and idempotent transaction or compensation logic appropriate to the MongoDB deployment. Do not expose `pilotSlot` in public DTOs. **The shop-management teammate needs this field and index contract before implementing shop persistence or related queries.**
+### Coordinated index migration
+
+1. Obtain database-owner approval. Inspect the target database and its actual index definitions and names. Verify the unique nonpartial `shops.shopRequestId` index and check existing data for duplicates.
+2. If needed, run the approved index initializer before enabling approval. Verify the three required unique indexes.
+3. Upgrade all approval writers to the multi-shop version. Confirm new shops omit `pilotSlot` and no old writer remains.
+4. With separate approval, drop only the verified obsolete unique partial `pilotSlot` index by its actual name. Do not drop collections or modify shop documents. Record the change and recheck indexes and approvals.
+
+Until step 4, the legacy partial index can coexist with new documents that omit `pilotSlot`. Do not roll back to an old approval writer without coordinating the schema and index state.
+
+### Isolated concurrency verification
+
+The opt-in `--multi-shop-integration` test requires a dedicated local MongoDB replica set, the database `immersive_india_multi_shop_test`, and the unique request index initialized separately. It uses a single loopback host with `directConnection=true`, creates disposable requests and shops, and deletes only its generated fixture IDs afterward. It never runs during the ordinary test suite. Obtain approval before initializing indexes or running it.
+
+Set `IMMERSIVE_MULTI_SHOP_TEST_URI` to the local replica-set URI without a database name and `IMMERSIVE_MULTI_SHOP_TEST_ALLOW_WRITES` to `immersive_india_multi_shop_test` for the test process. Run `dotnet run --project tests/ImmersiveIndia.Tests/ImmersiveIndia.Tests.csproj -- --multi-shop-integration`. Remove the environment overrides afterward. Check for leftover fixture records if the process is interrupted. The test exercises independent approvals, a same-request race, repeated approval, and legacy document compatibility.
 
 ## Visibility and assets
 
