@@ -2,7 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Box, Compass, Maximize2, Minimize2, PackageCheck, Search, ShoppingBag } from "lucide-react";
+import {
+  Box,
+  Compass,
+  Maximize2,
+  MessageSquare,
+  Mic,
+  Minimize2,
+  PackageCheck,
+  ShoppingBag,
+} from "lucide-react";
 import type {
   HotspotItemResponse,
   SceneHotspotsResponse,
@@ -10,6 +19,7 @@ import type {
 } from "@/lib/api/types";
 import { getShopPhotoProxyUrl } from "@/lib/api/shops";
 import { useShopkeeperStore } from "@/lib/store/useShopkeeperStore";
+import { ShopkeeperChatPanel, type InteractionMode } from "./ShopkeeperChatPanel";
 
 const Customer3dShopCanvas = dynamic(() => import("./Customer3dShopCanvas"), {
   ssr: false,
@@ -30,7 +40,7 @@ export function Customer3dShop({
   const [scene, setScene] = useState<ShopSceneResponse | null>(null);
   const [hotspots, setHotspots] = useState<HotspotItemResponse[]>([]);
   const [loading, setLoading] = useState(true);
-  const [query, setQuery] = useState("");
+  const [interactionMode, setInteractionMode] = useState<InteractionMode>("chat");
   const [showNavMesh, setShowNavMesh] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -70,7 +80,6 @@ export function Customer3dShop({
   const errorMessage = useShopkeeperStore((s) => s.errorMessage);
   const counterItems = useShopkeeperStore((s) => s.counterItems);
   const initializeScene = useShopkeeperStore((s) => s.initializeScene);
-  const requestProductByName = useShopkeeperStore((s) => s.requestProductByName);
   const reset = useShopkeeperStore((s) => s.reset);
 
   useEffect(() => {
@@ -106,11 +115,6 @@ export function Customer3dShop({
       cancelled = true;
     };
   }, [shopId, initializeScene, reset]);
-
-  function handleFetchProduct(e: React.FormEvent) {
-    e.preventDefault();
-    requestProductByName(query, hotspots);
-  }
 
   if (loading) {
     return (
@@ -187,85 +191,79 @@ export function Customer3dShop({
             </div>
 
             {isFullscreen && (
-              <div className="absolute top-3 right-3 flex items-center gap-2">
-                <form onSubmit={handleFetchProduct} className="flex items-center gap-1.5 rounded-full bg-cream/95 p-1 shadow-md">
-                  <input
-                    type="text"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Fetch product (e.g. Salt)"
-                    className="w-44 bg-transparent px-3 py-1 text-xs text-charcoal focus:outline-none"
-                  />
+              <>
+                <div className="absolute top-3 right-3 flex items-center gap-2">
+                  <div className="flex items-center rounded-full bg-cream/95 p-1 shadow-md">
+                    <button
+                      type="button"
+                      onClick={() => setInteractionMode("chat")}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] font-semibold uppercase transition-colors ${
+                        interactionMode === "chat"
+                          ? "bg-forest text-cream"
+                          : "text-charcoal hover:text-forest"
+                      }`}
+                    >
+                      <MessageSquare className="h-3 w-3" /> Chat
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInteractionMode("talk")}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] font-semibold uppercase transition-colors ${
+                        interactionMode === "talk"
+                          ? "bg-forest text-cream"
+                          : "text-charcoal hover:text-forest"
+                      }`}
+                    >
+                      <Mic className="h-3 w-3" /> Talk
+                    </button>
+                  </div>
                   <button
-                    type="submit"
-                    disabled={phase !== "idle"}
-                    className="rounded-full bg-forest px-3.5 py-1.5 font-mono text-[10px] font-semibold text-cream uppercase disabled:opacity-50"
+                    type="button"
+                    onClick={toggleFullscreen}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-charcoal/85 px-3.5 py-2 font-mono text-[10px] text-cream uppercase hover:bg-charcoal"
                   >
-                    {phase === "idle" ? "Fetch" : "Busy"}
+                    <Minimize2 className="h-3.5 w-3.5" /> Exit
                   </button>
-                </form>
-                <button
-                  type="button"
-                  onClick={toggleFullscreen}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-charcoal/85 px-3.5 py-2 font-mono text-[10px] text-cream uppercase hover:bg-charcoal"
-                >
-                  <Minimize2 className="h-3.5 w-3.5" /> Exit
-                </button>
-              </div>
+                </div>
+
+                <div className="absolute right-4 bottom-4 z-20">
+                  <ShopkeeperChatPanel
+                    shopName={shopName}
+                    hotspots={hotspots}
+                    mode={interactionMode}
+                    onModeChange={setInteractionMode}
+                    compact
+                  />
+                </div>
+              </>
             )}
           </div>
         </div>
 
-        {/* Temporary Testing Interface for Shopkeeper Navigation */}
-        <div className="space-y-5 lg:col-span-4">
-          <div className="border border-charcoal/12 bg-beige/45 p-5">
-            <p className="font-mono text-[11px] tracking-[0.14em] text-olive uppercase">
-              Shopkeeper Navigation Test
-            </p>
-            <h3 className="mt-1 text-lg font-semibold text-charcoal">
-              Ask Shopkeeper to Fetch
-            </h3>
-            <p className="mt-1 text-xs text-stone">
-              Enter a product placed on a 3D shelf (e.g., <code className="font-mono text-charcoal">Salt</code>) and watch the shopkeeper navigate around obstacles, pick it up, and place it on the counter.
-            </p>
+        {/* Right Column: Bilingual Shopkeeper Chat & Voice + Status + Counter Items */}
+        <div className="space-y-4 lg:col-span-4">
+          <ShopkeeperChatPanel
+            shopName={shopName}
+            hotspots={hotspots}
+            mode={interactionMode}
+            onModeChange={setInteractionMode}
+          />
 
-            <form onSubmit={handleFetchProduct} className="mt-4 space-y-3">
-              <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Enter product name (e.g., Salt)"
-                  className="w-full border border-charcoal/15 bg-cream py-2.5 pr-3 pl-9 text-sm text-charcoal focus:border-forest focus:outline-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={phase !== "idle"}
-                className="w-full rounded-full bg-forest px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-cream uppercase transition-colors hover:bg-forest-dark disabled:opacity-50"
-              >
-                {phase === "idle" ? "Fetch Product" : "Shopkeeper Busy..."}
-              </button>
-            </form>
-
-            {/* Status Indicator */}
-            <div
-              className={`mt-4 border p-3.5 text-xs ${
-                errorMessage
-                  ? "border-red-800/25 bg-red-950/5 text-red-900"
-                  : "border-forest/25 bg-forest/10 text-forest"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.12em] uppercase">
-                <span>Status</span>
-                <span className="rounded-full bg-cream/80 px-2 py-0.5 text-charcoal">
-                  {phase.replace(/_/g, " ")}
-                </span>
-              </div>
-              <p className="mt-1.5 font-medium">{statusMessage}</p>
+          {/* Status Indicator */}
+          <div
+            className={`border p-3.5 text-xs ${
+              errorMessage
+                ? "border-red-800/25 bg-red-950/5 text-red-900"
+                : "border-forest/25 bg-forest/10 text-forest"
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.12em] uppercase">
+              <span>Shopkeeper Status</span>
+              <span className="rounded-full bg-cream/80 px-2 py-0.5 text-charcoal">
+                {phase.replace(/_/g, " ")}
+              </span>
             </div>
+            <p className="mt-1.5 font-medium">{statusMessage}</p>
           </div>
 
           {/* Placed Counter Items */}
