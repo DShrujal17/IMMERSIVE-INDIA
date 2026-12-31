@@ -42,6 +42,28 @@ public sealed class Product : IValidatableObject
     [BsonElement("isAvailable")]
     public bool IsAvailable { get; set; } = true;
 
+    [BsonElement("availableQuantity")]
+    public int AvailableQuantity { get; set; }
+
+    [BsonElement("discountPercent")]
+    [BsonRepresentation(BsonType.Decimal128)]
+    public decimal DiscountPercent { get; set; }
+
+    [BsonElement("offerLabel")]
+    public string? OfferLabel { get; set; }
+
+    [BsonElement("frontImageAssetId")]
+    public ObjectId? FrontImageAssetId { get; set; }
+
+    [BsonElement("backImageAssetId")]
+    public ObjectId? BackImageAssetId { get; set; }
+
+    [BsonElement("sideImageAssetId")]
+    public ObjectId? SideImageAssetId { get; set; }
+
+    [BsonElement("modelAssetId")]
+    public ObjectId? ModelAssetId { get; set; }
+
     [BsonElement("createdAt")]
     public DateTime CreatedAt { get; set; }
 

@@ -1,0 +1,978 @@
+{
+  "users": [
+    {
+      "id": "user-admin",
+      "name": "Platform Admin",
+      "email": "admin@immersiveindia.local",
+      "role": "admin",
+      "passwordHash": "8dc2270d7518a1b37c9e3f61591b208c:ec9e2f58ead50c9fe817efecf99bd8f733d6cf4131bc4329c761816c0acfc120537e0c5cfefcc384080baa8c8f86fa900f487f0955c22fee07031372cbb8911d",
+      "createdAt": "2026-12-29T09:33:16.779Z"
+    },
+    {
+      "id": "user-ganesh-owner",
+      "name": "Rajesh Patel",
+      "email": "ganesh@immersiveindia.local",
+      "role": "owner",
+      "passwordHash": "d0b51956ef83dfb90292800c900f88be:0151cbd16e8eff7f26639bf379852258a1d5aa48bc81a24afbd9306ccf445156067c43a88e2307c83ba3dd64215e13ced2e0e9f9a982a3428c5b5475c186b2ac",
+      "createdAt": "2026-12-29T09:33:16.779Z"
+    },
+    {
+      "id": "user-f14740bf75",
+      "name": "Shrujal Doshi",
+      "email": "shrujal@gmail.com",
+      "role": "owner",
+      "passwordHash": "3afb72000b209d686557a70bf4dcd716:2e6339e7abadba68f77111f9669798bf647187c8f8e827543b77d9776ac9beff1f1cdc9f8b4ee7d54a282dc4249518c8eb326f34992c580bd18373ef88f50694",
+      "createdAt": "2026-12-29T09:35:29.852Z"
+    },
+    {
+      "id": "user-19ca7cc811",
+      "name": "Diya Patel",
+      "email": "diya@gmail.com",
+      "role": "owner",
+      "passwordHash": "747a890d48569206d5e7930eea87a8d5:03ae685e52f74843747054117e026704d70f1fc67df15c77434cb6814f6370ab4791ab633de71d10af86a43e3f6ba30ecb32b0d4d7b7b87e18bdfd9a2e794c16",
+      "createdAt": "2026-12-29T09:58:15.851Z"
+    }
+  ],
+  "shops": [
+    {
+      "id": "shop-shree-ganesh",
+      "ownerId": "user-ganesh-owner",
+      "name": "Shree Ganesh Kirana Store",
+      "category": "Grocery / Kirana",
+      "description": "Neighborhood Indian grocery store stocked with daily essentials, biscuits, snacks, cooking oil, grains, personal care, and chilled beverages.",
+      "address": "Main Market Road, Ahmedabad, Gujarat",
+      "contact": "+91 98765 43210",
+      "hours": "8:00 AM – 10:00 PM",
+      "status": "Published",
+      "rejectionReason": "",
+      "glbUrl": "/output/shree_ganesh_kirana_store.glb",
+      "counterTopY": 0.96,
+      "photos": [
+        "/photos/Shree%20Ganesh%20Kirana%20Storefront.png",
+        "/photos/Brightly%20Stocked%20Kirana%20Store%20Interior.png",
+        "/photos/Aisle%20of%20Everyday%20Essentials.png",
+        "/photos/Organised%20Grocery%20Aisle%20and%20Checkout.png",
+        "/photos/Organised%20Indian%20Grocery%20Store%20Aisle.png",
+        "/photos/Welcoming%20Indian%20Grocery%20Store%20Checkout.png",
+        "/photos/Indian%20Grocery%20Shop%20Layout%20Infographic.png"
+      ],
+      "products": [
+        {
+          "id": "parle_g_small",
+          "name": "Parle-G Biscuits",
+          "variant": "Small Pack (80g)",
+          "sizeGroup": "small",
+          "brand": "Parle",
+          "category": "biscuits",
+          "unit": "packet",
+          "price": 10,
+          "stock": 5,
+          "aisle": "right",
+          "color": "#f4c430",
+          "accent": "#b52025",
+          "label": "Parle-G",
+          "size": [
+            0.16,
+            0.11,
+            0.08
+          ],
+          "shelfPos": [
+            2.36,
+            1.12,
+            0.55
+          ],
+          "standPos": [
+            1.86,
+            0,
+            0.55
+          ],
+          "shelfYaw": 1.5707963267948966,
+          "lowShelf": false,
+          "aliases": [
+            "parle g",
+            "parle-g",
+            "parleg",
+            "glucose biscuit",
+            "parle biscuit"
+          ]
+        },
+        {
+          "id": "parle_g_big",
+          "name": "Parle-G Biscuits",
+          "variant": "Big Family Pack (800g)",
+          "sizeGroup": "big",
+          "brand": "Parle",
+          "category": "biscuits",
+          "unit": "packet",
+          "price": 85,
+          "stock": 3,
+          "aisle": "right",
+          "color": "#f2b824",
+          "accent": "#9e1c20",
+          "label": "Parle-G\nBIG",
+          "size": [
+            0.24,
+            0.14,
+            0.11
+          ],
+          "shelfPos": [
+            2.36,
+            1.13,
+            0.12
+          ],
+          "standPos": [
+            1.86,
+            0,
+            0.12
+          ],
+          "shelfYaw": 1.5707963267948966,
+          "lowShelf": false,
+          "aliases": [
+            "parle g",
+            "parle-g",
+            "parleg",
+            "glucose biscuit",
+            "parle biscuit"
+          ]
+        },
+        {
+          "id": "kurkure",
+          "name": "Kurkure Masala Munch",
+          "variant": "Standard Pack (90g)",
+          "sizeGroup": "standard",
+          "brand": "Kurkure",
+          "category": "snacks",
+          "unit": "packet",
+          "price": 20,
+          "stock": 4,
+          "aisle": "right",
+          "color": "#e65b17",
+          "accent": "#f7c92e",
+          "label": "Kurkure",
+          "size": [
+            0.18,
+            0.25,
+            0.07
+          ],
+          "shelfPos": [
+            2.36,
+            1.54,
+            -0.55
+          ],
+          "standPos": [
+            1.86,
+            0,
+            -0.55
+          ],
+          "shelfYaw": 1.5707963267948966,
+          "lowShelf": false,
+          "aliases": [
+            "kurkure",
+            "masala munch",
+            "chips",
+            "namkeen"
+          ]
+        },
+        {
+          "id": "basmati_rice",
+          "name": "Basmati Rice",
+          "variant": "1 kg Bag",
+          "sizeGroup": "standard",
+          "brand": "India Gate",
+          "category": "grains",
+          "unit": "bag",
+          "price": 120,
+          "stock": 2,
+          "aisle": "right",
+          "color": "#f0e8d6",
+          "accent": "#2d6a3e",
+          "label": "Basmati\nRice 1kg",
+          "size": [
+            0.24,
+            0.3,
+            0.12
+          ],
+          "shelfPos": [
+            2.34,
+            0.72,
+            -1.65
+          ],
+          "standPos": [
+            1.84,
+            0,
+            -1.65
+          ],
+          "shelfYaw": 1.5707963267948966,
+          "lowShelf": true,
+          "aliases": [
+            "rice",
+            "basmati",
+            "chawal",
+            "basmati rice"
+          ]
+        },
+        {
+          "id": "dove_shampoo",
+          "name": "Dove Shampoo",
+          "variant": "Daily Shine (340ml)",
+          "sizeGroup": "standard",
+          "brand": "Dove",
+          "category": "shampoo",
+          "unit": "bottle",
+          "price": 245,
+          "stock": 3,
+          "aisle": "left",
+          "color": "#f6f6f8",
+          "accent": "#1f5a96",
+          "label": "Dove\nShampoo",
+          "size": [
+            0.09,
+            0.24,
+            0.07
+          ],
+          "shelfPos": [
+            -2.36,
+            1.54,
+            0.85
+          ],
+          "standPos": [
+            -1.88,
+            0,
+            0.85
+          ],
+          "shelfYaw": -1.5707963267948966,
+          "lowShelf": false,
+          "aliases": [
+            "dove",
+            "dove shampoo",
+            "shampoo"
+          ]
+        },
+        {
+          "id": "pantene_shampoo",
+          "name": "Pantene Shampoo",
+          "variant": "Hair Fall Control (340ml)",
+          "sizeGroup": "standard",
+          "brand": "Pantene",
+          "category": "shampoo",
+          "unit": "bottle",
+          "price": 255,
+          "stock": 2,
+          "aisle": "left",
+          "color": "#f4efe4",
+          "accent": "#c9972b",
+          "label": "Pantene\nShampoo",
+          "size": [
+            0.09,
+            0.24,
+            0.07
+          ],
+          "shelfPos": [
+            -2.36,
+            1.54,
+            0.35
+          ],
+          "standPos": [
+            -1.88,
+            0,
+            0.35
+          ],
+          "shelfYaw": -1.5707963267948966,
+          "lowShelf": false,
+          "aliases": [
+            "pantene",
+            "pantene shampoo",
+            "shampoo"
+          ]
+        },
+        {
+          "id": "colgate",
+          "name": "Colgate Toothpaste",
+          "variant": "Strong Teeth (200g)",
+          "sizeGroup": "standard",
+          "brand": "Colgate",
+          "category": "personal care",
+          "unit": "box",
+          "price": 115,
+          "stock": 4,
+          "aisle": "left",
+          "color": "#d62222",
+          "accent": "#ffffff",
+          "label": "Colgate",
+          "size": [
+            0.22,
+            0.08,
+            0.06
+          ],
+          "shelfPos": [
+            -2.36,
+            1.12,
+            -0.3
+          ],
+          "standPos": [
+            -1.88,
+            0,
+            -0.3
+          ],
+          "shelfYaw": -1.5707963267948966,
+          "lowShelf": false,
+          "aliases": [
+            "colgate",
+            "toothpaste",
+            "paste"
+          ]
+        },
+        {
+          "id": "dettol_soap",
+          "name": "Dettol Soap",
+          "variant": "Original (125g)",
+          "sizeGroup": "standard",
+          "brand": "Dettol",
+          "category": "soap",
+          "unit": "bar",
+          "price": 45,
+          "stock": 5,
+          "aisle": "left",
+          "color": "#1b8a44",
+          "accent": "#ffffff",
+          "label": "Dettol",
+          "size": [
+            0.12,
+            0.08,
+            0.05
+          ],
+          "shelfPos": [
+            -2.36,
+            1.12,
+            -0.95
+          ],
+          "standPos": [
+            -1.88,
+            0,
+            -0.95
+          ],
+          "shelfYaw": -1.5707963267948966,
+          "lowShelf": false,
+          "aliases": [
+            "dettol",
+            "dettol soap",
+            "soap",
+            "sabun"
+          ]
+        },
+        {
+          "id": "surf_excel",
+          "name": "Surf Excel Detergent",
+          "variant": "Easy Wash (1 kg)",
+          "sizeGroup": "standard",
+          "brand": "Surf Excel",
+          "category": "cleaning",
+          "unit": "packet",
+          "price": 145,
+          "stock": 3,
+          "aisle": "left",
+          "color": "#1e4fa3",
+          "accent": "#f7b500",
+          "label": "Surf\nExcel",
+          "size": [
+            0.22,
+            0.28,
+            0.1
+          ],
+          "shelfPos": [
+            -2.34,
+            0.72,
+            -1.65
+          ],
+          "standPos": [
+            -1.86,
+            0,
+            -1.65
+          ],
+          "shelfYaw": -1.5707963267948966,
+          "lowShelf": true,
+          "aliases": [
+            "surf excel",
+            "surf",
+            "detergent",
+            "washing powder"
+          ]
+        },
+        {
+          "id": "kelloggs",
+          "name": "Kellogg's Corn Flakes",
+          "variant": "Original (475g)",
+          "sizeGroup": "standard",
+          "brand": "Kellogg's",
+          "category": "cereals",
+          "unit": "box",
+          "price": 195,
+          "stock": 2,
+          "aisle": "center",
+          "texture": "/output/textures/box_kelloggs.jpg",
+          "color": "#e6192e",
+          "accent": "#ffffff",
+          "label": "Kellogg's",
+          "size": [
+            0.22,
+            0.3,
+            0.09
+          ],
+          "shelfPos": [
+            -0.95,
+            1.28,
+            -4.34
+          ],
+          "standPos": [
+            -0.9,
+            0,
+            -3.68
+          ],
+          "shelfYaw": 3.141592653589793,
+          "lowShelf": false,
+          "aliases": [
+            "kelloggs",
+            "kellogg's",
+            "corn flakes",
+            "cornflakes",
+            "cereal"
+          ]
+        },
+        {
+          "id": "muesli",
+          "name": "Nestlé Muesli",
+          "variant": "Fruit & Nut (400g)",
+          "sizeGroup": "standard",
+          "brand": "Nestlé",
+          "category": "cereals",
+          "unit": "box",
+          "price": 295,
+          "stock": 2,
+          "aisle": "center",
+          "texture": "/output/textures/box_muesli.jpg",
+          "color": "#3f7d32",
+          "accent": "#f4d03f",
+          "label": "Nestlé\nMuesli",
+          "size": [
+            0.21,
+            0.29,
+            0.09
+          ],
+          "shelfPos": [
+            -0.56,
+            1.27,
+            -4.34
+          ],
+          "standPos": [
+            -0.54,
+            0,
+            -3.68
+          ],
+          "shelfYaw": 3.141592653589793,
+          "lowShelf": false,
+          "aliases": [
+            "muesli",
+            "nestle muesli",
+            "nestlé muesli",
+            "cereal"
+          ]
+        },
+        {
+          "id": "maggi",
+          "name": "Maggi 2-Minute Noodles",
+          "variant": "Masala (4-Pack)",
+          "sizeGroup": "standard",
+          "brand": "Maggi",
+          "category": "noodles",
+          "unit": "packet",
+          "price": 56,
+          "stock": 4,
+          "aisle": "center",
+          "color": "#f7c600",
+          "accent": "#d62027",
+          "label": "Maggi\nMasala",
+          "size": [
+            0.2,
+            0.22,
+            0.09
+          ],
+          "shelfPos": [
+            0.35,
+            1.24,
+            -4.34
+          ],
+          "standPos": [
+            0.35,
+            0,
+            -3.68
+          ],
+          "shelfYaw": 3.141592653589793,
+          "lowShelf": false,
+          "aliases": [
+            "maggi",
+            "maggie",
+            "noodles",
+            "maggi noodles",
+            "instant noodles"
+          ]
+        },
+        {
+          "id": "tata_tea",
+          "name": "Tata Tea Premium",
+          "variant": "500g Box",
+          "sizeGroup": "standard",
+          "brand": "Tata",
+          "category": "tea",
+          "unit": "box",
+          "price": 260,
+          "stock": 3,
+          "aisle": "center",
+          "texture": "/output/textures/box_tata_tea.jpg",
+          "color": "#15633a",
+          "accent": "#f2c94c",
+          "label": "Tata Tea",
+          "size": [
+            0.22,
+            0.24,
+            0.11
+          ],
+          "shelfPos": [
+            1.56,
+            1.26,
+            -4.34
+          ],
+          "standPos": [
+            1.54,
+            0,
+            -3.68
+          ],
+          "shelfYaw": 3.141592653589793,
+          "lowShelf": false,
+          "aliases": [
+            "tata tea",
+            "tea",
+            "chai",
+            "tea powder"
+          ]
+        },
+        {
+          "id": "red_label",
+          "name": "Red Label Tea",
+          "variant": "500g Box",
+          "sizeGroup": "standard",
+          "brand": "Brooke Bond",
+          "category": "tea",
+          "unit": "box",
+          "price": 270,
+          "stock": 2,
+          "aisle": "center",
+          "texture": "/output/textures/box_red_label.jpg",
+          "color": "#b71c1c",
+          "accent": "#ffe082",
+          "label": "Red Label",
+          "size": [
+            0.22,
+            0.24,
+            0.11
+          ],
+          "shelfPos": [
+            1.9,
+            1.26,
+            -4.34
+          ],
+          "standPos": [
+            1.86,
+            0,
+            -3.68
+          ],
+          "shelfYaw": 3.141592653589793,
+          "lowShelf": false,
+          "aliases": [
+            "red label",
+            "red label tea",
+            "tea",
+            "chai"
+          ]
+        },
+        {
+          "id": "fortune_oil",
+          "name": "Fortune Cooking Oil",
+          "variant": "Sunlite Sunflower (1L)",
+          "sizeGroup": "standard",
+          "brand": "Fortune",
+          "category": "oil",
+          "unit": "bottle",
+          "price": 165,
+          "stock": 3,
+          "aisle": "center",
+          "color": "#e6b422",
+          "accent": "#c62828",
+          "label": "Fortune\nOil 1L",
+          "size": [
+            0.12,
+            0.28,
+            0.1
+          ],
+          "shelfPos": [
+            2.25,
+            1.28,
+            -4.34
+          ],
+          "standPos": [
+            2.15,
+            0,
+            -3.68
+          ],
+          "shelfYaw": 3.141592653589793,
+          "lowShelf": false,
+          "aliases": [
+            "fortune",
+            "fortune oil",
+            "oil",
+            "cooking oil",
+            "sunflower oil",
+            "tel"
+          ]
+        },
+        {
+          "id": "tata_salt",
+          "name": "Tata Salt",
+          "variant": "Iodised (1 kg)",
+          "sizeGroup": "standard",
+          "brand": "Tata",
+          "category": "staples",
+          "unit": "packet",
+          "price": 28,
+          "stock": 4,
+          "aisle": "center",
+          "color": "#f26c22",
+          "accent": "#ffffff",
+          "label": "Tata\nSalt 1kg",
+          "size": [
+            0.18,
+            0.24,
+            0.08
+          ],
+          "shelfPos": [
+            2.56,
+            1.22,
+            -4.34
+          ],
+          "standPos": [
+            2.32,
+            0,
+            -3.68
+          ],
+          "shelfYaw": 3.141592653589793,
+          "lowShelf": false,
+          "aliases": [
+            "tata salt",
+            "salt",
+            "namak"
+          ]
+        },
+        {
+          "id": "aashirvaad_atta_5kg",
+          "name": "Aashirvaad Atta",
+          "variant": "5 kg Bag",
+          "sizeGroup": "small",
+          "brand": "Aashirvaad",
+          "category": "atta",
+          "unit": "bag",
+          "price": 245,
+          "stock": 3,
+          "aisle": "center",
+          "color": "#c42b23",
+          "accent": "#f4d06f",
+          "label": "Aashirvaad\n5 kg",
+          "size": [
+            0.24,
+            0.3,
+            0.12
+          ],
+          "shelfPos": [
+            1.72,
+            0.72,
+            -4.34
+          ],
+          "standPos": [
+            1.68,
+            0,
+            -3.68
+          ],
+          "shelfYaw": 3.141592653589793,
+          "lowShelf": true,
+          "aliases": [
+            "aashirvaad",
+            "aashirvaad atta",
+            "atta",
+            "wheat flour",
+            "flour"
+          ]
+        },
+        {
+          "id": "aashirvaad_atta_10kg",
+          "name": "Aashirvaad Atta",
+          "variant": "10 kg Family Bag",
+          "sizeGroup": "big",
+          "brand": "Aashirvaad",
+          "category": "atta",
+          "unit": "bag",
+          "price": 465,
+          "stock": 2,
+          "aisle": "center",
+          "color": "#9e1c17",
+          "accent": "#f2c94c",
+          "label": "Aashirvaad\n10 kg",
+          "size": [
+            0.26,
+            0.34,
+            0.13
+          ],
+          "shelfPos": [
+            2.1,
+            0.74,
+            -4.34
+          ],
+          "standPos": [
+            2.04,
+            0,
+            -3.68
+          ],
+          "shelfYaw": 3.141592653589793,
+          "lowShelf": true,
+          "aliases": [
+            "aashirvaad",
+            "aashirvaad atta",
+            "atta",
+            "wheat flour",
+            "flour"
+          ]
+        },
+        {
+          "id": "coca_cola",
+          "name": "Coca-Cola",
+          "variant": "Chilled Bottle (750ml)",
+          "sizeGroup": "standard",
+          "brand": "Coca-Cola",
+          "category": "cold drinks",
+          "unit": "bottle",
+          "price": 45,
+          "stock": 3,
+          "aisle": "cooler",
+          "color": "#c8102e",
+          "accent": "#ffffff",
+          "label": "Coca-Cola",
+          "size": [
+            0.09,
+            0.25,
+            0.09
+          ],
+          "shelfPos": [
+            -2.08,
+            1.18,
+            -4.08
+          ],
+          "standPos": [
+            -2.02,
+            0,
+            -3.48
+          ],
+          "shelfYaw": 3.141592653589793,
+          "lowShelf": false,
+          "aliases": [
+            "coca cola",
+            "coca-cola",
+            "coke",
+            "cold drink",
+            "cold drinks",
+            "soda",
+            "soft drink"
+          ]
+        },
+        {
+          "id": "sprite",
+          "name": "Sprite",
+          "variant": "Chilled Bottle (750ml)",
+          "sizeGroup": "standard",
+          "brand": "Sprite",
+          "category": "cold drinks",
+          "unit": "bottle",
+          "price": 45,
+          "stock": 3,
+          "aisle": "cooler",
+          "color": "#008b47",
+          "accent": "#ffe600",
+          "label": "Sprite",
+          "size": [
+            0.09,
+            0.25,
+            0.09
+          ],
+          "shelfPos": [
+            -2.42,
+            1.18,
+            -4.08
+          ],
+          "standPos": [
+            -2.22,
+            0,
+            -3.48
+          ],
+          "shelfYaw": 3.141592653589793,
+          "lowShelf": false,
+          "aliases": [
+            "sprite",
+            "cold drink",
+            "cold drinks",
+            "lemon soda",
+            "soft drink"
+          ]
+        }
+      ],
+      "generationLogs": [
+        "Seeded from existing Blender/Photo reconstruction pipeline (output/shree_ganesh_kirana_store.glb)."
+      ],
+      "createdAt": "2026-12-29T09:33:16.779Z",
+      "updatedAt": "2026-12-29T09:33:16.779Z"
+    },
+    {
+      "id": "shop-c5f013a767",
+      "ownerId": "user-f14740bf75",
+      "name": "Doshi Kiran store",
+      "category": "Grocery / Kirana",
+      "description": "All things are avalable to me",
+      "address": "A6,Behind Lilavati hospital,Godhra road,Lunawada,Mahisagar",
+      "contact": "9327175464",
+      "hours": "9:00 AM – 9:00 PM",
+      "status": "Model Ready",
+      "rejectionReason": "",
+      "glbUrl": "/output/shops/shop-c5f013a767/model.glb?v=1798537296748",
+      "counterTopY": 0.96,
+      "photos": [
+        "/uploads/shops/shop-c5f013a767/photo_1798536998408_0.png",
+        "/uploads/shops/shop-c5f013a767/photo_1798536998418_1.png",
+        "/uploads/shops/shop-c5f013a767/photo_1798536998428_2.png",
+        "/uploads/shops/shop-c5f013a767/photo_1798536998436_3.png",
+        "/uploads/shops/shop-c5f013a767/photo_1798536998446_4.png",
+        "/uploads/shops/shop-c5f013a767/photo_1798536998454_5.png",
+        "/uploads/shops/shop-c5f013a767/photo_1798536998464_6.png",
+        "/uploads/shops/shop-c5f013a767/photo_1798536998472_7.png"
+      ],
+      "products": [],
+      "generationLogs": [
+        "[2026-12-29T09:37:24.993Z] Starting 3D reconstruction from 8 uploaded photo(s)...",
+        "[2026-12-29T09:37:26.893Z] [RECONSTRUCT shop-c5f013a767] Loaded 8 uploaded shop photo(s).\r\n[RECONSTRUCT shop-c5f013a767] SUCCESS: C:\\Users\\ct\\Documents\\Example\\output\\shops\\shop-c5f013a767\\model.glb (1,188,976 bytes, 2,416 tris, 10 textures) in 0.68s",
+        "[2026-12-29T09:39:47.637Z] Starting 3D reconstruction from 8 uploaded photo(s)...",
+        "[2026-12-29T09:39:48.368Z] [RECONSTRUCT shop-c5f013a767] Loaded 8 uploaded shop photo(s).\r\n[RECONSTRUCT shop-c5f013a767] SUCCESS: C:\\Users\\ct\\Documents\\Example\\output\\shops\\shop-c5f013a767\\model.glb (1,188,976 bytes, 2,416 tris, 10 textures) in 0.44s",
+        "[2026-12-29T09:41:35.927Z] Starting 3D reconstruction from 8 uploaded photo(s)...",
+        "[2026-12-29T09:41:36.748Z] [RECONSTRUCT shop-c5f013a767] Loaded 8 uploaded shop photo(s).\r\n[RECONSTRUCT shop-c5f013a767] SUCCESS: C:\\Users\\ct\\Documents\\Example\\output\\shops\\shop-c5f013a767\\model.glb (1,188,976 bytes, 2,416 tris, 10 textures) in 0.52s"
+      ],
+      "createdAt": "2026-12-29T09:36:37.953Z",
+      "updatedAt": "2026-12-29T09:41:36.748Z"
+    },
+    {
+      "id": "shop-3dcfdea55a",
+      "ownerId": "user-19ca7cc811",
+      "name": "Diya Kirana store",
+      "category": "Grocery / Kirana",
+      "description": "",
+      "address": "A6,Behind Lilavati hospital,Godhra road,Lunawada,Mahisagar",
+      "contact": "1234567890",
+      "hours": "9:00 AM – 9:00 PM",
+      "status": "Model Ready",
+      "rejectionReason": "",
+      "glbUrl": "/output/shops/shop-3dcfdea55a/model.glb?v=1798538345566",
+      "counterTopY": 0.96,
+      "photos": [
+        "/uploads/shops/shop-3dcfdea55a/photo_1798538323710_0.png",
+        "/uploads/shops/shop-3dcfdea55a/photo_1798538323721_1.png",
+        "/uploads/shops/shop-3dcfdea55a/photo_1798538323733_2.png",
+        "/uploads/shops/shop-3dcfdea55a/photo_1798538323743_3.png",
+        "/uploads/shops/shop-3dcfdea55a/photo_1798538323755_4.png",
+        "/uploads/shops/shop-3dcfdea55a/photo_1798538323764_5.png",
+        "/uploads/shops/shop-3dcfdea55a/photo_1798538323773_6.png",
+        "/uploads/shops/shop-3dcfdea55a/photo_1798538323783_7.png"
+      ],
+      "products": [],
+      "generationLogs": [
+        "[2026-12-29T09:59:04.014Z] [job-1798538344014] Starting 3D reconstruction from 8 uploaded photo(s)...",
+        "[2026-12-29T09:59:05.566Z] [job-1798538344014] COMPLETED (1663020 bytes)\n[RECONSTRUCT v3 shop-3dcfdea55a] SUCCESS: C:\\Users\\ct\\Documents\\Example\\output\\shops\\shop-3dcfdea55a\\model.glb (1,663,020 bytes, 2,078 tris, 18 textures, cooler_photo=True) in 1.2s"
+      ],
+      "createdAt": "2026-12-29T09:58:43.279Z",
+      "updatedAt": "2026-12-29T09:59:05.566Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-0e91318bcb",
+      "userId": "user-19ca7cc811",
+      "message": "3D model is ready for 'Diya Kirana store'! Awaiting admin preview and publication.",
+      "read": false,
+      "createdAt": "2026-12-29T09:59:05.566Z"
+    },
+    {
+      "id": "notif-f83fb0ea29",
+      "userId": "user-19ca7cc811",
+      "message": "Your shop 'Diya Kirana store' was APPROVED by Admin! 3D model generation can now begin.",
+      "read": false,
+      "createdAt": "2026-12-29T09:59:01.947Z"
+    },
+    {
+      "id": "notif-5366d18331",
+      "userId": "user-19ca7cc811",
+      "message": "Shop 'Diya Kirana store' submitted for admin review.",
+      "read": false,
+      "createdAt": "2026-12-29T09:58:48.195Z"
+    },
+    {
+      "id": "notif-a53e98c379",
+      "userId": "user-f14740bf75",
+      "message": "3D model is ready for 'Doshi Kiran store'! Awaiting admin preview and publication.",
+      "read": false,
+      "createdAt": "2026-12-29T09:41:36.748Z"
+    },
+    {
+      "id": "notif-331c54f9f3",
+      "userId": "user-f14740bf75",
+      "message": "3D model is ready for 'Doshi Kiran store'! Awaiting admin preview and publication.",
+      "read": false,
+      "createdAt": "2026-12-29T09:39:48.369Z"
+    },
+    {
+      "id": "notif-6e4959ff6f",
+      "userId": "user-f14740bf75",
+      "message": "3D model is ready for 'Doshi Kiran store'! Awaiting admin preview and publication.",
+      "read": false,
+      "createdAt": "2026-12-29T09:37:26.894Z"
+    },
+    {
+      "id": "notif-f14a5b4ae1",
+      "userId": "user-f14740bf75",
+      "message": "Your shop 'Doshi Kiran store' was APPROVED by Admin! 3D model generation can now begin.",
+      "read": false,
+      "createdAt": "2026-12-29T09:37:22.304Z"
+    },
+    {
+      "id": "notif-8e0cf8f83c",
+      "userId": "user-f14740bf75",
+      "message": "Shop 'Doshi Kiran store' submitted for admin review.",
+      "read": false,
+      "createdAt": "2026-12-29T09:36:42.325Z"
+    },
+    {
+      "id": "notif-c6e4bfed11",
+      "userId": "user-ganesh-owner",
+      "message": "Your virtual shop 'Shree Ganesh Kirana Store' is Published and live for customers!",
+      "read": false,
+      "createdAt": "2026-12-29T09:33:16.779Z"
+    }
+  ],
+  "sessions": {
+    "cc4807b93cb45ba0b4bf9db9ef3d0ceea08a63cf7c7fb6b5": "user-admin",
+    "bf450073352d3f20fa5bcfaec103ad9688c452ea2b537cf0": "user-ganesh-owner",
+    "bfd44ffaf1b7239f192cb0582e6c99a2112c195700c4c58f": "user-f14740bf75",
+    "2215da1e0729ad5d41b3e833ff03b2b9913431b9214210fb": "user-19ca7cc811",
+    "768e986b00d60dcff176eb0c361ec2f95014c402aef15943": "user-admin"
+  }
+}

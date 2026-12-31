@@ -1,6 +1,7 @@
 # Local source references must never be committed.
 /LocalReferences/
 /TeammateReference/
+/.agent/
 
 # Credentials and machine-specific configuration.
 .env

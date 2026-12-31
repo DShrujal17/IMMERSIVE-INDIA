@@ -6,6 +6,7 @@
     <UserSecretsId>350313e8-9d5a-4ed0-bc35-18df8454e003</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" Version="4.1.100.3" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="MongoDB.Driver" Version="3.14.2" />

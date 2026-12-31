@@ -17,5 +17,8 @@ public interface IShopRequestRepository
     Task<ShopRequest?> ResubmitIfRejectedAsync(
         ShopRequest request, CancellationToken cancellationToken = default);
     Task<ShopRequest?> RejectPendingAsync(ObjectId id, ObjectId adminId, string reason, CancellationToken cancellationToken = default);
+    Task<ShopRequest?> AcceptPendingAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default);
+    Task SetDraftSceneAsync(ObjectId id, ObjectId sceneId, CancellationToken cancellationToken = default);
+    Task<ShopRequest?> AssignAcceptedAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default);
     Task<ShopRequest?> ApprovePendingAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default);
 }

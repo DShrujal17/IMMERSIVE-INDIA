@@ -74,6 +74,13 @@ public sealed class ProductCatalogueService(IProductRepository products, IShopRe
         Description = product.Description,
         Price = product.Price.ToString("0.00##########################", CultureInfo.InvariantCulture),
         IsAvailable = product.IsAvailable,
+        AvailableQuantity = product.AvailableQuantity,
+        DiscountPercent = product.DiscountPercent,
+        OfferLabel = product.OfferLabel,
+        FrontImageUrl = product.FrontImageAssetId is ObjectId fId ? $"/api/v1/assets/{fId}/content" : null,
+        BackImageUrl = product.BackImageAssetId is ObjectId bId ? $"/api/v1/assets/{bId}/content" : null,
+        SideImageUrl = product.SideImageAssetId is ObjectId sId ? $"/api/v1/assets/{sId}/content" : null,
+        ModelUrl = product.ModelAssetId is ObjectId mId ? $"/api/v1/assets/{mId}/content" : null,
         CreatedAt = product.CreatedAt,
         UpdatedAt = product.UpdatedAt
     };

@@ -1,0 +1,37 @@
+{
+  "shop_id": "shop-3dcfdea55a",
+  "shop_name": "Diya Kirana store",
+  "category": "Grocery / Kirana",
+  "photos_processed": 8,
+  "floor_rgb_sampled": [
+    157,
+    150,
+    141
+  ],
+  "wall_rgb_sampled": [
+    221,
+    206,
+    185
+  ],
+  "cooler_photo_detected": true,
+  "distinct_shelf_textures": 14,
+  "geometry_checks": {
+    "floor": true,
+    "walls": true,
+    "ceiling": true,
+    "shelves_with_endcaps": true,
+    "billing_counter": true,
+    "beverage_cooler": true,
+    "no_placeholder_white_blocks": true
+  },
+  "glb_stats": {
+    "vertices": 3884,
+    "triangles": 2078,
+    "nodes": 13,
+    "materials": 29,
+    "textures": 18,
+    "bytes": 1663020
+  },
+  "elapsed_seconds": 1.2,
+  "warnings": []
+}

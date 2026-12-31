@@ -5,12 +5,15 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   AlertCircle,
+  Box,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
+  Globe,
   RefreshCw,
   ShieldAlert,
+  Upload,
   XCircle,
 } from "lucide-react";
 import type {
@@ -18,9 +21,12 @@ import type {
   AdminShopRequestListResponse,
   AdminShopRequestQueueItem,
   ApiError,
+  PublishShopResponse,
   ShopRequestStatus,
+  ShopSceneResponse,
 } from "@/lib/api/types";
 import { getShopPhotoProxyUrl } from "@/lib/api/shops";
+import { ShopGlbPreview } from "@/components/three/ShopGlbPreview";
 
 type StatusFilter = "" | ShopRequestStatus;
 
@@ -41,6 +47,10 @@ export function AdminDashboard() {
     type: "success" | "error";
     message: string;
   } | null>(null);
+
+  const [sceneData, setSceneData] = useState<ShopSceneResponse | null>(null);
+  const [sceneLoading, setSceneLoading] = useState(false);
+  const [glbFile, setGlbFile] = useState<File | null>(null);
 
   const loadQueue = useCallback(async () => {
     setLoadingQueue(true);
@@ -76,11 +86,30 @@ export function AdminDashboard() {
     loadQueue();
   }, [loadQueue]);
 
+  async function loadRequestScene(requestId: string) {
+    setSceneLoading(true);
+    try {
+      const res = await fetch(
+        `/api/admin/shop-requests/${encodeURIComponent(requestId)}/scene`,
+        { cache: "no-store" }
+      );
+      if (res.ok) {
+        setSceneData((await res.json()) as ShopSceneResponse);
+      } else {
+        setSceneData(null);
+      }
+    } finally {
+      setSceneLoading(false);
+    }
+  }
+
   async function inspectRequest(requestId: string) {
     setSelectedId(requestId);
     setLoadingDetail(true);
     setActionFeedback(null);
     setRejectReason("");
+    setSceneData(null);
+    setGlbFile(null);
     try {
       const res = await fetch(
         `/api/admin/shop-requests/${encodeURIComponent(requestId)}`,
@@ -91,6 +120,9 @@ export function AdminDashboard() {
       };
       if (res.ok) {
         setDetail(payload);
+        if (payload.status === "Accepted" || payload.approvedShopId) {
+          void loadRequestScene(payload.id);
+        }
       } else {
         setActionFeedback({
           type: "error",
@@ -102,13 +134,142 @@ export function AdminDashboard() {
     }
   }
 
-  async function handleApprove() {
+  async function handleReconstructShop() {
+    if (!detail) return;
+    const url =
+      detail.status === "Accepted"
+        ? `/api/admin/shop-requests/${encodeURIComponent(detail.id)}/reconstruct`
+        : detail.approvedShopId
+          ? `/api/admin/shops/${encodeURIComponent(detail.approvedShopId)}/reconstruct`
+          : null;
+    if (!url) return;
+
+    setActionLoading(true);
+    setActionFeedback(null);
+    try {
+      const res = await fetch(url, { method: "POST" });
+      const payload = (await res.json()) as ShopSceneResponse & { error?: ApiError };
+      if (!res.ok) {
+        setActionFeedback({
+          type: "error",
+          message: payload?.error?.message ?? "3D reconstruction failed. You can upload a .glb file directly.",
+        });
+        return;
+      }
+      setSceneData(payload);
+      setActionFeedback({
+        type: "success",
+        message: `3D shop model v${payload.activeVersion} generated (${payload.engine}). Preview below, then assign to the owner.`,
+      });
+    } finally {
+      setActionLoading(false);
+    }
+  }
+
+  async function handleUploadGlb(e: React.FormEvent) {
+    e.preventDefault();
+    if (!detail || !glbFile) return;
+    const url =
+      detail.status === "Accepted"
+        ? `/api/admin/shop-requests/${encodeURIComponent(detail.id)}/assets`
+        : detail.approvedShopId
+          ? `/api/admin/shops/${encodeURIComponent(detail.approvedShopId)}/assets`
+          : null;
+    if (!url) return;
+
+    setActionLoading(true);
+    setActionFeedback(null);
+    try {
+      const formData = new FormData();
+      formData.append("file", glbFile);
+      const res = await fetch(url, { method: "POST", body: formData });
+      const payload = (await res.json()) as ShopSceneResponse & { error?: ApiError };
+      if (!res.ok) {
+        setActionFeedback({
+          type: "error",
+          message: payload?.error?.message ?? "Failed to upload .glb file.",
+        });
+        return;
+      }
+      setSceneData(payload);
+      setGlbFile(null);
+      setActionFeedback({
+        type: "success",
+        message: `Uploaded .glb model as scene v${payload.activeVersion}.`,
+      });
+    } finally {
+      setActionLoading(false);
+    }
+  }
+
+  async function handleTogglePublish(publish: boolean) {
+    if (!detail?.approvedShopId) return;
+    setActionLoading(true);
+    setActionFeedback(null);
+    try {
+      const action = publish ? "publish" : "unpublish";
+      const res = await fetch(
+        `/api/admin/shops/${encodeURIComponent(detail.approvedShopId)}/${action}`,
+        { method: "POST" }
+      );
+      const payload = (await res.json()) as PublishShopResponse & { error?: ApiError };
+      if (!res.ok) {
+        setActionFeedback({
+          type: "error",
+          message: payload?.error?.message ?? `Unable to ${action} 3D shop.`,
+        });
+        return;
+      }
+      setSceneData((prev) => (prev ? { ...prev, isPublished: payload.isPublished } : prev));
+      setActionFeedback({
+        type: "success",
+        message: payload.isPublished
+          ? "3D shop is now published for customers!"
+          : "3D shop has been unpublished.",
+      });
+    } finally {
+      setActionLoading(false);
+    }
+  }
+
+  async function handleAccept() {
     if (!detail) return;
     setActionLoading(true);
     setActionFeedback(null);
     try {
       const res = await fetch(
-        `/api/admin/shop-requests/${encodeURIComponent(detail.id)}/approve`,
+        `/api/admin/shop-requests/${encodeURIComponent(detail.id)}/accept`,
+        { method: "POST" }
+      );
+      const payload = (await res.json()) as AdminShopRequestDetail & {
+        error?: ApiError;
+      };
+      if (!res.ok) {
+        setActionFeedback({
+          type: "error",
+          message: payload?.error?.message ?? "Unable to accept this request.",
+        });
+        return;
+      }
+
+      setDetail(payload);
+      setActionFeedback({
+        type: "success",
+        message: "Request accepted! Now generate or upload the 3D shop model below, then assign it to the owner.",
+      });
+      loadQueue();
+    } finally {
+      setActionLoading(false);
+    }
+  }
+
+  async function handleAssign() {
+    if (!detail) return;
+    setActionLoading(true);
+    setActionFeedback(null);
+    try {
+      const res = await fetch(
+        `/api/admin/shop-requests/${encodeURIComponent(detail.id)}/assign`,
         { method: "POST" }
       );
       const payload = (await res.json()) as AdminShopRequestDetail & {
@@ -118,8 +279,9 @@ export function AdminDashboard() {
       if (!res.ok) {
         const message =
           res.status === 409
-            ? "Cannot approve: the single MVP pilot slot (pilot-1) is already occupied by an existing approved shop, or this request has already been decided."
-            : payload?.error?.message ?? "Unable to approve this request.";
+            ? payload?.error?.message ??
+              "Cannot assign: generate a 3D shop model first, or this owner already has an approved shop."
+            : payload?.error?.message ?? "Unable to assign this shop.";
         setActionFeedback({
           type: "error",
           message,
@@ -130,8 +292,11 @@ export function AdminDashboard() {
       setDetail(payload);
       setActionFeedback({
         type: "success",
-        message: `Approved! Created shop ID: ${payload.approvedShopId ?? "linked"}`,
+        message: `Assigned! Shop ID ${payload.approvedShopId ?? "linked"} is now live for the owner.`,
       });
+      if (payload.id) {
+        void loadRequestScene(payload.id);
+      }
       loadQueue();
     } finally {
       setActionLoading(false);
@@ -189,7 +354,14 @@ export function AdminDashboard() {
     if (status === "Approved") {
       return (
         <span className="inline-flex items-center gap-1 rounded-full bg-forest px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-cream uppercase">
-          <CheckCircle2 className="h-3 w-3" /> Approved
+          <CheckCircle2 className="h-3 w-3" /> Assigned
+        </span>
+      );
+    }
+    if (status === "Accepted") {
+      return (
+        <span className="inline-flex items-center gap-1 rounded-full bg-olive/20 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-forest uppercase">
+          <Box className="h-3 w-3" /> Accepted · 3D Pending
         </span>
       );
     }
@@ -246,7 +418,8 @@ export function AdminDashboard() {
           {(
             [
               { label: "Pending", value: "Pending" },
-              { label: "Approved", value: "Approved" },
+              { label: "Accepted (3D)", value: "Accepted" },
+              { label: "Assigned", value: "Approved" },
               { label: "Rejected", value: "Rejected" },
               { label: "All Requests", value: "" },
             ] as const
@@ -496,12 +669,129 @@ export function AdminDashboard() {
                 </div>
               )}
 
-              {detail.status === "Approved" && detail.approvedShopId && (
-                <div className="border border-forest/25 bg-forest/10 p-4 text-sm text-forest">
-                  Approved Shop ID:{" "}
-                  <span className="font-mono font-semibold">
-                    {detail.approvedShopId}
-                  </span>
+              {(detail.status === "Accepted" || (detail.status === "Approved" && detail.approvedShopId)) && (
+                <div className="space-y-5 border-t border-charcoal/12 pt-5">
+                  {detail.status === "Approved" && detail.approvedShopId ? (
+                    <div className="flex flex-wrap items-center justify-between gap-3 border border-forest/25 bg-forest/10 p-4 text-sm text-forest">
+                      <div>
+                        <p className="font-semibold">
+                          Assigned to Requesting Owner
+                        </p>
+                        <p className="text-xs">
+                          Shop ID:{" "}
+                          <span className="font-mono font-semibold">
+                            {detail.approvedShopId}
+                          </span>
+                        </p>
+                      </div>
+                      {sceneData && (
+                        <span
+                          className={`rounded-full px-3 py-1 font-mono text-[11px] uppercase ${
+                            sceneData.isPublished
+                              ? "bg-forest text-cream"
+                              : "bg-sand text-charcoal"
+                          }`}
+                        >
+                          {sceneData.isPublished ? "3D Published" : "3D Draft"}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap items-center justify-between gap-3 border border-olive/30 bg-sand/50 p-4 text-sm text-charcoal">
+                      <div>
+                        <p className="font-semibold">
+                          Step 2: Create 3D Shop Before Assigning
+                        </p>
+                        <p className="text-xs text-stone">
+                          Generate or upload the 3D shop GLB, preview it below, then click Assign Shop to Owner.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleAssign}
+                        disabled={actionLoading || !sceneData}
+                        className="rounded-full bg-charcoal px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-cream uppercase transition-colors hover:bg-forest disabled:opacity-40"
+                      >
+                        {actionLoading ? "Assigning..." : "Assign Shop to Owner"}
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="space-y-4 border border-charcoal/12 bg-cream p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <div>
+                        <h4 className="flex items-center gap-2 text-lg font-semibold text-charcoal">
+                          <Box className="h-5 w-5 text-forest" />
+                          Create 3D Shop Studio
+                        </h4>
+                        <p className="text-xs text-stone">
+                          Generate a 3D shop GLB from the owner&apos;s photos or upload a ready-made .glb file.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={handleReconstructShop}
+                          disabled={actionLoading}
+                          className="rounded-full bg-forest px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-cream uppercase transition-colors hover:bg-forest-dark disabled:opacity-50"
+                        >
+                          {actionLoading ? "Generating..." : "Generate 3D Shop"}
+                        </button>
+                        {detail.status === "Approved" && sceneData && (
+                          <button
+                            type="button"
+                            onClick={() => handleTogglePublish(!sceneData.isPublished)}
+                            disabled={actionLoading}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-cream uppercase transition-colors hover:bg-forest disabled:opacity-50"
+                          >
+                            <Globe className="h-3.5 w-3.5" />
+                            {sceneData.isPublished ? "Unpublish 3D" : "Publish 3D Shop"}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <form
+                      onSubmit={handleUploadGlb}
+                      className="flex flex-wrap items-center gap-3 border-t border-charcoal/10 pt-4"
+                    >
+                      <label className="text-xs font-medium text-charcoal">
+                        Backup .GLB Upload:
+                      </label>
+                      <input
+                        type="file"
+                        accept=".glb,model/gltf-binary"
+                        onChange={(e) => setGlbFile(e.target.files?.[0] ?? null)}
+                        className="text-xs text-stone file:mr-3 file:rounded-full file:border file:border-charcoal/20 file:bg-sand file:px-4 file:py-1.5 file:text-xs file:font-medium file:text-charcoal"
+                      />
+                      <button
+                        type="submit"
+                        disabled={actionLoading || !glbFile}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-charcoal/25 px-4 py-1.5 text-xs font-semibold text-charcoal uppercase transition-colors hover:border-charcoal disabled:opacity-40"
+                      >
+                        <Upload className="h-3.5 w-3.5" />
+                        Upload GLB
+                      </button>
+                    </form>
+
+                    {sceneLoading ? (
+                      <p className="font-mono text-xs text-stone">Checking existing 3D scene...</p>
+                    ) : sceneData ? (
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between font-mono text-[11px] text-stone">
+                          <span>
+                            Scene v{sceneData.activeVersion} · Engine: {sceneData.engine}
+                          </span>
+                          <span>Asset: {sceneData.modelAssetId}</span>
+                        </div>
+                        <ShopGlbPreview modelUrl={getShopPhotoProxyUrl(sceneData.modelAssetId)} />
+                      </div>
+                    ) : (
+                      <p className="border border-dashed border-charcoal/20 bg-sand/30 p-4 text-center text-xs text-stone">
+                        No 3D shop model generated yet. Click &ldquo;Generate 3D Shop&rdquo; or upload a .glb file above.
+                      </p>
+                    )}
+                  </div>
                 </div>
               )}
 
@@ -510,20 +800,19 @@ export function AdminDashboard() {
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
                       <p className="text-sm font-semibold text-charcoal">
-                        Approve Pilot Shop
+                        Accept Request to Create 3D Shop
                       </p>
                       <p className="text-xs text-stone">
-                        Reserves the single MVP pilot slot (pilot-1). Returns
-                        409 if already occupied.
+                        Accepts these photos so you can generate and preview the 3D shop before assigning it to the owner.
                       </p>
                     </div>
                     <button
                       type="button"
-                      onClick={handleApprove}
+                      onClick={handleAccept}
                       disabled={actionLoading}
                       className="rounded-full bg-forest px-6 py-3 text-xs font-semibold tracking-[0.14em] text-cream uppercase transition-colors hover:bg-forest-dark disabled:opacity-50"
                     >
-                      {actionLoading ? "Processing..." : "Approve Request"}
+                      {actionLoading ? "Processing..." : "Accept Request"}
                     </button>
                   </div>
 

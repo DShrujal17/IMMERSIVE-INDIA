@@ -120,5 +120,10 @@ internal static class ShopServiceChecks
         public Task<IReadOnlyList<Shop>> GetByOwnerIdAsync(
             ObjectId ownerId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<Shop>>(shops.Where(shop => shop.OwnerId == ownerId).ToList());
+
+        public Task UpdateScenePublicationAsync(
+            ObjectId shopId, ObjectId? startSceneId, bool isPublished, ObjectId? publishedBy,
+            DateTime? publishedAt, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
     }
 }

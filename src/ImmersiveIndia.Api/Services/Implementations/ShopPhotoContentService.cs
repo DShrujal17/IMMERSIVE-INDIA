@@ -16,20 +16,41 @@ public sealed class ShopPhotoContentService(
         ObjectId assetId, ClaimsPrincipal principal, CancellationToken cancellationToken = default)
     {
         var asset = await assets.GetByIdAsync(assetId, cancellationToken);
-        if (asset is null || asset.Kind != AssetKinds.ShopPhoto ||
+        if (asset is null ||
+            asset.Kind is not (AssetKinds.ShopPhoto or AssetKinds.SceneModel or AssetKinds.ProductImage or AssetKinds.ProductModelGlb) ||
             asset.Status != AssetStatuses.Ready)
         {
-            throw new NotFoundAppException("Shop photo was not found.");
+            throw new NotFoundAppException("Asset was not found.");
         }
 
         var isAdmin = principal.Identity?.IsAuthenticated == true && principal.IsInRole(UserRoles.Admin);
-        var isOwner = principal.Identity?.IsAuthenticated == true &&
-            principal.IsInRole(UserRoles.Owner) &&
-            ObjectId.TryParse(principal.FindFirstValue("sub"), out var ownerId) &&
-            ownerId == asset.UploadedBy;
-        if (!isAdmin && !isOwner && !await shops.IsPublicPhotoAsync(assetId, cancellationToken))
+        if (asset.Kind == AssetKinds.ShopPhoto)
         {
-            throw new NotFoundAppException("Shop photo was not found.");
+            var isOwner = principal.Identity?.IsAuthenticated == true &&
+                principal.IsInRole(UserRoles.Owner) &&
+                ObjectId.TryParse(principal.FindFirstValue("sub"), out var ownerId) &&
+                ownerId == asset.UploadedBy;
+            if (!isAdmin && !isOwner && !await shops.IsPublicPhotoAsync(assetId, cancellationToken))
+            {
+                throw new NotFoundAppException("Shop photo was not found.");
+            }
+        }
+        else if (!isAdmin)
+        {
+            var shop = asset.ShopId is ObjectId shopId
+                ? await shops.GetByIdAsync(shopId, cancellationToken)
+                : null;
+            var isShopOwner = shop is not null &&
+                principal.Identity?.IsAuthenticated == true &&
+                principal.IsInRole(UserRoles.Owner) &&
+                ObjectId.TryParse(principal.FindFirstValue("sub"), out var ownerId) &&
+                ownerId == shop.OwnerId;
+            var isPubliclyReadable = shop is not null && shop.IsActive &&
+                (asset.Kind == AssetKinds.ProductImage ? shop.IsProfileVisible : shop.IsPublished);
+            if (!isShopOwner && !isPubliclyReadable)
+            {
+                throw new NotFoundAppException("Asset was not found.");
+            }
         }
 
         try

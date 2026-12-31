@@ -32,12 +32,24 @@ public sealed class VolumeFileStorage(
 
     private string ResolvePath(string key)
     {
-        if (!Guid.TryParseExact(key, "N", out _))
+        if (string.IsNullOrWhiteSpace(key) ||
+            key.StartsWith('/') ||
+            key.Contains('\\') ||
+            key.Contains("..", StringComparison.Ordinal) ||
+            key.Any(char.IsControl))
         {
             throw new ArgumentException("Invalid storage key.", nameof(key));
         }
 
-        return Path.Combine(GetRootPath(), key);
+        var root = GetRootPath();
+        var combined = Path.GetFullPath(Path.Combine(root, key.Replace('/', Path.DirectorySeparatorChar)));
+        if (!combined.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(combined, root, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new ArgumentException("Invalid storage key.", nameof(key));
+        }
+
+        return combined;
     }
 
     public Task<Stream> OpenReadAsync(string key, CancellationToken cancellationToken = default)

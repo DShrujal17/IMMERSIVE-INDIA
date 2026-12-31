@@ -1,0 +1,13 @@
+{
+  "name": "immersive-india-kirana-3d",
+  "version": "1.0.0",
+  "description": "Immersive India — Photo-to-3D reconstruction and interactive Three.js viewer for Shree Ganesh Kirana Store",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "reconstruct": "python reconstruct/reconstruct.py"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  }
+}

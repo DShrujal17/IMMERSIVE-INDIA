@@ -45,6 +45,20 @@ public sealed class AdminShopRequestsController(IAdminShopRequestService request
         return Ok(await requests.GetByIdAsync(id, cancellationToken));
     }
 
+    [HttpPost("{requestId}/accept")]
+    public async Task<ActionResult<AdminShopRequestDetailResponse>> Accept(string requestId, CancellationToken cancellationToken)
+    {
+        if (!ObjectId.TryParse(requestId, out var id)) throw new BadRequestAppException("Invalid requestId.");
+        return Ok(await requests.AcceptAsync(id, User.GetAuthenticatedUserId(), cancellationToken));
+    }
+
+    [HttpPost("{requestId}/assign")]
+    public async Task<ActionResult<AdminShopRequestDetailResponse>> Assign(string requestId, CancellationToken cancellationToken)
+    {
+        if (!ObjectId.TryParse(requestId, out var id)) throw new BadRequestAppException("Invalid requestId.");
+        return Ok(await requests.AssignAsync(id, User.GetAuthenticatedUserId(), cancellationToken));
+    }
+
     [HttpPost("{requestId}/approve")]
     public async Task<ActionResult<AdminShopRequestDetailResponse>> Approve(string requestId, CancellationToken cancellationToken)
     {

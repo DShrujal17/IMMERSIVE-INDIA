@@ -188,6 +188,9 @@ internal static class ShopRequestChecks
         }
 
         public Task<ShopRequest?> RejectPendingAsync(ObjectId id, ObjectId adminId, string reason, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public Task<ShopRequest?> AcceptPendingAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public Task SetDraftSceneAsync(ObjectId id, ObjectId sceneId, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public Task<ShopRequest?> AssignAcceptedAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<ShopRequest?> ApprovePendingAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default) => throw new NotSupportedException();
     }
 }
