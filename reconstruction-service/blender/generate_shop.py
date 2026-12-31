@@ -1548,27 +1548,7 @@ def main() -> None:
         else:
             build_ac_or_signboard_or_misc(obj_spec, tex_entry, textures, mat_lib, prod_lib, shop_coll)
 
-    # Add single rigged idle-animated shopkeeper behind billing counter
-    shopkeeper_spec = manifest.get("shopkeeper")
-    sk_textures = textures.get("shopkeeper")
-    if shopkeeper_spec and sk_textures:
-        script_dir = str(Path(__file__).resolve().parent)
-        if script_dir not in sys.path:
-            sys.path.insert(0, script_dir)
-        from shopkeeper_builder import build_shopkeeper_behind_counter
-
-        build_shopkeeper_behind_counter(
-            position=(
-                float(shopkeeper_spec["x_m"]),
-                float(shopkeeper_spec["y_m"]),
-                float(shopkeeper_spec.get("z_m", 0.0)),
-            ),
-            facing_yaw_deg=float(shopkeeper_spec.get("facing_yaw_deg", 0.0)),
-            tex_sets=sk_textures,
-            mat_lib=mat_lib,
-            collection=shop_coll,
-            apply_uv_fn=_apply_box_uvs,
-        )
+    # Note: Animated shopkeeper is added separately in the 3D viewer so there is only one shopkeeper.
 
     print("STAGE:Exporting", flush=True)
     output_path.parent.mkdir(parents=True, exist_ok=True)

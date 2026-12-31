@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ShopPhotoGallery } from "@/components/ShopPhotoGallery";
 import { ProductCatalogue } from "@/components/ProductCatalogue";
+import { Customer3dShop } from "@/components/three/Customer3dShop";
 import { getCurrentUser } from "@/lib/api/auth";
 import { getAccessToken } from "@/lib/api/proxy";
 import { getPublicShopById } from "@/lib/api/shops";
@@ -150,7 +151,7 @@ export default async function ShopDetailPage({
                         </h2>
                         <p className="mt-1.5 text-xs leading-relaxed text-stone">
                           {result.data.isPublished
-                            ? "The backend indicates that this store's 3D experience has been published. Interactive 3D scene navigation will launch here once the spatial viewer module is connected."
+                            ? "This store's 3D virtual storefront is live below. Explore the aisles and ask the virtual shopkeeper to fetch products to the counter."
                             : "The 3D experience for this store will become available only after the backend indicates that the store's virtual scenes have been published."}
                         </p>
                       </div>
@@ -185,6 +186,13 @@ export default async function ShopDetailPage({
                 </div>
               </div>
             </div>
+
+            {result.data.isPublished && (
+              <Customer3dShop
+                shopId={result.data.id}
+                shopName={result.data.name}
+              />
+            )}
 
             {authenticatedUser && (
               <ProductCatalogue

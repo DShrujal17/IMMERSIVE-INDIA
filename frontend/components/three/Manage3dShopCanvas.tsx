@@ -63,6 +63,10 @@ function ShopBaseModel({
     const center = new THREE.Vector3();
 
     cloned.traverse((obj) => {
+      if (obj.name.toLowerCase().includes("shopkeeper")) {
+        obj.visible = false;
+        return;
+      }
       if (!(obj instanceof THREE.Mesh)) return;
       const isProductMesh =
         obj.name.startsWith("S_") ||
