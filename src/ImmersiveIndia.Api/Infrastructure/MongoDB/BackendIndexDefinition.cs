@@ -8,6 +8,7 @@ public sealed record BackendIndexDefinition(string Collection, string Field, str
     [
         new("users", "email", UserEmailIndexDefinition.Name),
         new("assets", "storageKey", "ux_assets_storageKey"),
+        new("shops", "ownerId", "ux_shops_ownerId"),
         new("shops", "shopRequestId", "ux_shops_shopRequestId")
     ];
 

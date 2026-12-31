@@ -1,21 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  AlertCircle,
+  Box,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
   Edit3,
-  ImagePlus,
   PackagePlus,
+  Plus,
   RefreshCw,
   RotateCcw,
   Store,
-  Upload,
   X,
   XCircle,
 } from "lucide-react";
@@ -25,46 +24,18 @@ import type {
   OwnerShopListResponse,
   Product,
   ProductListResponse,
-  ShopPhotoUploadResponse,
   ShopRequestItem,
   ShopRequestListResponse,
   ShopRequestStatus,
+  ShopSceneResponse,
 } from "@/lib/api/types";
 import { getShopPhotoProxyUrl } from "@/lib/api/shops";
+import { ShopGlbPreview } from "@/components/three/ShopGlbPreview";
 
 type OwnerTab = "onboarding" | "shops";
 
-const EMPTY_ADDRESS = {
-  street: "",
-  city: "",
-  state: "",
-  postalCode: "",
-  country: "India",
-};
-
 export function OwnerDashboard() {
   const [activeTab, setActiveTab] = useState<OwnerTab>("onboarding");
-
-  // Photo upload state
-  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
-  const [uploadingPhotos, setUploadingPhotos] = useState(false);
-  const [uploadedAssetIds, setUploadedAssetIds] = useState<string[]>([]);
-  const [photoMessage, setPhotoMessage] = useState<{
-    type: "success" | "error";
-    text: string;
-  } | null>(null);
-
-  // Shop request form state
-  const [resubmitId, setResubmitId] = useState<string | null>(null);
-  const [shopName, setShopName] = useState("");
-  const [description, setDescription] = useState("");
-  const [contactNumber, setContactNumber] = useState("");
-  const [address, setAddress] = useState(EMPTY_ADDRESS);
-  const [submittingRequest, setSubmittingRequest] = useState(false);
-  const [requestFeedback, setRequestFeedback] = useState<{
-    type: "success" | "error";
-    text: string;
-  } | null>(null);
 
   // Owner requests list
   const [requests, setRequests] = useState<ShopRequestItem[]>([]);
@@ -80,6 +51,8 @@ export function OwnerDashboard() {
   );
   const [loadingProducts, setLoadingProducts] = useState(false);
   const [productPage, setProductPage] = useState(1);
+  const [ownerScene, setOwnerScene] = useState<ShopSceneResponse | null>(null);
+  const [loadingOwnerScene, setLoadingOwnerScene] = useState(false);
 
   // Create product state
   const [prodName, setProdName] = useState("");
@@ -168,128 +141,30 @@ export function OwnerDashboard() {
     }
   }, [selectedShop, productPage, loadShopProducts]);
 
-  async function handlePhotoUpload(e: React.FormEvent) {
-    e.preventDefault();
-    setPhotoMessage(null);
-    if (selectedFiles.length < 1 || selectedFiles.length > 5) {
-      setPhotoMessage({
-        type: "error",
-        text: "Select 1 to 5 JPEG or PNG files (max 5 MiB each).",
-      });
+  useEffect(() => {
+    if (!selectedShop) {
+      setOwnerScene(null);
       return;
     }
-
-    const formData = new FormData();
-    for (const file of selectedFiles) {
-      formData.append("Files", file);
-    }
-
-    setUploadingPhotos(true);
-    try {
-      const res = await fetch("/api/owner/shop-photos", {
-        method: "POST",
-        body: formData,
+    let cancelled = false;
+    setLoadingOwnerScene(true);
+    fetch(`/api/shops/${encodeURIComponent(selectedShop.id)}/scenes`, {
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? (res.json() as Promise<ShopSceneResponse>) : null))
+      .then((data) => {
+        if (!cancelled) setOwnerScene(data);
+      })
+      .catch(() => {
+        if (!cancelled) setOwnerScene(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingOwnerScene(false);
       });
-      const payload = (await res.json()) as ShopPhotoUploadResponse & {
-        error?: ApiError;
-      };
-      if (!res.ok) {
-        setPhotoMessage({
-          type: "error",
-          text: payload?.error?.message ?? "Photo upload failed.",
-        });
-        return;
-      }
-
-      const newIds = payload.assets.map((a) => a.assetId);
-      setUploadedAssetIds((prev) => Array.from(new Set([...prev, ...newIds])));
-      setSelectedFiles([]);
-      setPhotoMessage({
-        type: "success",
-        text: `Uploaded ${newIds.length} ready photo(s) and attached to your request draft.`,
-      });
-    } finally {
-      setUploadingPhotos(false);
-    }
-  }
-
-  async function handleSubmitRequest(e: React.FormEvent) {
-    e.preventDefault();
-    setRequestFeedback(null);
-
-    if (uploadedAssetIds.length === 0) {
-      setRequestFeedback({
-        type: "error",
-        text: "Upload at least one shop photo before submitting your request.",
-      });
-      return;
-    }
-
-    setSubmittingRequest(true);
-    try {
-      const endpoint = resubmitId
-        ? `/api/owner/shop-requests/${encodeURIComponent(resubmitId)}/resubmit`
-        : "/api/owner/shop-requests";
-      const method = resubmitId ? "PUT" : "POST";
-
-      const res = await fetch(endpoint, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          shopName: shopName.trim(),
-          description: description.trim(),
-          address: {
-            street: address.street.trim(),
-            city: address.city.trim(),
-            state: address.state.trim(),
-            postalCode: address.postalCode.trim(),
-            country: address.country.trim(),
-          },
-          contactNumber: contactNumber.trim(),
-          photoAssetIds: uploadedAssetIds,
-        }),
-      });
-
-      const payload = (await res.json()) as ShopRequestItem & {
-        error?: ApiError;
-      };
-
-      if (!res.ok) {
-        setRequestFeedback({
-          type: "error",
-          text: payload?.error?.message ?? "Could not submit shop request.",
-        });
-        return;
-      }
-
-      setRequestFeedback({
-        type: "success",
-        text: resubmitId
-          ? "Rejected request resubmitted for Admin review."
-          : "Shop request submitted! Status: Pending Admin review.",
-      });
-      setResubmitId(null);
-      setShopName("");
-      setDescription("");
-      setContactNumber("");
-      setAddress(EMPTY_ADDRESS);
-      setUploadedAssetIds([]);
-      loadRequests();
-    } finally {
-      setSubmittingRequest(false);
-    }
-  }
-
-  function startResubmit(req: ShopRequestItem) {
-    setResubmitId(req.id);
-    setShopName(req.shopName);
-    setDescription(req.description);
-    setContactNumber(req.contactNumber);
-    setAddress(req.address);
-    setUploadedAssetIds(req.photoAssetIds);
-    setRequestFeedback(null);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedShop]);
 
   async function handleCreateProduct(e: React.FormEvent) {
     e.preventDefault();
@@ -398,7 +273,14 @@ export function OwnerDashboard() {
     if (status === "Approved") {
       return (
         <span className="inline-flex items-center gap-1 rounded-full bg-forest px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-cream uppercase">
-          <CheckCircle2 className="h-3 w-3" /> Approved
+          <CheckCircle2 className="h-3 w-3" /> Approved &amp; Assigned
+        </span>
+      );
+    }
+    if (status === "Accepted") {
+      return (
+        <span className="inline-flex items-center gap-1 rounded-full bg-olive/20 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-forest uppercase">
+          <Clock className="h-3 w-3" /> Accepted · 3D In Progress
         </span>
       );
     }
@@ -490,292 +372,26 @@ export function OwnerDashboard() {
       </div>
 
       {activeTab === "onboarding" ? (
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="space-y-8 lg:col-span-7">
-            {/* Step 1: Upload Storefront Photos */}
-            <div className="border border-charcoal/12 bg-beige/45 p-6 sm:p-8">
-              <div className="flex items-center gap-2.5">
-                <ImagePlus className="h-5 w-5 text-forest" />
-                <h2 className="text-xl font-semibold text-charcoal">
-                  1. Upload Storefront Photos
-                </h2>
-              </div>
-              <p className="mt-1.5 text-sm text-stone">
-                Upload 1–5 JPEG or PNG photos (max 5 MiB each). Uploaded photos
-                can be attached to your shop request below.
+        <div className="space-y-8">
+          <div className="flex flex-col items-start justify-between gap-4 border border-charcoal/12 bg-beige/45 p-6 sm:flex-row sm:items-center sm:p-8">
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal">
+                Launch Your 3D Storefront
+              </h2>
+              <p className="mt-1 text-sm text-stone">
+                Upload storefront photographs and submit your shop details for Admin 3D creation and approval.
               </p>
-
-              {photoMessage && (
-                <div
-                  role={photoMessage.type === "error" ? "alert" : "status"}
-                  className={`mt-4 flex items-start gap-2 border p-3.5 text-sm ${
-                    photoMessage.type === "error"
-                      ? "border-red-800/25 bg-red-950/5 text-red-900"
-                      : "border-forest/25 bg-forest/10 text-forest"
-                  }`}
-                >
-                  {photoMessage.type === "error" ? (
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                  ) : (
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-                  )}
-                  <span>{photoMessage.text}</span>
-                </div>
-              )}
-
-              <form onSubmit={handlePhotoUpload} className="mt-5 space-y-4">
-                <label className="flex cursor-pointer flex-col items-center justify-center border border-dashed border-charcoal/25 bg-cream/70 px-6 py-8 text-center transition-colors hover:border-forest">
-                  <Upload className="h-6 w-6 text-forest" />
-                  <span className="mt-2 text-sm font-medium text-charcoal">
-                    {selectedFiles.length > 0
-                      ? `${selectedFiles.length} file(s) selected`
-                      : "Choose 1–5 JPEG/PNG storefront photographs"}
-                  </span>
-                  <span className="mt-1 font-mono text-[11px] text-stone">
-                    Max 5 MiB per file
-                  </span>
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png"
-                    multiple
-                    onChange={(e) =>
-                      setSelectedFiles(Array.from(e.target.files ?? []))
-                    }
-                    className="sr-only"
-                  />
-                </label>
-
-                <button
-                  type="submit"
-                  disabled={uploadingPhotos || selectedFiles.length === 0}
-                  className="rounded-full bg-forest px-6 py-3 text-xs font-semibold tracking-[0.14em] text-cream uppercase transition-colors hover:bg-forest-dark disabled:opacity-50"
-                >
-                  {uploadingPhotos ? "Uploading..." : "Upload Photos"}
-                </button>
-              </form>
-
-              {uploadedAssetIds.length > 0 && (
-                <div className="mt-6 border-t border-charcoal/10 pt-4">
-                  <p className="font-mono text-xs tracking-[0.12em] text-charcoal uppercase">
-                    Attached Photo Assets ({uploadedAssetIds.length})
-                  </p>
-                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    {uploadedAssetIds.map((assetId) => (
-                      <div
-                        key={assetId}
-                        className="group relative aspect-[4/3] overflow-hidden border border-charcoal/12 bg-sand"
-                      >
-                        <Image
-                          src={getShopPhotoProxyUrl(assetId)}
-                          alt="Uploaded storefront photo"
-                          fill
-                          unoptimized
-                          className="object-cover"
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setUploadedAssetIds((ids) =>
-                              ids.filter((id) => id !== assetId)
-                            )
-                          }
-                          aria-label="Remove photo from request"
-                          className="absolute top-1.5 right-1.5 rounded-full bg-charcoal/80 p-1 text-cream hover:bg-red-900"
-                        >
-                          <X className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
-
-            {/* Step 2: Submit or Resubmit Shop Request */}
-            <div className="border border-charcoal/12 bg-beige/45 p-6 sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-xl font-semibold text-charcoal">
-                  {resubmitId
-                    ? "2. Resubmit Rejected Request"
-                    : "2. Submit Shop Request"}
-                </h2>
-                {resubmitId && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setResubmitId(null);
-                      setShopName("");
-                      setDescription("");
-                      setContactNumber("");
-                      setAddress(EMPTY_ADDRESS);
-                      setUploadedAssetIds([]);
-                    }}
-                    className="font-mono text-xs text-stone underline hover:text-charcoal"
-                  >
-                    Cancel Resubmit
-                  </button>
-                )}
-              </div>
-
-              {requestFeedback && (
-                <div
-                  role={requestFeedback.type === "error" ? "alert" : "status"}
-                  className={`mt-4 flex items-start gap-2 border p-3.5 text-sm ${
-                    requestFeedback.type === "error"
-                      ? "border-red-800/25 bg-red-950/5 text-red-900"
-                      : "border-forest/25 bg-forest/10 text-forest"
-                  }`}
-                >
-                  {requestFeedback.type === "error" ? (
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                  ) : (
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-                  )}
-                  <span>{requestFeedback.text}</span>
-                </div>
-              )}
-
-              <form onSubmit={handleSubmitRequest} className="mt-6 space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="block font-mono text-xs tracking-wider text-charcoal uppercase">
-                      Shop Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={shopName}
-                      onChange={(e) => setShopName(e.target.value)}
-                      placeholder="Example Grocery"
-                      className="mt-1.5 w-full border border-charcoal/15 bg-cream px-3.5 py-2.5 text-sm focus:border-forest focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-mono text-xs tracking-wider text-charcoal uppercase">
-                      Business Contact
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={contactNumber}
-                      onChange={(e) => setContactNumber(e.target.value)}
-                      placeholder="9876543210"
-                      className="mt-1.5 w-full border border-charcoal/15 bg-cream px-3.5 py-2.5 text-sm focus:border-forest focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block font-mono text-xs tracking-wider text-charcoal uppercase">
-                    Description
-                  </label>
-                  <textarea
-                    rows={3}
-                    required
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Neighbourhood grocery & essentials..."
-                    className="mt-1.5 w-full border border-charcoal/15 bg-cream px-3.5 py-2.5 text-sm focus:border-forest focus:outline-none"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="sm:col-span-2">
-                    <label className="block font-mono text-xs tracking-wider text-charcoal uppercase">
-                      Street Address
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={address.street}
-                      onChange={(e) =>
-                        setAddress((a) => ({ ...a, street: e.target.value }))
-                      }
-                      placeholder="12 Market Road"
-                      className="mt-1.5 w-full border border-charcoal/15 bg-cream px-3.5 py-2.5 text-sm focus:border-forest focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-mono text-xs tracking-wider text-charcoal uppercase">
-                      City
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={address.city}
-                      onChange={(e) =>
-                        setAddress((a) => ({ ...a, city: e.target.value }))
-                      }
-                      placeholder="Pune"
-                      className="mt-1.5 w-full border border-charcoal/15 bg-cream px-3.5 py-2.5 text-sm focus:border-forest focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-mono text-xs tracking-wider text-charcoal uppercase">
-                      State
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={address.state}
-                      onChange={(e) =>
-                        setAddress((a) => ({ ...a, state: e.target.value }))
-                      }
-                      placeholder="Maharashtra"
-                      className="mt-1.5 w-full border border-charcoal/15 bg-cream px-3.5 py-2.5 text-sm focus:border-forest focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-mono text-xs tracking-wider text-charcoal uppercase">
-                      Postal Code
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={address.postalCode}
-                      onChange={(e) =>
-                        setAddress((a) => ({
-                          ...a,
-                          postalCode: e.target.value,
-                        }))
-                      }
-                      placeholder="411001"
-                      className="mt-1.5 w-full border border-charcoal/15 bg-cream px-3.5 py-2.5 text-sm focus:border-forest focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-mono text-xs tracking-wider text-charcoal uppercase">
-                      Country
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={address.country}
-                      onChange={(e) =>
-                        setAddress((a) => ({ ...a, country: e.target.value }))
-                      }
-                      className="mt-1.5 w-full border border-charcoal/15 bg-cream px-3.5 py-2.5 text-sm focus:border-forest focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={submittingRequest}
-                  className="rounded-full bg-forest px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-cream uppercase transition-colors hover:bg-forest-dark disabled:opacity-50"
-                >
-                  {submittingRequest
-                    ? "Submitting..."
-                    : resubmitId
-                      ? "Resubmit Request"
-                      : "Submit Shop Request"}
-                </button>
-              </form>
-            </div>
+            <Link
+              href="/dashboard/add-shop"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-forest px-6 py-3 text-xs font-semibold tracking-[0.14em] text-cream uppercase transition-colors hover:bg-forest-dark"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Add Your Shop</span>
+            </Link>
           </div>
 
-          {/* Right column: My Shop Requests */}
-          <div className="space-y-4 lg:col-span-5">
+          <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-mono text-xs tracking-[0.16em] text-olive uppercase">
                 My Shop Requests
@@ -792,11 +408,12 @@ export function OwnerDashboard() {
             {loadingRequests ? (
               <div className="h-32 animate-pulse border border-charcoal/10 bg-beige/40" />
             ) : requests.length === 0 ? (
-              <div className="border border-charcoal/12 bg-beige/35 p-8 text-center text-sm text-stone">
-                You haven&apos;t submitted any shop requests yet.
+              <div className="border border-charcoal/12 bg-beige/35 p-10 text-center text-sm text-stone">
+                You haven&apos;t submitted any shop requests yet. Click{" "}
+                <strong className="text-charcoal">Add Your Shop</strong> above to get started.
               </div>
             ) : (
-              <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 {requests.map((req) => (
                   <motion.div
                     key={req.id}
@@ -816,21 +433,38 @@ export function OwnerDashboard() {
                       {req.photoAssetIds.length} photo(s)
                     </p>
 
+                    {req.photoAssetIds.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {req.photoAssetIds.map((assetId, idx) => (
+                          <div
+                            key={assetId}
+                            className="h-14 w-14 overflow-hidden border border-charcoal/15 bg-sand"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={getShopPhotoProxyUrl(assetId)}
+                              alt={`${req.shopName} photo ${idx + 1}`}
+                              className="h-full w-full object-cover"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
                     {req.status === "Rejected" && (
                       <div className="mt-4 space-y-3 border-t border-charcoal/10 pt-3">
                         {req.rejectionReason && (
                           <p className="text-xs text-red-900">
-                            <strong>Reason:</strong> {req.rejectionReason}
+                            <strong>Admin Note:</strong> {req.rejectionReason}
                           </p>
                         )}
-                        <button
-                          type="button"
-                          onClick={() => startResubmit(req)}
+                        <Link
+                          href={`/dashboard/add-shop?resubmit=${encodeURIComponent(req.id)}`}
                           className="inline-flex items-center gap-1.5 rounded-full border border-charcoal/20 px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-charcoal uppercase hover:border-forest hover:text-forest"
                         >
                           <RotateCcw className="h-3.5 w-3.5" />
                           <span>Edit &amp; Resubmit</span>
-                        </button>
+                        </Link>
                       </div>
                     )}
 
@@ -916,7 +550,64 @@ export function OwnerDashboard() {
               </div>
 
               {selectedShop && (
-                <div className="grid grid-cols-1 gap-10 border-t border-charcoal/12 pt-10 lg:grid-cols-12">
+                <div className="space-y-10 border-t border-charcoal/12 pt-10">
+                  {/* 3D Shop Preview */}
+                  <div className="border border-charcoal/12 bg-beige/45 p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <h3 className="flex items-center gap-2 text-xl font-semibold text-charcoal">
+                          <Box className="h-5 w-5 text-forest" />
+                          3D Shop View — {selectedShop.name}
+                        </h3>
+                        <p className="mt-1 text-xs text-stone">
+                          Drag to rotate and scroll to zoom inside your assigned 3D store.
+                        </p>
+                      </div>
+                      {ownerScene && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={`rounded-full px-3 py-1 font-mono text-[11px] uppercase ${
+                              ownerScene.isPublished
+                                ? "bg-forest text-cream"
+                                : "bg-sand text-charcoal"
+                            }`}
+                          >
+                            {ownerScene.isPublished ? "3D Published" : "3D Draft"}
+                          </span>
+                          <Link
+                            href={`/dashboard/manage-3d/${encodeURIComponent(selectedShop.id)}`}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-1.5 text-xs font-semibold tracking-[0.12em] text-cream uppercase transition-colors hover:bg-forest-dark"
+                          >
+                            <Box className="h-3.5 w-3.5" />
+                            Manage 3D Shop
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="mt-4">
+                      {loadingOwnerScene ? (
+                        <div className="flex h-[340px] items-center justify-center border border-charcoal/12 bg-cream font-mono text-xs text-stone">
+                          Loading 3D shop...
+                        </div>
+                      ) : ownerScene ? (
+                        <div className="space-y-2">
+                          <p className="font-mono text-[11px] text-stone">
+                            Scene v{ownerScene.activeVersion} · Engine: {ownerScene.engine}
+                          </p>
+                          <ShopGlbPreview
+                            modelUrl={getShopPhotoProxyUrl(ownerScene.modelAssetId)}
+                          />
+                        </div>
+                      ) : (
+                        <div className="border border-dashed border-charcoal/20 bg-cream p-6 text-center text-xs text-stone">
+                          Your 3D shop model is not available yet.
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
                   {/* Add Product Form */}
                   <div className="lg:col-span-5">
                     <div className="border border-charcoal/12 bg-beige/45 p-6">
@@ -1167,6 +858,7 @@ export function OwnerDashboard() {
                       </>
                     )}
                   </div>
+                </div>
                 </div>
               )}
             </>

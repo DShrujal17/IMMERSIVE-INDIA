@@ -45,14 +45,29 @@ builder.Services.AddSingleton(jwtSettings);
 builder.Services.AddSingleton(adminSettings);
 builder.Services.Configure<MongoDbSettings>(builder.Configuration.GetSection(MongoDbSettings.SectionName));
 builder.Services.Configure<FileStorageSettings>(builder.Configuration.GetSection(FileStorageSettings.SectionName));
+builder.Services.Configure<ReconstructionSettings>(builder.Configuration.GetSection(ReconstructionSettings.SectionName));
+builder.Services.AddHttpClient("Reconstruction", (sp, client) =>
+{
+    var settings = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<ReconstructionSettings>>().Value;
+    client.Timeout = TimeSpan.FromSeconds(Math.Max(10, settings.TimeoutSeconds));
+});
 builder.Services.AddSingleton<IMongoDbContext, MongoDbContext>();
-builder.Services.AddSingleton<IFileStorage, VolumeFileStorage>();
+var storageProvider = builder.Configuration.GetValue<string>("FileStorage:Provider");
+if (string.Equals(storageProvider, "S3", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddSingleton<IFileStorage, S3FileStorage>();
+}
+else
+{
+    builder.Services.AddSingleton<IFileStorage, VolumeFileStorage>();
+}
 builder.Services.AddScoped<UserEmailIndexProvisioner>();
 builder.Services.AddScoped<BackendIndexProvisioner>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IShopRepository, ShopRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IAssetRepository, AssetRepository>();
+builder.Services.AddScoped<ISceneRepository, SceneRepository>();
 builder.Services.AddScoped<IShopRequestRepository, ShopRequestRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IShopService, ShopService>();
@@ -61,6 +76,7 @@ builder.Services.AddScoped<IOwnerProductService, OwnerProductService>();
 builder.Services.AddScoped<IShopPhotoService, ShopPhotoService>();
 builder.Services.AddScoped<IShopRequestService, ShopRequestService>();
 builder.Services.AddScoped<IAdminShopRequestService, AdminShopRequestService>();
+builder.Services.AddScoped<IAdminSceneService, AdminSceneService>();
 builder.Services.AddScoped<IShopPhotoContentService, ShopPhotoContentService>();
 builder.Services.AddScoped<IAdminBootstrapService, AdminBootstrapService>();
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();

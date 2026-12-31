@@ -7,6 +7,7 @@ namespace ImmersiveIndia.Api.Models;
 public static class ShopRequestStatuses
 {
     public const string Pending = "Pending";
+    public const string Accepted = "Accepted";
     public const string Approved = "Approved";
     public const string Rejected = "Rejected";
 }
@@ -57,6 +58,9 @@ public sealed class ShopRequest : IValidatableObject
     [BsonElement("approvedShopId")]
     public ObjectId? ApprovedShopId { get; set; }
 
+    [BsonElement("draftSceneId")]
+    public ObjectId? DraftSceneId { get; set; }
+
     [BsonElement("createdAt")]
     public DateTime CreatedAt { get; set; }
 
@@ -82,7 +86,7 @@ public sealed class ShopRequest : IValidatableObject
             yield return new ValidationResult("Photo asset IDs must be valid.", [nameof(PhotoAssetIds)]);
         }
 
-        if (Status is not (ShopRequestStatuses.Pending or ShopRequestStatuses.Approved or ShopRequestStatuses.Rejected))
+        if (Status is not (ShopRequestStatuses.Pending or ShopRequestStatuses.Accepted or ShopRequestStatuses.Approved or ShopRequestStatuses.Rejected))
         {
             yield return new ValidationResult("Unknown shop request status.", [nameof(Status)]);
         }

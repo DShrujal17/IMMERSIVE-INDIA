@@ -54,6 +54,13 @@ export interface Product {
   price: string;
   currency: string;
   isAvailable: boolean;
+  availableQuantity?: number;
+  discountPercent?: number;
+  offerLabel?: string | null;
+  frontImageUrl?: string | null;
+  backImageUrl?: string | null;
+  sideImageUrl?: string | null;
+  modelUrl?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -96,7 +103,7 @@ export interface ShopPhotoUploadResponse {
   assets: UploadedShopPhotoAsset[];
 }
 
-export type ShopRequestStatus = "Pending" | "Approved" | "Rejected";
+export type ShopRequestStatus = "Pending" | "Accepted" | "Approved" | "Rejected";
 
 export interface ShopRequestInput {
   shopName: string;
@@ -221,6 +228,47 @@ export interface ApiError {
   message: string;
   status?: number;
   fieldErrors?: Record<string, string[]>;
+}
+
+export interface ShopSceneResponse {
+  shopId: string;
+  sceneId: string;
+  name: string;
+  activeVersion: number;
+  isPublished: boolean;
+  modelAssetId: string;
+  modelUrl: string;
+  engine: string;
+  metadata: Record<string, unknown>;
+  updatedAt: string;
+}
+
+export interface HotspotItemResponse {
+  id: string;
+  shopId: string;
+  sceneId: string;
+  sceneVersion: number;
+  slotId: string;
+  shelfId: string;
+  productId: string;
+  position: [number, number, number];
+  rotation: [number, number, number];
+  scale: [number, number, number];
+  pickupPosition: [number, number, number];
+  product: Product | null;
+}
+
+export interface SceneHotspotsResponse {
+  sceneId: string;
+  version: number;
+  items: HotspotItemResponse[];
+}
+
+export interface PublishShopResponse {
+  shopId: string;
+  isPublished: boolean;
+  startSceneId: string | null;
+  publishedAt: string | null;
 }
 
 export type ApiResult<T> =

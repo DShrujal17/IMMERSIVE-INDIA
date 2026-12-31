@@ -49,4 +49,21 @@ public sealed class ShopRepository(IMongoDbContext context) : IShopRepository
         await Collection.Find(shop => shop.OwnerId == ownerId)
             .SortByDescending(shop => shop.CreatedAt)
             .ToListAsync(cancellationToken);
+
+    public async Task UpdateScenePublicationAsync(
+        ObjectId shopId,
+        ObjectId? startSceneId,
+        bool isPublished,
+        ObjectId? publishedBy,
+        DateTime? publishedAt,
+        CancellationToken cancellationToken = default)
+    {
+        var update = Builders<Shop>.Update
+            .Set(shop => shop.StartSceneId, startSceneId)
+            .Set(shop => shop.IsPublished, isPublished)
+            .Set(shop => shop.PublishedBy, publishedBy)
+            .Set(shop => shop.PublishedAt, publishedAt)
+            .Set(shop => shop.UpdatedAt, DateTime.UtcNow);
+        await Collection.UpdateOneAsync(shop => shop.Id == shopId, update, cancellationToken: cancellationToken);
+    }
 }

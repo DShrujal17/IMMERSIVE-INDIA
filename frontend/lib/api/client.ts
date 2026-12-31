@@ -56,7 +56,7 @@ function getDefaultErrorMessage(status: number, path: string): string {
 
 export async function fetchFromBackend<T>(
   path: string,
-  init?: RequestInit
+  init?: RequestInit & { timeoutMs?: number }
 ): Promise<ApiResult<T>> {
   const baseUrl = getBackendBaseUrl();
   if (!baseUrl) {
@@ -75,6 +75,7 @@ export async function fetchFromBackend<T>(
   const url = `${baseUrl}${normalizedPath}`;
 
   try {
+    const timeoutMs = init?.timeoutMs ?? REQUEST_TIMEOUT_MS;
     const response = await fetch(url, {
       ...init,
       cache: "no-store",
@@ -82,7 +83,7 @@ export async function fetchFromBackend<T>(
         Accept: "application/json",
         ...(init?.headers ?? {}),
       },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
 
     if (!response.ok) {

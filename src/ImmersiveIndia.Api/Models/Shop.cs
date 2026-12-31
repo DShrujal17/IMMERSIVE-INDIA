@@ -18,6 +18,7 @@ public sealed class Shop : IValidatableObject
     [BsonElement("shopRequestId")]
     [RequiredObjectId]
     public ObjectId ShopRequestId { get; set; }
+
     [BsonElement("name")]
     [Required]
     public string Name { get; set; } = string.Empty;

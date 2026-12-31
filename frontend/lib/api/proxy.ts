@@ -27,6 +27,7 @@ export async function proxyAuthedJson<T>(
     method?: string;
     body?: unknown;
     successStatus?: number;
+    timeoutMs?: number;
   }
 ) {
   const token = await getAccessToken();
@@ -48,6 +49,7 @@ export async function proxyAuthedJson<T>(
     method: options?.method ?? "GET",
     headers,
     body: serializedBody,
+    timeoutMs: options?.timeoutMs,
   });
 
   if (!result.ok) {

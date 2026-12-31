@@ -130,6 +130,9 @@ internal static class AdminReviewChecks
         await ExpectAsync<NotFoundAppException>(() => content.OpenAsync(photoId, anonymous));
 
         photo.Kind = AssetKinds.SceneModel;
+        await ExpectAsync<NotFoundAppException>(() => content.OpenAsync(photoId, anonymous));
+        await CheckContentAsync(content, photoId, admin);
+        photo.Kind = AssetKinds.Texture;
         await ExpectAsync<NotFoundAppException>(() => content.OpenAsync(photoId, admin));
         photo.Kind = AssetKinds.ShopPhoto;
         storage.Missing = true;
@@ -221,6 +224,12 @@ internal static class AdminReviewChecks
             if (r is not null) { r.Status = ShopRequestStatuses.Rejected; r.RejectionReason = reason; r.ReviewedBy = adminId; r.ReviewedAt = DateTime.UtcNow; }
             return Task.FromResult(r);
         }
+        public Task<ShopRequest?> AcceptPendingAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
+        public Task SetDraftSceneAsync(ObjectId id, ObjectId sceneId, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
+        public Task<ShopRequest?> AssignAcceptedAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
         public Task<ShopRequest?> ApprovePendingAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default)
         {
             if (FailNextApproval) { FailNextApproval = false; throw new ConflictAppException("Simulated repository conflict."); }
@@ -260,6 +269,11 @@ internal static class AdminReviewChecks
 
         public Task<IReadOnlyList<Shop>> GetByOwnerIdAsync(
             ObjectId ownerId, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
+
+        public Task UpdateScenePublicationAsync(
+            ObjectId shopId, ObjectId? startSceneId, bool isPublished, ObjectId? publishedBy,
+            DateTime? publishedAt, CancellationToken cancellationToken = default) =>
             throw new NotSupportedException();
     }
 

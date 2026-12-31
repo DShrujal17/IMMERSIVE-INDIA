@@ -27,7 +27,7 @@ export async function GET(
     const response = await fetch(targetUrl, {
       cache: "no-store",
       headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(30000),
     });
 
     if (!response.ok) {

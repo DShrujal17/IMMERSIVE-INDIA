@@ -11,6 +11,27 @@ public sealed class AdminShopRequestService(
     IShopRequestRepository requests,
     IAssetRepository assets) : IAdminShopRequestService
 {
+    public async Task<AdminShopRequestDetailResponse> AcceptAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default)
+    {
+        _ = await requests.AcceptPendingAsync(id, adminId, cancellationToken)
+            ?? throw new ConflictAppException("Only a pending request can be accepted.");
+        return await GetByIdAsync(id, cancellationToken);
+    }
+
+    public async Task<AdminShopRequestDetailResponse> AssignAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            _ = await requests.AssignAcceptedAsync(id, adminId, cancellationToken)
+                ?? throw new ConflictAppException("Only an accepted request with a generated 3D shop can be assigned.");
+        }
+        catch (InvalidOperationException ex)
+        {
+            throw new ConflictAppException(ex.Message);
+        }
+        return await GetByIdAsync(id, cancellationToken);
+    }
+
     public async Task<AdminShopRequestDetailResponse> ApproveAsync(ObjectId id, ObjectId adminId, CancellationToken cancellationToken = default)
     {
         _ = await requests.ApprovePendingAsync(id, adminId, cancellationToken)
@@ -120,7 +141,7 @@ public sealed class AdminShopRequestService(
 
         var value = status.Trim();
         foreach (var allowed in new[]
-                 { ShopRequestStatuses.Pending, ShopRequestStatuses.Approved, ShopRequestStatuses.Rejected })
+                 { ShopRequestStatuses.Pending, ShopRequestStatuses.Accepted, ShopRequestStatuses.Approved, ShopRequestStatuses.Rejected })
         {
             if (string.Equals(value, allowed, StringComparison.OrdinalIgnoreCase))
             {
