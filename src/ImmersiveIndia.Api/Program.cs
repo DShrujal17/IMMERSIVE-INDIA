@@ -52,8 +52,16 @@ builder.Services.AddHttpClient("Reconstruction", (sp, client) =>
     client.Timeout = TimeSpan.FromSeconds(Math.Max(10, settings.TimeoutSeconds));
 });
 builder.Services.AddSingleton<IMongoDbContext, MongoDbContext>();
+builder.Services.AddHttpClient("Cloudinary", client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(60);
+});
 var storageProvider = builder.Configuration.GetValue<string>("FileStorage:Provider");
-if (string.Equals(storageProvider, "S3", StringComparison.OrdinalIgnoreCase))
+if (string.Equals(storageProvider, "Cloudinary", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddSingleton<IFileStorage, CloudinaryFileStorage>();
+}
+else if (string.Equals(storageProvider, "S3", StringComparison.OrdinalIgnoreCase))
 {
     builder.Services.AddSingleton<IFileStorage, S3FileStorage>();
 }
