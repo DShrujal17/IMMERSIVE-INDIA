@@ -1,0 +1,48 @@
+using ImmersiveIndia.Api.Infrastructure.MongoDB;
+using ImmersiveIndia.Api.Models;
+using ImmersiveIndia.Api.Repositories.Interfaces;
+using MongoDB.Bson;
+using MongoDB.Driver;
+
+namespace ImmersiveIndia.Api.Repositories.Implementations;
+
+// Read-only queries adapted from the teammate's shop repository. Index creation belongs to approval work.
+public sealed class ShopRepository(IMongoDbContext context) : IShopRepository
+{
+    public const string CollectionName = "shops";
+
+    private IMongoCollection<Shop> Collection => context.GetCollection<Shop>(CollectionName);
+
+    public async Task<IReadOnlyList<Shop>> GetPublicShopsAsync(CancellationToken cancellationToken = default)
+    {
+        var filter = Builders<Shop>.Filter.And(
+            Builders<Shop>.Filter.Eq(shop => shop.IsActive, true),
+            Builders<Shop>.Filter.Eq(shop => shop.IsProfileVisible, true));
+
+        return await Collection.Find(filter)
+            .SortByDescending(shop => shop.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<Shop?> GetByIdAsync(ObjectId shopId, CancellationToken cancellationToken = default) =>
+        await Collection.Find(shop => shop.Id == shopId).FirstOrDefaultAsync(cancellationToken);
+
+    public async Task<bool> IsPublicPhotoAsync(ObjectId assetId, CancellationToken cancellationToken = default)
+    {
+        var shop = await Collection.Find(shop => shop.IsActive && shop.IsProfileVisible &&
+            shop.PhotoAssetIds.Contains(assetId)).FirstOrDefaultAsync(cancellationToken);
+        if (shop is null) return false;
+        var requests = context.GetCollection<ShopRequest>(ShopRequestCollectionName);
+        return await requests.Find(request => request.Id == shop.ShopRequestId &&
+            request.Status == ShopRequestStatuses.Approved && request.ApprovedShopId == shop.Id)
+            .AnyAsync(cancellationToken);
+    }
+
+    private const string ShopRequestCollectionName = "shopRequests";
+
+    public async Task<IReadOnlyList<Shop>> GetByOwnerIdAsync(
+        ObjectId ownerId, CancellationToken cancellationToken = default) =>
+        await Collection.Find(shop => shop.OwnerId == ownerId)
+            .SortByDescending(shop => shop.CreatedAt)
+            .ToListAsync(cancellationToken);
+}
