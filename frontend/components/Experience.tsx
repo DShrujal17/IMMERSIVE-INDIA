@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 const EXPERIENCE_BLOCKS = [
   {
@@ -75,14 +75,14 @@ export function Experience() {
                 delay: 0.12,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative mt-10 aspect-[4/3] w-full overflow-hidden bg-sand"
+              className="group relative mt-10 aspect-[4/3] w-full overflow-hidden bg-sand"
             >
               <Image
                 src="/images/experience-store.jpg"
                 alt="Editorial view of an Indian neighbourhood grocery store counter and wooden shelves"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </motion.div>
           </div>
@@ -105,15 +105,17 @@ export function Experience() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className={`group relative w-full text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest ${
-                    isActive ? "bg-cream/55 px-6 sm:px-8" : "px-2 sm:px-4"
+                    isActive ? "bg-cream/65 px-6 sm:px-8" : "px-2 sm:px-4"
                   } py-10 first:pt-8 last:pb-8 lg:py-12`}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`absolute top-0 bottom-0 left-0 w-1 transition-colors duration-300 ${
-                      isActive ? "bg-forest" : "bg-transparent"
-                    }`}
-                  />
+                  {isActive && (
+                    <motion.span
+                      layoutId="experience-active-bar"
+                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                      aria-hidden="true"
+                      className="absolute top-0 bottom-0 left-0 w-1 bg-forest"
+                    />
+                  )}
 
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="font-mono text-xs tracking-[0.2em] text-forest uppercase">
@@ -136,15 +138,19 @@ export function Experience() {
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-stone">
                     {block.description}
                   </p>
-                  <p
-                    className={`mt-3 max-w-xl text-sm leading-relaxed transition-all duration-300 ${
-                      isActive
-                        ? "max-h-24 text-charcoal/80 opacity-100"
-                        : "max-h-0 overflow-hidden opacity-0"
-                    }`}
-                  >
-                    {block.detail}
-                  </p>
+                  <AnimatePresence initial={false}>
+                    {isActive && (
+                      <motion.p
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.28 }}
+                        className="mt-3 max-w-xl overflow-hidden text-sm leading-relaxed text-charcoal/85"
+                      >
+                        {block.detail}
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
                 </motion.button>
               );
             })}

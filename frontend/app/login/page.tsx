@@ -4,7 +4,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   AlertCircle,
   ArrowRight,
@@ -77,14 +77,20 @@ function LoginFormContent() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="relative hidden overflow-hidden bg-charcoal text-cream lg:col-span-5 lg:flex lg:flex-col lg:justify-between"
       >
-        <Image
-          src="/images/hero-store.jpg"
-          alt="Warm-lit modern Indian retail store interior"
-          fill
-          priority
-          sizes="40vw"
-          className="object-cover opacity-55"
-        />
+        <motion.div
+          animate={{ scale: [1, 1.05, 1] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-0"
+        >
+          <Image
+            src="/images/local-storefront.jpg"
+            alt="Golden-hour modern Indian retail store interior and counter"
+            fill
+            priority
+            sizes="40vw"
+            className="object-cover opacity-55"
+          />
+        </motion.div>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-charcoal/40"
@@ -126,34 +132,44 @@ function LoginFormContent() {
           Enter your registered email and password to continue.
         </p>
 
-        {justRegistered && (
-          <div
-            role="status"
-            className="mt-6 flex items-start gap-3 border border-forest/25 bg-forest/10 px-4 py-3.5 text-sm text-forest"
-          >
-            <CheckCircle2
-              className="mt-0.5 h-4 w-4 shrink-0"
-              aria-hidden="true"
-            />
-            <span>
-              Account created successfully. Sign in below to receive your
-              session token.
-            </span>
-          </div>
-        )}
+        <AnimatePresence>
+          {justRegistered && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              role="status"
+              className="mt-6 flex items-start gap-3 border border-forest/25 bg-forest/10 px-4 py-3.5 text-sm text-forest"
+            >
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                Account created successfully. Sign in below to receive your
+                session token.
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-        {error && (
-          <div
-            role="alert"
-            className="mt-6 flex items-start gap-3 border border-red-800/25 bg-red-950/5 px-4 py-3.5 text-sm text-red-900"
-          >
-            <AlertCircle
-              className="mt-0.5 h-4 w-4 shrink-0"
-              aria-hidden="true"
-            />
-            <span>{error}</span>
-          </div>
-        )}
+        <AnimatePresence>
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              role="alert"
+              className="mt-6 flex items-start gap-3 border border-red-800/25 bg-red-950/5 px-4 py-3.5 text-sm text-red-900"
+            >
+              <AlertCircle
+                className="mt-0.5 h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              <span>{error}</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-6">
           <div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
   ArrowRight,
@@ -128,14 +128,20 @@ export default function RegisterPage() {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="relative hidden overflow-hidden bg-charcoal text-cream lg:col-span-5 lg:flex lg:flex-col lg:justify-between"
             >
-              <Image
-                src="/images/experience-store.jpg"
-                alt="Editorial view of an Indian neighbourhood store"
-                fill
-                priority
-                sizes="40vw"
-                className="object-cover opacity-55"
-              />
+              <motion.div
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src="/images/kirana-spices.jpg"
+                  alt="Warm editorial shelves of Indian spices, grains, and jars"
+                  fill
+                  priority
+                  sizes="40vw"
+                  className="object-cover opacity-55"
+                />
+              </motion.div>
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-charcoal/40"
@@ -221,35 +227,40 @@ export default function RegisterPage() {
                     Choose your account role and complete your details below.
                   </p>
 
-                  {error && (
-                    <div
-                      role="alert"
-                      className="mt-6 border border-red-800/25 bg-red-950/5 px-4 py-3.5 text-sm text-red-900"
-                    >
-                      <div className="flex items-start gap-3">
-                        <AlertCircle
-                          className="mt-0.5 h-4 w-4 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{error}</span>
-                      </div>
-                      {Object.keys(fieldErrors).length > 0 && (
-                        <ul className="mt-2 list-disc space-y-1 pl-7 text-xs">
-                          {Object.entries(fieldErrors).flatMap(
-                            ([field, messages]) =>
-                              messages.map((msg, idx) => (
-                                <li key={`${field}-${idx}`}>
-                                  <span className="font-mono uppercase">
-                                    {field}:
-                                  </span>{" "}
-                                  {msg}
-                                </li>
-                              ))
-                          )}
-                        </ul>
-                      )}
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {error && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        role="alert"
+                        className="mt-6 border border-red-800/25 bg-red-950/5 px-4 py-3.5 text-sm text-red-900"
+                      >
+                        <div className="flex items-start gap-3">
+                          <AlertCircle
+                            className="mt-0.5 h-4 w-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{error}</span>
+                        </div>
+                        {Object.keys(fieldErrors).length > 0 && (
+                          <ul className="mt-2 list-disc space-y-1 pl-7 text-xs">
+                            {Object.entries(fieldErrors).flatMap(
+                              ([field, messages]) =>
+                                messages.map((msg, idx) => (
+                                  <li key={`${field}-${idx}`}>
+                                    <span className="font-mono uppercase">
+                                      {field}:
+                                    </span>{" "}
+                                    {msg}
+                                  </li>
+                                ))
+                            )}
+                          </ul>
+                        )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
                   <form
                     onSubmit={handleSubmit}
@@ -270,19 +281,30 @@ export default function RegisterPage() {
                               type="button"
                               onClick={() => setRole(option.value)}
                               aria-pressed={selected}
-                              className={`flex items-start gap-3.5 border p-4 text-left transition-all ${
+                              className={`relative flex items-start gap-3.5 overflow-hidden border p-4 text-left transition-colors ${
                                 selected
-                                  ? "border-forest bg-forest text-cream"
+                                  ? "border-forest text-cream"
                                   : "border-charcoal/15 bg-cream text-charcoal hover:border-charcoal/35"
                               }`}
                             >
+                              {selected && (
+                                <motion.span
+                                  layoutId="register-role-highlight"
+                                  transition={{
+                                    type: "spring",
+                                    stiffness: 340,
+                                    damping: 30,
+                                  }}
+                                  className="absolute inset-0 bg-forest"
+                                />
+                              )}
                               <Icon
-                                className={`mt-0.5 h-5 w-5 shrink-0 ${
+                                className={`relative z-10 mt-0.5 h-5 w-5 shrink-0 ${
                                   selected ? "text-cream" : "text-forest"
                                 }`}
                                 aria-hidden="true"
                               />
-                              <div>
+                              <div className="relative z-10">
                                 <p className="text-sm font-semibold">
                                   {option.title}
                                 </p>
