@@ -2,7 +2,7 @@
 
 import { Component, Suspense, useEffect, useMemo, type ReactNode } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Billboard, Line, Text, useGLTF } from "@react-three/drei";
+import { Line, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import type { HotspotItemResponse } from "@/lib/api/types";
 import { getNavDebugCells } from "@/lib/three/navGrid";
@@ -212,18 +212,6 @@ export default function Customer3dShopCanvas({
                     <meshStandardMaterial color="#C98A2B" roughness={0.5} />
                   </mesh>
                 )}
-                <Billboard position={[item.position[0], item.position[1] + 0.36, item.position[2]]}>
-                  <Text
-                    fontSize={0.07}
-                    color="#181A18"
-                    outlineWidth={0.012}
-                    outlineColor="#F7F5F0"
-                    anchorX="center"
-                    anchorY="middle"
-                  >
-                    {item.product.name}
-                  </Text>
-                </Billboard>
               </group>
             );
           })}

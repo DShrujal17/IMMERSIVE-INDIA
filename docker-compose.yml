@@ -6,8 +6,6 @@ services:
     container_name: immersive-india-reconstruction
     ports:
       - "8000:8000"
-    env_file:
-      - path: ./reconstruction-service/.env
-        required: false
     environment:
       PORT: "8000"
+      GEMINI_API_KEY: ${GEMINI_API_KEY_3D:-}
