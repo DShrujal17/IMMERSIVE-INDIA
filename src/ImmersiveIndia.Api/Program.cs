@@ -18,6 +18,8 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using MongoDB.Bson;
 
+LoadRootDotEnv();
+
 var bootstrapAdmin = args.Contains("--bootstrap-admin", StringComparer.Ordinal);
 var inspectUserIndex = args.Contains("--inspect-user-email-index", StringComparer.Ordinal);
 var ensureUserIndex = args.Contains("--ensure-user-email-index", StringComparer.Ordinal);
@@ -52,8 +54,16 @@ builder.Services.AddHttpClient("Reconstruction", (sp, client) =>
     client.Timeout = TimeSpan.FromSeconds(Math.Max(10, settings.TimeoutSeconds));
 });
 builder.Services.AddSingleton<IMongoDbContext, MongoDbContext>();
+builder.Services.AddHttpClient("Cloudinary", client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(60);
+});
 var storageProvider = builder.Configuration.GetValue<string>("FileStorage:Provider");
-if (string.Equals(storageProvider, "S3", StringComparison.OrdinalIgnoreCase))
+if (string.Equals(storageProvider, "Cloudinary", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddSingleton<IFileStorage, CloudinaryFileStorage>();
+}
+else if (string.Equals(storageProvider, "S3", StringComparison.OrdinalIgnoreCase))
 {
     builder.Services.AddSingleton<IFileStorage, S3FileStorage>();
 }
@@ -248,3 +258,40 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+public partial class Program
+{
+    private static void LoadRootDotEnv()
+    {
+        foreach (var startDir in new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory })
+        {
+            for (var dir = new DirectoryInfo(startDir); dir is not null; dir = dir.Parent)
+            {
+                var envFile = Path.Combine(dir.FullName, ".env");
+                if (!File.Exists(envFile)) continue;
+
+                foreach (var rawLine in File.ReadAllLines(envFile))
+                {
+                    var line = rawLine.Trim();
+                    if (string.IsNullOrEmpty(line) || line.StartsWith('#')) continue;
+                    var idx = line.IndexOf('=');
+                    if (idx <= 0) continue;
+
+                    var key = line[..idx].Trim();
+                    var val = line[(idx + 1)..].Trim();
+                    if (val.Length >= 2 &&
+                        ((val.StartsWith('"') && val.EndsWith('"')) || (val.StartsWith('\'') && val.EndsWith('\''))))
+                    {
+                        val = val[1..^1];
+                    }
+
+                    if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable(key)))
+                    {
+                        Environment.SetEnvironmentVariable(key, val);
+                    }
+                }
+                return;
+            }
+        }
+    }
+}

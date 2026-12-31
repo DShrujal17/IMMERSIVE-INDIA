@@ -4,8 +4,14 @@ public sealed class FileStorageSettings
 {
     public const string SectionName = "FileStorage";
 
-    // "Volume" (local directory) or "S3" (MinIO local S3 or AWS S3).
+    // "Volume" (local directory), "S3" (MinIO / AWS S3), or "Cloudinary".
     public string Provider { get; set; } = "Volume";
+
+    // Cloudinary settings (stored in User Secrets / environment variables).
+    public string CloudinaryCloudName { get; set; } = string.Empty;
+    public string CloudinaryApiKey { get; set; } = string.Empty;
+    public string CloudinaryApiSecret { get; set; } = string.Empty;
+    public string CloudinaryFolder { get; set; } = "immersive-india";
 
     // Absolute directory outside the source repository, mounted as a persistent volume in containers.
     public string RootPath { get; set; } = string.Empty;
