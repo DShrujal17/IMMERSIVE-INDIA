@@ -31,6 +31,9 @@ import type {
 } from "@/lib/api/types";
 import { getShopPhotoProxyUrl } from "@/lib/api/shops";
 import { ShopGlbPreview } from "@/components/three/ShopGlbPreview";
+import { PaginationControls } from "@/components/PaginationControls";
+
+const ITEMS_PER_PAGE = 6;
 
 type OwnerTab = "onboarding" | "shops";
 
@@ -40,10 +43,12 @@ export function OwnerDashboard() {
   // Owner requests list
   const [requests, setRequests] = useState<ShopRequestItem[]>([]);
   const [loadingRequests, setLoadingRequests] = useState(true);
+  const [requestsPage, setRequestsPage] = useState(1);
 
   // Owner approved shops & products
   const [shops, setShops] = useState<OwnerShop[]>([]);
   const [loadingShops, setLoadingShops] = useState(true);
+  const [shopsPage, setShopsPage] = useState(1);
   const [selectedShop, setSelectedShop] = useState<OwnerShop | null>(null);
 
   const [productsData, setProductsData] = useState<ProductListResponse | null>(
@@ -413,8 +418,14 @@ export function OwnerDashboard() {
                 <strong className="text-charcoal">Add Your Shop</strong> above to get started.
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                {requests.map((req) => (
+              <>
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                  {requests
+                    .slice(
+                      (requestsPage - 1) * ITEMS_PER_PAGE,
+                      requestsPage * ITEMS_PER_PAGE
+                    )
+                    .map((req) => (
                   <motion.div
                     key={req.id}
                     initial={{ opacity: 0, y: 10 }}
@@ -484,7 +495,16 @@ export function OwnerDashboard() {
                     )}
                   </motion.div>
                 ))}
-              </div>
+                </div>
+                <PaginationControls
+                  page={requestsPage}
+                  totalPages={Math.max(1, Math.ceil(requests.length / ITEMS_PER_PAGE))}
+                  totalItems={requests.length}
+                  pageSize={ITEMS_PER_PAGE}
+                  itemLabel="requests"
+                  onPageChange={setRequestsPage}
+                />
+              </>
             )}
           </div>
         </div>
@@ -507,7 +527,12 @@ export function OwnerDashboard() {
           ) : (
             <>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                {shops.map((shop) => {
+                {shops
+                  .slice(
+                    (shopsPage - 1) * ITEMS_PER_PAGE,
+                    shopsPage * ITEMS_PER_PAGE
+                  )
+                  .map((shop) => {
                   const isSelected = selectedShop?.id === shop.id;
                   return (
                     <button
@@ -548,6 +573,14 @@ export function OwnerDashboard() {
                   );
                 })}
               </div>
+              <PaginationControls
+                page={shopsPage}
+                totalPages={Math.max(1, Math.ceil(shops.length / ITEMS_PER_PAGE))}
+                totalItems={shops.length}
+                pageSize={ITEMS_PER_PAGE}
+                itemLabel="shops"
+                onPageChange={setShopsPage}
+              />
 
               {selectedShop && (
                 <div className="space-y-10 border-t border-charcoal/12 pt-10">

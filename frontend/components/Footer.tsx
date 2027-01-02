@@ -22,7 +22,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:col-span-7">
             <div>
               <h2 className="font-mono text-xs tracking-[0.16em] text-stone uppercase">
                 Navigate
@@ -79,29 +79,7 @@ export function Footer() {
               </ul>
             </div>
 
-            <div>
-              <h2 className="font-mono text-xs tracking-[0.16em] text-stone uppercase">
-                Information
-              </h2>
-              <ul className="mt-4 space-y-3 text-sm">
-                <li>
-                  <Link
-                    href="/#final-cta"
-                    className="transition-colors hover:text-forest"
-                  >
-                    Contact
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/#home"
-                    className="transition-colors hover:text-forest"
-                  >
-                    Privacy Policy
-                  </Link>
-                </li>
-              </ul>
-            </div>
+            
           </div>
         </div>
 

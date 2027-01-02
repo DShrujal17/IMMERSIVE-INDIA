@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
@@ -42,6 +43,7 @@ const ROLE_OPTIONS: {
 ];
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [role, setRole] = useState<PublicRegisterRole>("Customer");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -89,7 +91,10 @@ export default function RegisterPage() {
         }),
       });
 
-      const payload = (await response.json()) as AuthUser & { error?: ApiError };
+      const payload = (await response.json()) as AuthUser & {
+        authenticated?: boolean;
+        error?: ApiError;
+      };
 
       if (!response.ok) {
         setError(
@@ -99,6 +104,12 @@ export default function RegisterPage() {
         if (payload?.error?.fieldErrors) {
           setFieldErrors(payload.error.fieldErrors);
         }
+        return;
+      }
+
+      if (payload.authenticated) {
+        router.push("/dashboard");
+        router.refresh();
         return;
       }
 
