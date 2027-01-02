@@ -171,6 +171,90 @@ function gridToWorld(
   ];
 }
 
+function computeReachableSet(
+  grid: NavGridData,
+  startC: number,
+  startR: number
+): Uint8Array {
+  const total = grid.cols * grid.rows;
+  const reachable = new Uint8Array(total);
+  const startIdx = startR * grid.cols + startC;
+  if (grid.walkable[startIdx] !== 1) {
+    return reachable;
+  }
+
+  const queue: number[] = [startIdx];
+  reachable[startIdx] = 1;
+  let head = 0;
+
+  const orthoAndDiag: [number, number][] = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+    [1, 1],
+    [1, -1],
+    [-1, 1],
+    [-1, -1],
+  ];
+
+  while (head < queue.length) {
+    const cur = queue[head++];
+    const cr = Math.floor(cur / grid.cols);
+    const cc = cur % grid.cols;
+
+    for (const [dc, dr] of orthoAndDiag) {
+      const nc = cc + dc;
+      const nr = cr + dr;
+      if (nc < 0 || nc >= grid.cols || nr < 0 || nr >= grid.rows) continue;
+      const nIdx = nr * grid.cols + nc;
+      if (reachable[nIdx] || grid.walkable[nIdx] !== 1) continue;
+      if (dc !== 0 && dr !== 0) {
+        if (
+          grid.walkable[cr * grid.cols + nc] !== 1 ||
+          grid.walkable[nr * grid.cols + cc] !== 1
+        ) {
+          continue;
+        }
+      }
+      reachable[nIdx] = 1;
+      queue.push(nIdx);
+    }
+  }
+
+  return reachable;
+}
+
+function findNearestReachable(
+  grid: NavGridData,
+  reachable: Uint8Array,
+  targetC: number,
+  targetR: number,
+  maxRadiusCells: number = 14
+): [number, number] | null {
+  if (reachable[targetR * grid.cols + targetC] === 1) {
+    return [targetC, targetR];
+  }
+
+  let best: [number, number] | null = null;
+  let bestDist = Infinity;
+
+  for (let dr = -maxRadiusCells; dr <= maxRadiusCells; dr++) {
+    for (let dc = -maxRadiusCells; dc <= maxRadiusCells; dc++) {
+      const nc = targetC + dc;
+      const nr = targetR + dr;
+      if (nc < 0 || nc >= grid.cols || nr < 0 || nr >= grid.rows) continue;
+      if (reachable[nr * grid.cols + nc] !== 1) continue;
+      const d = dc * dc + dr * dr;
+      if (d < bestDist) {
+        bestDist = d;
+        best = [nc, nr];
+      }
+    }
+  }
+  return best;
+}
+
 function findNearestWalkable(
   grid: NavGridData,
   startC: number,
@@ -251,8 +335,7 @@ export function findNavPath(
   const [sc0, sr0] = worldToGrid(grid, startWorld[0], startWorld[2]);
   const [gc0, gr0] = worldToGrid(grid, goalWorld[0], goalWorld[2]);
 
-  const startCell = findNearestWalkable(grid, sc0, sr0, 8);
-  const goalCell = findNearestWalkable(grid, gc0, gr0, 8);
+  const startCell = findNearestWalkable(grid, sc0, sr0, 10);
 
   if (!startCell) {
     return {
@@ -261,6 +344,10 @@ export function findNavPath(
       reason: "Shopkeeper starting position is blocked by an obstacle.",
     };
   }
+
+  const reachable = computeReachableSet(grid, startCell[0], startCell[1]);
+  const goalCell = findNearestReachable(grid, reachable, gc0, gr0, 16);
+
   if (!goalCell) {
     return {
       reachable: false,

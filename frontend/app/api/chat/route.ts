@@ -12,6 +12,7 @@ interface ChatProductContext {
   brand?: string;
   category?: string;
   packageSize?: string;
+  description?: string;
   price: string;
   availableQuantity?: number;
   discountPercent?: number;
@@ -34,12 +35,14 @@ interface ChatRequestBody {
 
 export interface ChatAction {
   type: "FETCH_PRODUCT" | "PREPARE_BILL";
+  productId?: string;
   productName?: string;
   quantity?: number;
 }
 
 interface GeminiStructuredReply {
   reply: string;
+  spokenText?: string;
   language?: "en" | "hi";
   actions?: ChatAction[];
 }
@@ -67,7 +70,8 @@ function buildSystemPrompt(
               p.offerLabel || (p.discountPercent && p.discountPercent > 0)
                 ? ` | Offer: ${p.offerLabel ?? `${p.discountPercent}% OFF`}`
                 : "";
-            return `- ${p.name} (${p.brand ?? ""} ${p.packageSize ?? ""}) | Price: ₹${p.price} | ${status}${offer}`;
+            const desc = p.description ? ` | Details: ${p.description}` : "";
+            return `- [ID: ${p.id}] Name: ${p.name} | Brand: ${p.brand ?? "N/A"} | Size: ${p.packageSize ?? "N/A"} | Category: ${p.category ?? "N/A"}${desc} | Price: ₹${p.price} | ${status}${offer}`;
           })
           .join("\n");
 
@@ -84,17 +88,20 @@ ${inventoryLines}
 
 RULES:
 1. Only discuss products from the LIVE SHOP INVENTORY above. Never invent prices or items not listed.
-2. If a customer asks for a product that IS in stock and asks for it / confirms wanting it / says "bring", "give", "fetch", "lao", "de do", "chahiye", include a FETCH_PRODUCT action with the exact product "name" from the inventory and "quantity" (default 1, capped at available stock).
-3. If a product is OUT OF STOCK or not in inventory, politely inform the customer and do NOT emit FETCH_PRODUCT for it.
-4. Proactively mention active offers/discounts when relevant.
-5. If the customer asks for the total bill / checkout / "bill banao", emit { "type": "PREPARE_BILL" }.
-6. Keep replies short (1-3 sentences) so they sound natural when spoken aloud.
+2. Multiple items may share the same Name (e.g. "Biscuit") — always distinguish them using Brand, Size, and Details/Description (e.g. flavor/taste), and ALWAYS copy the exact [ID: ...] into "productId".
+3. If a customer asks for a product that IS in stock and asks for it / confirms wanting it / says "bring", "give", "fetch", "lao", "de do", "chahiye", include a FETCH_PRODUCT action with the exact "productId", "productName", and "quantity" (default 1, capped at available stock).
+4. If a product is OUT OF STOCK or not in inventory, politely inform the customer and do NOT emit FETCH_PRODUCT for it.
+5. Proactively mention active offers/discounts when relevant.
+6. If the customer asks for the total bill / checkout / "bill banao", emit { "type": "PREPARE_BILL" }.
+7. Keep replies short (1-3 sentences) so they sound natural when spoken aloud.
+8. Always include "spokenText": for English, copy "reply"; for Hindi, write the exact same reply in clear phonetic Hinglish (Latin script, e.g. "Namaste ji, yeh raha aapka Parle-G biscuit!") so it can be spoken smoothly by the male voice.
 
 Respond ONLY with valid JSON matching this schema:
 {
   "reply": "string",
+  "spokenText": "string",
   "language": "en" | "hi",
-  "actions": [{ "type": "FETCH_PRODUCT" | "PREPARE_BILL", "productName": "exact name from inventory", "quantity": 1 }]
+  "actions": [{ "type": "FETCH_PRODUCT" | "PREPARE_BILL", "productId": "exact ID from [ID: ...]", "productName": "exact name from inventory", "quantity": 1 }]
 }`;
 }
 
@@ -111,6 +118,10 @@ function parseGeminiResponse(rawText: string, fallbackLang: "en" | "hi"): Gemini
     if (parsed && typeof parsed.reply === "string") {
       return {
         reply: parsed.reply,
+        spokenText:
+          typeof parsed.spokenText === "string" && parsed.spokenText.trim()
+            ? parsed.spokenText.trim()
+            : parsed.reply,
         language: parsed.language === "hi" ? "hi" : fallbackLang,
         actions: Array.isArray(parsed.actions) ? parsed.actions : [],
       };

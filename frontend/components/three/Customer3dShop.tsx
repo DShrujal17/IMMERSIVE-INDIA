@@ -242,12 +242,14 @@ export function Customer3dShop({
 
         {/* Right Column: Bilingual Shopkeeper Chat & Voice + Status + Counter Items */}
         <div className="space-y-4 lg:col-span-4">
-          <ShopkeeperChatPanel
-            shopName={shopName}
-            hotspots={hotspots}
-            mode={interactionMode}
-            onModeChange={setInteractionMode}
-          />
+          {!isFullscreen && (
+            <ShopkeeperChatPanel
+              shopName={shopName}
+              hotspots={hotspots}
+              mode={interactionMode}
+              onModeChange={setInteractionMode}
+            />
+          )}
 
           {/* Status Indicator */}
           <div

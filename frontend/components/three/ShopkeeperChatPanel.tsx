@@ -5,18 +5,21 @@ import { MessageSquare, Mic, MicOff, Send, Volume2, VolumeX } from "lucide-react
 import type { HotspotItemResponse } from "@/lib/api/types";
 import { useSpeechRecognition } from "@/lib/hooks/useSpeechRecognition";
 import { useSpeechSynthesis } from "@/lib/hooks/useSpeechSynthesis";
-import { useShopkeeperStore } from "@/lib/store/useShopkeeperStore";
-
-interface ChatMessage {
-  id: string;
-  role: "user" | "assistant";
-  text: string;
-}
+import {
+  useShopkeeperStore,
+  type ShopkeeperChatMessage,
+} from "@/lib/store/useShopkeeperStore";
 
 interface ChatAction {
   type: "FETCH_PRODUCT" | "PREPARE_BILL";
+  productId?: string;
   productName?: string;
   quantity?: number;
+}
+
+interface PendingFetchItem {
+  productId?: string;
+  productName: string;
 }
 
 export type InteractionMode = "chat" | "talk";
@@ -49,21 +52,21 @@ export function ShopkeeperChatPanel({
   const [language, setLanguage] = useState<"en" | "hi">("en");
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: "welcome",
-      role: "assistant",
-      text: `Namaste! Welcome to ${shopName}. Ask me for any product, price, or offer in English or Hindi.`,
-    },
-  ]);
 
-  const pendingQueueRef = useRef<string[]>([]);
+  const pendingQueueRef = useRef<PendingFetchItem[]>([]);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const phase = useShopkeeperStore((s) => s.phase);
+  const messages = useShopkeeperStore((s) => s.chatMessages);
+  const initChatWelcome = useShopkeeperStore((s) => s.initChatWelcome);
+  const appendChatMessage = useShopkeeperStore((s) => s.appendChatMessage);
   const requestProductByName = useShopkeeperStore((s) => s.requestProductByName);
   const { isSupported: ttsSupported, isMuted, setIsMuted, speak, stopSpeaking } =
     useSpeechSynthesis();
+
+  useEffect(() => {
+    initChatWelcome(shopName);
+  }, [initChatWelcome, shopName]);
 
   // Auto-scroll chat
   useEffect(() => {
@@ -75,9 +78,14 @@ export function ShopkeeperChatPanel({
   // Execute queued FETCH_PRODUCT actions sequentially whenever shopkeeper returns to idle
   useEffect(() => {
     if (phase !== "idle" || pendingQueueRef.current.length === 0) return;
-    const nextName = pendingQueueRef.current.shift();
-    if (nextName) {
-      requestProductByName(nextName, hotspots);
+    const nextItem = pendingQueueRef.current.shift();
+    if (nextItem) {
+      requestProductByName(
+        nextItem.productName,
+        hotspots,
+        undefined,
+        nextItem.productId
+      );
     }
   }, [phase, hotspots, requestProductByName]);
 
@@ -87,12 +95,12 @@ export function ShopkeeperChatPanel({
       if (!trimmed || sending) return;
 
       stopSpeaking();
-      const userMsg: ChatMessage = {
+      const userMsg: ShopkeeperChatMessage = {
         id: `u-${Date.now()}`,
         role: "user",
         text: trimmed,
       };
-      setMessages((prev) => [...prev, userMsg]);
+      appendChatMessage(userMsg);
       setInput("");
       setSending(true);
 
@@ -118,6 +126,7 @@ export function ShopkeeperChatPanel({
 
         const data = (await res.json()) as {
           reply?: string;
+          spokenText?: string;
           language?: "en" | "hi";
           actions?: ChatAction[];
         };
@@ -127,20 +136,24 @@ export function ShopkeeperChatPanel({
           (language === "hi"
             ? "माफ़ कीजिए, मैं समझ नहीं पाया।"
             : "Sorry, I didn't catch that.");
-        const replyLang = data.language === "hi" ? "hi" : language;
+        const spokenText = data.spokenText?.trim() || replyText;
 
-        setMessages((prev) => [
-          ...prev,
-          { id: `a-${Date.now()}`, role: "assistant", text: replyText },
-        ]);
-        speak(replyText, replyLang);
+        appendChatMessage({
+          id: `a-${Date.now()}`,
+          role: "assistant",
+          text: replyText,
+        });
+        speak(spokenText);
 
         if (Array.isArray(data.actions)) {
           for (const action of data.actions) {
-            if (action.type === "FETCH_PRODUCT" && action.productName) {
+            if (action.type === "FETCH_PRODUCT" && (action.productId || action.productName)) {
               const count = Math.max(1, Math.min(5, Number(action.quantity ?? 1)));
               for (let i = 0; i < count; i++) {
-                pendingQueueRef.current.push(action.productName);
+                pendingQueueRef.current.push({
+                  productId: action.productId,
+                  productName: action.productName ?? trimmed,
+                });
               }
             } else if (action.type === "PREPARE_BILL" && onPrepareBill) {
               onPrepareBill();
@@ -153,23 +166,28 @@ export function ShopkeeperChatPanel({
             pendingQueueRef.current.length > 0
           ) {
             const first = pendingQueueRef.current.shift();
-            if (first) requestProductByName(first, hotspots);
+            if (first) {
+              requestProductByName(
+                first.productName,
+                hotspots,
+                undefined,
+                first.productId
+              );
+            }
           }
         }
       } catch {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `e-${Date.now()}`,
-            role: "assistant",
-            text: "Unable to reach the shopkeeper assistant right now.",
-          },
-        ]);
+        appendChatMessage({
+          id: `e-${Date.now()}`,
+          role: "assistant",
+          text: "Unable to reach the shopkeeper assistant right now.",
+        });
       } finally {
         setSending(false);
       }
     },
     [
+      appendChatMessage,
       hotspots,
       language,
       messages,
@@ -187,7 +205,11 @@ export function ShopkeeperChatPanel({
       language,
       onTranscript: (text) => setInput(text),
       onFinalTranscript: (text) => {
-        void sendMessage(text);
+        if (mode === "talk") {
+          void sendMessage(text);
+        } else {
+          setInput(text);
+        }
       },
     });
 

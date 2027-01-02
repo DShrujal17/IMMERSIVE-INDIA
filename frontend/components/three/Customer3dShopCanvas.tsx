@@ -43,6 +43,78 @@ function extractAssetProxyUrl(modelUrl?: string | null): string | null {
   return modelUrl;
 }
 
+function createUpiQrTexture(): THREE.CanvasTexture | null {
+  if (typeof document === "undefined") return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  // Clean white quiet-zone background (matches standard QR code)
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Deterministic 25x25 QR matrix with 3 finder patterns + 1 alignment pattern
+  const size = 25;
+  const margin = 20;
+  const qrSize = canvas.width - margin * 2;
+  const cell = qrSize / size;
+
+  const isFinder = (r: number, c: number) =>
+    (r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8);
+
+  const isAlignment = (r: number, c: number) =>
+    r >= size - 9 && r <= size - 5 && c >= size - 9 && c <= size - 5;
+
+  const drawFinder = (r0: number, c0: number) => {
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(margin + c0 * cell, margin + r0 * cell, 7 * cell, 7 * cell);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(margin + (c0 + 1) * cell, margin + (r0 + 1) * cell, 5 * cell, 5 * cell);
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(margin + (c0 + 2) * cell, margin + (r0 + 2) * cell, 3 * cell, 3 * cell);
+  };
+
+  drawFinder(0, 0);
+  drawFinder(0, size - 7);
+  drawFinder(size - 7, 0);
+
+  // Bottom-right alignment pattern (5x5)
+  const ar = size - 9;
+  const ac = size - 9;
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(margin + ac * cell, margin + ar * cell, 5 * cell, 5 * cell);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(margin + (ac + 1) * cell, margin + (ar + 1) * cell, 3 * cell, 3 * cell);
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(margin + (ac + 2) * cell, margin + (ar + 2) * cell, cell, cell);
+
+  ctx.fillStyle = "#000000";
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      if (isFinder(r, c) || isAlignment(r, c)) continue;
+      const isTiming = (r === 6 || c === 6) && (r + c) % 2 === 0;
+      const hash = (r * 37 + c * 17 + r * c * 13) % 11;
+      if (isTiming || hash < 5) {
+        ctx.fillRect(
+          Math.floor(margin + c * cell),
+          Math.floor(margin + r * cell),
+          Math.ceil(cell),
+          Math.ceil(cell)
+        );
+      }
+    }
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.magFilter = THREE.NearestFilter;
+  texture.minFilter = THREE.NearestFilter;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 function ShopBaseModel({
   url,
   hotspots,
@@ -53,16 +125,30 @@ function ShopBaseModel({
   const { scene } = useGLTF(url);
   const cloned = useMemo(() => scene.clone(), [scene]);
 
+  const qrTexture = useMemo(() => createUpiQrTexture(), []);
+
   useEffect(() => {
     const replacements = hotspots.filter((h) => h.replacesDefaultMesh);
     const box = new THREE.Box3();
     const center = new THREE.Vector3();
+
+    cloned.updateMatrixWorld(true);
+    let counterObj: THREE.Object3D | null = null;
+    const bottleWorldCenters: THREE.Vector3[] = [];
 
     cloned.traverse((obj) => {
       // Hide any static baked-in shopkeeper mesh so only our single animated ShopkeeperAvatar appears
       if (obj.name.toLowerCase().includes("shopkeeper")) {
         obj.visible = false;
         return;
+      }
+      if (obj.name.startsWith("BillingCounter")) {
+        counterObj = obj;
+      }
+      if (obj.name.startsWith("CounterBottle") && obj instanceof THREE.Mesh) {
+        const bCenter = new THREE.Vector3();
+        new THREE.Box3().setFromObject(obj).getCenter(bCenter);
+        bottleWorldCenters.push(bCenter);
       }
       if (!(obj instanceof THREE.Mesh)) return;
       const isProductMesh =
@@ -83,7 +169,42 @@ function ShopBaseModel({
       });
       obj.visible = !shouldHide;
     });
-  }, [cloned, hotspots]);
+
+    if (counterObj && qrTexture && bottleWorldCenters.length > 0) {
+      const existing = cloned.getObjectByName("ProceduralUpiQrSticker");
+      if (existing) cloned.remove(existing);
+
+      const avgBottles = bottleWorldCenters
+        .reduce((acc, p) => acc.add(p), new THREE.Vector3())
+        .divideScalar(bottleWorldCenters.length);
+
+      const counterBox = new THREE.Box3().setFromObject(counterObj);
+      const counterCenter = new THREE.Vector3();
+      counterBox.getCenter(counterCenter);
+
+      // Move 0.17m from the bottles toward the counter center (where the QR standee sits)
+      const toCounterCenter = new THREE.Vector3(
+        counterCenter.x - avgBottles.x,
+        0,
+        counterCenter.z - avgBottles.z
+      ).normalize();
+
+      const frontSign = avgBottles.z >= counterCenter.z ? 1 : -1;
+
+      const sticker = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.084, 0.084),
+        new THREE.MeshBasicMaterial({ map: qrTexture, side: THREE.DoubleSide })
+      );
+      sticker.name = "ProceduralUpiQrSticker";
+      sticker.position.set(
+        avgBottles.x + toCounterCenter.x * 0.17,
+        avgBottles.y - 0.032,
+        avgBottles.z + frontSign * 0.044
+      );
+      sticker.rotation.set(frontSign * (-Math.PI / 15), 0, 0);
+      cloned.add(sticker);
+    }
+  }, [cloned, hotspots, qrTexture]);
 
   return <primitive object={cloned} />;
 }
@@ -92,14 +213,16 @@ function PlacedProductGlb({
   url,
   position,
   rotation,
+  scale = 1,
 }: {
   url: string;
   position: [number, number, number];
   rotation: [number, number, number];
+  scale?: number;
 }) {
   const { scene } = useGLTF(url);
   const cloned = useMemo(() => scene.clone(), [scene]);
-  return <primitive object={cloned} position={position} rotation={rotation} />;
+  return <primitive object={cloned} position={position} rotation={rotation} scale={scale} />;
 }
 
 function NavMeshOverlay() {
@@ -205,6 +328,7 @@ export default function Customer3dShopCanvas({
                     url={proxy}
                     position={item.position}
                     rotation={[0, 0, 0]}
+                    scale={0.62}
                   />
                 ) : (
                   <mesh position={[item.position[0], item.position[1] + 0.12, item.position[2]]} castShadow>

@@ -15,6 +15,12 @@ export interface CounterPlacedItem {
   position: [number, number, number];
 }
 
+export interface ShopkeeperChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  text: string;
+}
+
 interface ShopkeeperState {
   phase: ShopkeeperPhase;
   statusMessage: string;
@@ -22,17 +28,22 @@ interface ShopkeeperState {
   navGrid: NavGridData | null;
   counterStandPos: [number, number, number];
   counterTopPos: [number, number, number];
+  counterCustomerDir: 1 | -1;
   activeHotspot: HotspotItemResponse | null;
   toProductPath: [number, number, number][];
   toCounterPath: [number, number, number][];
   carriedProduct: Product | null;
   counterItems: CounterPlacedItem[];
+  chatMessages: ShopkeeperChatMessage[];
 
   initializeScene: (metadata: Record<string, unknown>) => void;
+  initChatWelcome: (shopName: string) => void;
+  appendChatMessage: (msg: ShopkeeperChatMessage) => void;
   requestProductByName: (
     query: string,
     hotspots: HotspotItemResponse[],
-    currentPos?: [number, number, number]
+    currentPos?: [number, number, number],
+    productId?: string
   ) => { ok: boolean; message: string };
   onReachedProduct: () => void;
   onPickedUp: () => void;
@@ -56,20 +67,85 @@ function parseCounterStand(metadata: Record<string, unknown>): [number, number, 
   return [-2.0, 0, 1.8];
 }
 
+function findBestHotspotMatch(
+  query: string,
+  hotspots: HotspotItemResponse[],
+  productId?: string
+): HotspotItemResponse | undefined {
+  if (productId) {
+    const exactById = hotspots.find((hs) => hs.product?.id === productId);
+    if (exactById) return exactById;
+  }
+
+  const qLower = query.trim().toLowerCase();
+  const qTokens = qLower.split(/\s+/).filter((t) => t.length > 1);
+
+  let bestMatch: HotspotItemResponse | undefined;
+  let bestScore = -1;
+
+  for (const hs of hotspots) {
+    const p = hs.product;
+    if (!p) continue;
+
+    const name = p.name.toLowerCase();
+    const brand = (p.brand ?? "").toLowerCase();
+    const category = (p.category ?? "").toLowerCase();
+    const size = (p.packageSize ?? "").toLowerCase();
+    const desc = (p.description ?? "").toLowerCase();
+    const combined = `${brand} ${name} ${size} ${desc} ${category}`.trim();
+
+    let score = 0;
+    if (name === qLower && brand && qLower.includes(brand)) {
+      score = 120;
+    } else if (name === qLower) {
+      score = 100;
+    } else if (name.includes(qLower) || qLower.includes(name)) {
+      score = 70;
+    } else if (combined.includes(qLower)) {
+      score = 50;
+    }
+
+    if (qTokens.length > 0) {
+      const matchedTokens = qTokens.filter((t) => combined.includes(t)).length;
+      score += Math.round((matchedTokens / qTokens.length) * 45);
+    }
+
+    if (score === 0) continue;
+
+    const inStock =
+      p.isAvailable && (p.availableQuantity === undefined || p.availableQuantity > 0);
+    if (inStock) score += 200;
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestMatch = hs;
+    }
+  }
+
+  return bestMatch;
+}
+
 function parseCounterTop(
   metadata: Record<string, unknown>,
   standPos: [number, number, number]
-): [number, number, number] {
+): { pos: [number, number, number]; customerDir: 1 | -1 } {
   const colliders = metadata.colliders;
   if (Array.isArray(colliders)) {
     const counter = colliders.find(
       (c) => (c as Record<string, unknown>).category === "billing_counter"
     ) as Record<string, unknown> | undefined;
     if (counter && typeof counter.centerX === "number" && typeof counter.centerZ === "number") {
-      return [counter.centerX, 1.02, counter.centerZ];
+      const halfD = typeof counter.halfD === "number" ? counter.halfD : 0.32;
+      const customerDir: 1 | -1 = standPos[2] > counter.centerZ ? -1 : 1;
+      const frontZ = Number((counter.centerZ + customerDir * Math.min(halfD * 0.72, 0.23)).toFixed(3));
+      const surfaceY = typeof counter.height === "number" ? counter.height : 0.94;
+      return {
+        pos: [Number(counter.centerX.toFixed(3)), surfaceY, frontZ],
+        customerDir,
+      };
     }
   }
-  return [standPos[0], 1.02, standPos[2] + 0.55];
+  return { pos: [standPos[0], 0.94, standPos[2] + 0.55], customerDir: 1 };
 }
 
 export const useShopkeeperStore = create<ShopkeeperState>((set, get) => ({
@@ -78,21 +154,42 @@ export const useShopkeeperStore = create<ShopkeeperState>((set, get) => ({
   errorMessage: null,
   navGrid: null,
   counterStandPos: [-2.0, 0, 1.8],
-  counterTopPos: [-2.0, 1.02, 2.35],
+  counterTopPos: [-2.0, 0.94, 2.35],
+  counterCustomerDir: 1,
   activeHotspot: null,
   toProductPath: [],
   toCounterPath: [],
   carriedProduct: null,
   counterItems: [],
+  chatMessages: [],
+
+  initChatWelcome: (shopName) => {
+    if (get().chatMessages.length > 0) return;
+    set({
+      chatMessages: [
+        {
+          id: "welcome",
+          role: "assistant",
+          text: `Namaste! Welcome to ${shopName}. Ask me for any product, price, or offer in English or Hindi.`,
+        },
+      ],
+    });
+  },
+
+  appendChatMessage: (msg) =>
+    set((state) => ({
+      chatMessages: [...state.chatMessages, msg],
+    })),
 
   initializeScene: (metadata) => {
     const grid = buildNavGrid(metadata);
     const standPos = parseCounterStand(metadata);
-    const topPos = parseCounterTop(metadata, standPos);
+    const { pos: topPos, customerDir } = parseCounterTop(metadata, standPos);
     set({
       navGrid: grid,
       counterStandPos: standPos,
       counterTopPos: topPos,
+      counterCustomerDir: customerDir,
       phase: "idle",
       statusMessage: "At the counter, ready to help.",
       errorMessage: null,
@@ -103,9 +200,9 @@ export const useShopkeeperStore = create<ShopkeeperState>((set, get) => ({
     });
   },
 
-  requestProductByName: (query, hotspots, currentPos) => {
+  requestProductByName: (query, hotspots, currentPos, productId) => {
     const trimmed = query.trim();
-    if (!trimmed) {
+    if (!trimmed && !productId) {
       const msg = "Please enter a product name.";
       set({ errorMessage: msg, statusMessage: msg });
       return { ok: false, message: msg };
@@ -124,16 +221,7 @@ export const useShopkeeperStore = create<ShopkeeperState>((set, get) => ({
       return { ok: false, message: msg };
     }
 
-    const qLower = trimmed.toLowerCase();
-    const match = hotspots.find((hs) => {
-      const p = hs.product;
-      if (!p) return false;
-      return (
-        p.name.toLowerCase().includes(qLower) ||
-        p.brand.toLowerCase().includes(qLower) ||
-        p.category.toLowerCase().includes(qLower)
-      );
-    });
+    const match = findBestHotspotMatch(trimmed, hotspots, productId);
 
     if (!match || !match.product) {
       const msg = `"${trimmed}" was not found on any 3D shelf in this shop.`;
@@ -152,7 +240,7 @@ export const useShopkeeperStore = create<ShopkeeperState>((set, get) => ({
     const pickupGoal: [number, number, number] =
       match.pickupPosition && match.pickupPosition.length === 3
         ? [match.pickupPosition[0], 0, match.pickupPosition[2]]
-        : [match.position[0], 0, match.position[2] + 0.75];
+        : [match.position[0], 0, match.position[2]];
 
     const toProd = findNavPath(state.navGrid, start, pickupGoal);
     if (!toProd.reachable || toProd.path.length === 0) {
@@ -220,8 +308,16 @@ export const useShopkeeperStore = create<ShopkeeperState>((set, get) => ({
     }
 
     const idx = state.counterItems.length;
-    const offsetX = ((idx % 4) - 1.5) * 0.24;
-    const offsetZ = Math.floor(idx / 4) * 0.22;
+    const dir = state.counterCustomerDir;
+    const slots: [number, number][] = [
+      [0.02, 0],
+      [0.23, 0],
+      [-0.56, -0.05 * dir],
+      [0.02, 0.12 * dir],
+      [0.23, 0.12 * dir],
+      [-0.56, 0.09 * dir],
+    ];
+    const [offsetX, offsetZ] = slots[idx % slots.length];
     const placePos: [number, number, number] = [
       Number((state.counterTopPos[0] + offsetX).toFixed(3)),
       state.counterTopPos[1],
@@ -254,5 +350,6 @@ export const useShopkeeperStore = create<ShopkeeperState>((set, get) => ({
       toCounterPath: [],
       carriedProduct: null,
       counterItems: [],
+      chatMessages: [],
     }),
 }));
